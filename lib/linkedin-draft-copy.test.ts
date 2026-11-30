@@ -4,16 +4,40 @@ import {
   buildLinkedinCta,
   buildLinkedinHook,
   buildLinkedinLocaleCopy,
+  buildLinkedinShareCommentary,
   firstSentence,
+  stripGenericProofLine,
+  stripLeadingHook,
 } from "@/lib/linkedin-draft-copy";
+
+const POSTGRES_TITLE =
+  "PostgreSQL Temporal Tables for Real‑Time CDC: Reducing Latency and Cost";
+const POSTGRES_EXCERPT =
+  "Learn how PostgreSQL temporal tables cut CDC latency and storage spend while keeping SLOs intact – a proven pattern for fast‑moving data pipelines.";
+
+const ZSTD_TITLE =
+  "Delta Lake ZSTD Compression: Cutting Storage Costs While Boosting Write Throughput";
+const ZSTD_EXCERPT =
+  "After a sudden spike in storage bills, we applied ZSTD compression to Delta Lake tables, slashing costs 40% and improving write latency. Learn the step‑by‑step fix.";
+
+function assertNoDuplicateHookOrGenericLine(text: string, hook: string) {
+  const hookIndex = text.indexOf(hook);
+  assert.notEqual(hookIndex, -1);
+  assert.equal(text.indexOf(hook, hookIndex + hook.length), -1);
+  assert.doesNotMatch(text, /Operational proof is in the GitHub repository/i);
+  assert.doesNotMatch(text, /prova operacional está no repositório GitHub/i);
+  assert.doesNotMatch(text, /michael\.business/i);
+  assert.doesNotMatch(text, /lnkd\.in/i);
+}
 
 function run() {
   assert.equal(
     firstSentence("Fresher ops data matters. CDC closes the gap."),
-    "Fresher ops data matters.",
+    "Fresher ops data matters."
   );
 
-  const title = "Agentic Databases Explained: AI Creates 4x More DBs Than Engineers";
+  const title =
+    "Agentic Databases Explained: AI Creates 4x More DBs Than Engineers";
   const excerpt =
     "Agentic databases with sub-10-second lifespans now dominate Lakebase. Discover strategies to manage faster iteration.";
 
@@ -25,7 +49,10 @@ function run() {
   });
 
   assert.notEqual(hookEn, title);
-  assert.equal(hookEn, "Agentic databases with sub-10-second lifespans now dominate Lakebase.");
+  assert.equal(
+    hookEn,
+    "Agentic databases with sub-10-second lifespans now dominate Lakebase."
+  );
 
   const titleOnlyHook = buildLinkedinHook({
     locale: "en",
@@ -51,7 +78,10 @@ function run() {
   });
   assert.match(articleCta, /full article/i);
   assert.match(articleCta, /GitHub/i);
-  assert.doesNotMatch(articleCta, /full story on the site and use GitHub as the operational proof point/i);
+  assert.doesNotMatch(
+    articleCta,
+    /full story on the site and use GitHub as the operational proof point/i
+  );
 
   const projectCta = buildLinkedinCta({
     locale: "pt",
@@ -68,8 +98,85 @@ function run() {
     hasProof: true,
   });
   assert.equal(copy.hook, hookEn);
-  assert.match(copy.body, /Operational proof/i);
+  assert.equal(copy.body, "Discover strategies to manage faster iteration.");
+  assert.doesNotMatch(copy.body, /Operational proof/i);
   assert.equal(copy.cta, articleCta);
+  const assembled = buildLinkedinShareCommentary(copy);
+  assertNoDuplicateHookOrGenericLine(assembled, copy.hook);
+  assert.match(assembled, /Discover strategies to manage faster iteration/);
+
+  // Real PostgreSQL post: the excerpt is a single sentence, so the body must
+  // not repeat the hook or append the generic GitHub filler line.
+  const postgres = buildLinkedinLocaleCopy({
+    locale: "en",
+    sourceType: "article",
+    title: POSTGRES_TITLE,
+    excerpt: POSTGRES_EXCERPT,
+    hasProof: true,
+  });
+  assert.equal(postgres.hook, POSTGRES_EXCERPT);
+  assert.equal(postgres.body, "");
+  assert.doesNotMatch(postgres.body, /Operational proof/i);
+  const postgresPost = buildLinkedinShareCommentary(postgres);
+  assert.equal(
+    postgresPost,
+    `${POSTGRES_EXCERPT}\n\nRead the full article on the site, then open GitHub for operational proof.`
+  );
+  assertNoDuplicateHookOrGenericLine(postgresPost, postgres.hook);
+
+  // Real ZSTD post: keep the second sentence, drop the repeated hook + filler.
+  const zstd = buildLinkedinLocaleCopy({
+    locale: "en",
+    sourceType: "article",
+    title: ZSTD_TITLE,
+    excerpt: ZSTD_EXCERPT,
+    hasProof: true,
+  });
+  assert.equal(
+    zstd.hook,
+    "After a sudden spike in storage bills, we applied ZSTD compression to Delta Lake tables, slashing costs 40% and improving write latency."
+  );
+  assert.equal(zstd.body, "Learn the step‑by‑step fix.");
+  assert.doesNotMatch(zstd.body, /Operational proof/i);
+  const zstdPost = buildLinkedinShareCommentary(zstd);
+  assert.equal(
+    zstdPost,
+    `${zstd.hook}\n\n${zstd.body}\n\nRead the full article on the site, then open GitHub for operational proof.`
+  );
+  assertNoDuplicateHookOrGenericLine(zstdPost, zstd.hook);
+
+  // Already-generated drafts still have the old duplication; publish-time
+  // commentary must sanitize them (including the Portuguese proof line).
+  const stalePostgresCommentary = buildLinkedinShareCommentary({
+    hook: POSTGRES_EXCERPT,
+    body: `${POSTGRES_EXCERPT}\n\nOperational proof is in the GitHub repository referenced in this post.`,
+    cta: "Read the full article on the site, then open GitHub for operational proof.",
+  });
+  assert.equal(stalePostgresCommentary, postgresPost);
+
+  const staleZstdCommentary = buildLinkedinShareCommentary({
+    hook: zstd.hook,
+    body: `${ZSTD_EXCERPT}\n\nOperational proof is in the GitHub repository referenced in this post.`,
+    cta: zstd.cta,
+  });
+  assert.equal(staleZstdCommentary, zstdPost);
+
+  const stalePt = buildLinkedinShareCommentary({
+    hook: "Gancho em português.",
+    body: "Gancho em português. Detalhe útil.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+    cta: "Leia o artigo completo no site e abra o GitHub como prova operacional.",
+  });
+  assert.equal(
+    stalePt,
+    "Gancho em português.\n\nDetalhe útil.\n\nLeia o artigo completo no site e abra o GitHub como prova operacional."
+  );
+  assert.equal(
+    stripGenericProofLine(
+      "Keep this.\n\nOperational proof is in the GitHub repository referenced in this post."
+    ),
+    "Keep this."
+  );
+  assert.equal(stripLeadingHook(POSTGRES_EXCERPT, POSTGRES_EXCERPT), "");
 
   console.log("linkedin-draft-copy.test.ts: all assertions passed");
 }

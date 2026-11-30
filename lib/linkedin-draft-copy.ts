@@ -2,6 +2,11 @@ import { Locale } from "@/lib/site";
 
 export type LinkedinDraftSourceType = "article" | "project";
 
+const GENERIC_PROOF_LINES = [
+  "Operational proof is in the GitHub repository referenced in this post.",
+  "A prova operacional está no repositório GitHub referenciado neste post.",
+];
+
 function normalizeComparable(value: string): string {
   return value
     .toLowerCase()
@@ -10,8 +15,12 @@ function normalizeComparable(value: string): string {
     .trim();
 }
 
+function collapseWhitespace(value: string): string {
+  return value.replace(/\s+/g, " ").trim();
+}
+
 export function firstSentence(text: string): string {
-  const cleaned = text.replace(/\s+/g, " ").trim();
+  const cleaned = collapseWhitespace(text);
   if (!cleaned) {
     return "";
   }
@@ -38,6 +47,84 @@ function looksLikeHeadline(text: string): boolean {
 function topicFromTitle(title: string): string {
   const primary = title.split(":")[0]?.trim() || title.trim();
   return primary.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Drop the leftover generic "proof is on GitHub" line. The CTA already
+ * points to GitHub, so this sentence was showing up as filler in published posts.
+ */
+export function stripGenericProofLine(text: string): string {
+  let result = text;
+  for (const line of GENERIC_PROOF_LINES) {
+    const escaped = line.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    result = result.replace(new RegExp(escaped, "gi"), "");
+  }
+  return result.replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/**
+ * If the body opens with the hook (the first-sentence duplication seen on
+ * the English PostgreSQL and ZSTD posts), keep only the remainder.
+ */
+export function stripLeadingHook(body: string, hook: string): string {
+  const trimmedBody = collapseWhitespace(body);
+  const trimmedHook = collapseWhitespace(hook);
+
+  if (!trimmedBody) {
+    return "";
+  }
+  if (!trimmedHook) {
+    return trimmedBody;
+  }
+
+  if (normalizeComparable(trimmedBody) === normalizeComparable(trimmedHook)) {
+    return "";
+  }
+
+  if (trimmedBody.startsWith(trimmedHook)) {
+    return trimmedBody
+      .slice(trimmedHook.length)
+      .replace(/^[\s,.;:–—-]+/, "")
+      .trim();
+  }
+
+  const leading = firstSentence(trimmedBody);
+  if (
+    leading &&
+    normalizeComparable(leading) === normalizeComparable(trimmedHook)
+  ) {
+    return trimmedBody
+      .slice(leading.length)
+      .replace(/^[\s,.;:–—-]+/, "")
+      .trim();
+  }
+
+  return trimmedBody;
+}
+
+/**
+ * Assemble the text that goes in shareCommentary. Sanitizes already-generated
+ * drafts (duplicate hook + generic proof line) and never appends site or
+ * GitHub URLs — those belong on the ARTICLE card so LinkedIn can show a preview
+ * instead of a raw lnkd.in link.
+ */
+export function buildLinkedinShareCommentary({
+  hook,
+  body,
+  cta,
+}: {
+  hook: string;
+  body: string;
+  cta: string;
+}): string {
+  const cleanedHook = hook.trim();
+  const cleanedBody = stripLeadingHook(
+    stripGenericProofLine(body),
+    cleanedHook
+  );
+  const cleanedCta = cta.trim();
+
+  return [cleanedHook, cleanedBody, cleanedCta].filter(Boolean).join("\n\n");
 }
 
 /**
@@ -82,29 +169,17 @@ export function buildLinkedinHook({
 }
 
 /**
- * Body: technical/response insight from the excerpt plus optional proof cue.
+ * Body: remaining excerpt after the hook. The CTA already covers the GitHub proof.
  */
 export function buildLinkedinBody({
-  locale,
   excerpt,
-  hasProof,
+  hook,
 }: {
-  locale: Locale;
   excerpt: string;
-  hasProof: boolean;
+  hook: string;
 }): string {
-  const core = excerpt.replace(/\s+/g, " ").trim();
-
-  if (!hasProof) {
-    return core;
-  }
-
-  const proofLine =
-    locale === "pt"
-      ? "A prova operacional está no repositório GitHub referenciado neste post."
-      : "Operational proof is in the GitHub repository referenced in this post.";
-
-  return `${core}\n\n${proofLine}`;
+  const core = collapseWhitespace(excerpt);
+  return stripLeadingHook(stripGenericProofLine(core), hook);
 }
 
 /**
@@ -155,9 +230,10 @@ export function buildLinkedinLocaleCopy({
   excerpt: string;
   hasProof: boolean;
 }) {
+  const hook = buildLinkedinHook({ locale, sourceType, title, excerpt });
   return {
-    hook: buildLinkedinHook({ locale, sourceType, title, excerpt }),
-    body: buildLinkedinBody({ locale, excerpt, hasProof }),
+    hook,
+    body: buildLinkedinBody({ excerpt, hook }),
     cta: buildLinkedinCta({ locale, sourceType, hasProof }),
   };
 }
