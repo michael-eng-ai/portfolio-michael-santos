@@ -1,0 +1,29 @@
+{
+  "slug": "article-snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes",
+  "status": "draft",
+  "generatedAt": "2026-11-30T11:38:14.328Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "When a nightly materialized view refres…\n\nhttps://michael.business/en/articles/snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Quando a atualização noturna de materia…\n\nhttps://michael.business/pt/articles/snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    }
+  }
+}
