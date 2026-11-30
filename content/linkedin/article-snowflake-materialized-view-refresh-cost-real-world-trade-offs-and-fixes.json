@@ -10,18 +10,18 @@
   "urls": {
     "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes&utm_content=en",
     "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-real-world-trade-offs-and-fixes&utm_content=pt",
-    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+    "proof": null
   },
   "locales": {
     "en": {
-      "hook": "When a nightly materialized view refresh blew up SLOs, we cut costs 30% by redesigning refresh strategy.",
-      "body": "When a nightly materialized view refresh blew up SLOs, we cut costs 30% by redesigning refresh strategy. Learn the exact steps.\n\nOperational proof is in the GitHub repository referenced in this post.",
-      "cta": "Read the full article on the site, then open GitHub for operational proof."
+      "hook": "How much query work does a Snowflake materialized view save?",
+      "body": "Measure maintenance credits separately from query latency. The article walks through a single-table lab and explains when a dynamic table is worth considering instead.",
+      "cta": "Read the example and measurement checklist."
     },
     "pt": {
-      "hook": "Quando a atualização noturna de materialized view estourou SLOs, reduzimos custos em 30% ao refazer a estratégia.",
-      "body": "Quando a atualização noturna de materialized view estourou SLOs, reduzimos custos em 30% ao refazer a estratégia. Veja o passo a passo.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
-      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+      "hook": "Quanto trabalho uma view materializada no Snowflake poupa das consultas?",
+      "body": "Meça os créditos de manutenção separadamente da latência das consultas. O artigo traz um teste com uma tabela e explica quando vale avaliar uma tabela dinâmica.",
+      "cta": "Veja o exemplo e o que medir antes de decidir."
     }
   }
 }
