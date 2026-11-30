@@ -100,8 +100,10 @@ function buildLinkedInPost(
 
   const cta = locale === "pt" ? "Leia a analise completa:" : "Read the full analysis:";
 
+  // Keep the site URL off the commentary so LinkedIn can render the ARTICLE
+  // card from articleUrl (OG preview) instead of a raw lnkd.in short link.
   return {
-    text: `${content.title}\n\n${excerpt}\n\n${cta}\n${articleUrl}\n\n${hashtags} #DataEngineering`,
+    text: `${content.title}\n\n${excerpt}\n\n${cta}\n\n${hashtags} #DataEngineering`,
     articleUrl,
     title: content.title,
     description: excerpt,

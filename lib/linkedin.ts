@@ -1,5 +1,6 @@
 import { LinkedinDraft } from "@/lib/content";
 import { resolveLinkedinAuthorUrn } from "@/lib/linkedin-author";
+import { buildLinkedinShareCommentary } from "@/lib/linkedin-draft-copy";
 import { Locale } from "@/lib/site";
 import {
   resolveSocialPublishMediaPath,
@@ -36,6 +37,29 @@ export function buildLinkedinPublishedUrl(postId: string | null | undefined): st
 }
 
 export function buildLinkedinUgcShareContent(input: LinkedinShareMediaInput) {
+  // Prefer an ARTICLE link preview (michael.business + OG image) whenever a
+  // site URL is present. IMAGE shares left the URL in the commentary, which
+  // LinkedIn shortened to a raw lnkd.in link with no card.
+  const articleUrl = input.articleUrl?.trim();
+
+  if (articleUrl) {
+    const title = input.title?.trim();
+    const description = input.description?.trim();
+
+    return {
+      shareCommentary: { text: input.commentary },
+      shareMediaCategory: "ARTICLE" as const,
+      media: [
+        {
+          status: "READY",
+          originalUrl: articleUrl,
+          ...(title ? { title: { text: title.slice(0, 200) } } : {}),
+          ...(description ? { description: { text: description.slice(0, 300) } } : {}),
+        },
+      ],
+    };
+  }
+
   const imageAssetUrn = input.imageAssetUrn?.trim();
   if (imageAssetUrn) {
     return {
@@ -54,29 +78,9 @@ export function buildLinkedinUgcShareContent(input: LinkedinShareMediaInput) {
     };
   }
 
-  const articleUrl = input.articleUrl?.trim();
-
-  if (!articleUrl) {
-    return {
-      shareCommentary: { text: input.commentary },
-      shareMediaCategory: "NONE" as const,
-    };
-  }
-
-  const title = input.title?.trim();
-  const description = input.description?.trim();
-
   return {
     shareCommentary: { text: input.commentary },
-    shareMediaCategory: "ARTICLE" as const,
-    media: [
-      {
-        status: "READY",
-        originalUrl: articleUrl,
-        ...(title ? { title: { text: title.slice(0, 200) } } : {}),
-        ...(description ? { description: { text: description.slice(0, 300) } } : {}),
-      },
-    ],
+    shareMediaCategory: "NONE" as const,
   };
 }
 
@@ -106,8 +110,6 @@ export async function publishLinkedinDraft(draft: LinkedinDraft, locale: Locale 
         content: locale,
       })
     : null;
-  const proofUrl = draft.urls.proof;
-
   if (!enabled) {
     return {
       mode: "draft-only",
@@ -122,18 +124,22 @@ export async function publishLinkedinDraft(draft: LinkedinDraft, locale: Locale 
 
   const author = resolveLinkedinAuthorUrn(process.env);
 
-  const commentary = [
-    localizedDraft.hook,
-    localizedDraft.body,
-    localizedDraft.cta,
-    siteUrl,
-    proofUrl,
-  ]
-    .filter(Boolean)
-    .join("\n\n");
+  const commentary = buildLinkedinShareCommentary({
+    hook: localizedDraft.hook,
+    body: localizedDraft.body,
+    cta: localizedDraft.cta,
+  });
+  const cardDescription =
+    buildLinkedinShareCommentary({
+      hook: "",
+      body: localizedDraft.body,
+      cta: "",
+    }) || localizedDraft.hook;
 
+  // When a site URL exists, skip the IMAGE upload and attach the article URL
+  // so LinkedIn can render the OG card. Keep IMAGE only for posts without a page.
   let imageAssetUrn: string | null = null;
-  if (preferImage) {
+  if (preferImage && !siteUrl) {
     const mediaPath = resolveSocialPublishMediaPath(draft);
     if (mediaPath) {
       try {
@@ -163,7 +169,7 @@ export async function publishLinkedinDraft(draft: LinkedinDraft, locale: Locale 
         commentary,
         articleUrl: siteUrl,
         title: localizedDraft.hook,
-        description: localizedDraft.body,
+        description: cardDescription,
         imageAssetUrn,
       }),
     },
@@ -198,6 +204,6 @@ export async function publishLinkedinDraft(draft: LinkedinDraft, locale: Locale 
     publishedUrl: buildLinkedinPublishedUrl(id),
     publishedAt: new Date().toISOString(),
     locale,
-    shareMediaCategory: imageAssetUrn ? "IMAGE" : "ARTICLE",
+    shareMediaCategory: imageAssetUrn ? "IMAGE" : siteUrl ? "ARTICLE" : "NONE",
   } as const;
 }
