@@ -124,6 +124,27 @@ function run() {
   );
   assertNoDuplicateHookOrGenericLine(postgresPost, postgres.hook);
 
+  // Excerpt equals the hook after normalize: body stays empty, commentary is hook + CTA.
+  const excerptEqualsHookPt =
+    "Tabelas temporais no PostgreSQL reduzem a latência de CDC sem inflar o armazenamento.";
+  const excerptOnlyHookPt = buildLinkedinLocaleCopy({
+    locale: "pt",
+    sourceType: "article",
+    title: "Tabelas temporais no PostgreSQL para CDC em tempo real",
+    excerpt: excerptEqualsHookPt,
+    hasProof: true,
+  });
+  assert.equal(excerptOnlyHookPt.hook, excerptEqualsHookPt);
+  assert.equal(excerptOnlyHookPt.body, "");
+  assert.equal(
+    buildLinkedinShareCommentary(excerptOnlyHookPt),
+    `${excerptEqualsHookPt}\n\nLeia o artigo completo no site e abra o GitHub como prova operacional.`
+  );
+  assertNoDuplicateHookOrGenericLine(
+    buildLinkedinShareCommentary(excerptOnlyHookPt),
+    excerptOnlyHookPt.hook
+  );
+
   // Real ZSTD post: keep the second sentence, drop the repeated hook + filler.
   const zstd = buildLinkedinLocaleCopy({
     locale: "en",
