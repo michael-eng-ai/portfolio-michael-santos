@@ -17,8 +17,14 @@ async function validateDirectory(directory: string, parser: { parse: (value: unk
   const jsonFiles = files.filter((file) => file.endsWith(".json"));
 
   for (const file of jsonFiles) {
-    const raw = await fs.readFile(path.join(absoluteDirectory, file), "utf8");
-    parser.parse(JSON.parse(raw));
+    const relativePath = path.join("content", directory, file);
+    try {
+      const raw = await fs.readFile(path.join(absoluteDirectory, file), "utf8");
+      parser.parse(JSON.parse(raw));
+    } catch (error) {
+      console.error(`Validation failed for ${relativePath}`);
+      throw error;
+    }
   }
 
   return jsonFiles.length;

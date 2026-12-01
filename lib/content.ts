@@ -58,7 +58,9 @@ const localizedNewsSchema = z.object({
 
 const localizedLinkedinSchema = z.object({
   hook: z.string().min(1),
-  body: z.string().min(1),
+  // Empty body is valid when the excerpt is only the hook sentence;
+  // published commentary is then hook + CTA.
+  body: z.string(),
   cta: z.string().min(1),
 });
 
