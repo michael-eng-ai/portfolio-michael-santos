@@ -10,18 +10,18 @@
   "urls": {
     "en": "https://michael.business/en/articles/ml-based-query-cost-prediction-for-trino-clusters?utm_source=linkedin&utm_medium=social&utm_campaign=ml-based-query-cost-prediction-for-trino-clusters&utm_content=en",
     "pt": "https://michael.business/pt/articles/ml-based-query-cost-prediction-for-trino-clusters?utm_source=linkedin&utm_medium=social&utm_campaign=ml-based-query-cost-prediction-for-trino-clusters&utm_content=pt",
-    "proof": "https://github.com/michael-eng-ai/data-observability-platform"
+    "proof": null
   },
   "locales": {
     "en": {
-      "hook": "Learn how an unexpected 30% cost surge in Trino queries was halted with an ML model that forecasts query expense and enforces budget caps.",
-      "body": "",
-      "cta": "Read the full article on the site, then open GitHub for operational proof."
+      "hook": "In a simulation, average error fell from 5 to 4 GB. The 23 GB query still slipped through.",
+      "body": "In a four-query simulation, both models miss the same above-threshold read and raise the same false alarm. I show how to separate plan estimates from observed physical input in Trino and test an alert before using it to block queries.",
+      "cta": "See the four queries and evaluation criteria in the article."
     },
     "pt": {
-      "hook": "Descubra como um inesperado aumento de 30% nos custos de consultas Trino foi evitado usando um modelo de ML que prevê despesas e aplica limites de orçamento.",
-      "body": "",
-      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+      "hook": "Num teste simulado, o erro médio caiu de 5 para 4 GB. A consulta de 23 GB ainda passou sem alerta.",
+      "body": "Num exemplo simulado com quatro consultas, os dois modelos deixam passar a mesma leitura acima do limite e disparam o mesmo falso alerta. Mostro como separar a estimativa do plano da leitura física observada no Trino e testar o alerta antes de bloquear consultas.",
+      "cta": "Veja as quatro consultas e os critérios de avaliação no artigo."
     }
   }
 }
