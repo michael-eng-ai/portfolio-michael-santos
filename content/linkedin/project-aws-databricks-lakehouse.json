@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "aws-databricks-lakehouse",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.820Z",
+  "generatedAt": "2026-12-01T11:39:03.892Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "A lakehouse case that provisions AWS storage with Terraform, lands simulated event data in S3, and processes silver and gold Delta layers in Databricks with PySpark.",
-      "body": "A lakehouse case that provisions AWS storage with Terraform, lands simulated event data in S3, and processes silver and gold Delta layers in Databricks with PySpark.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Open the project case on the site and inspect the GitHub implementation."
     },
     "pt": {
       "hook": "Um caso de lakehouse que provisiona storage AWS com Terraform, pousa eventos simulados em S3 e processa camadas silver e gold em Databricks com PySpark.",
-      "body": "Um caso de lakehouse que provisiona storage AWS com Terraform, pousa eventos simulados em S3 e processa camadas silver e gold em Databricks com PySpark.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Abra o case do projeto no site e inspecione a implementação no GitHub."
     }
   }

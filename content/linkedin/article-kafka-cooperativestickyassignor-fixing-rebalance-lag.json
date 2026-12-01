@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "kafka-cooperativestickyassignor-fixing-rebalance-lag",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.766Z",
+  "generatedAt": "2026-12-01T11:39:03.857Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/kafka-cooperativestickyassignor-fixing-rebalance-lag.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Prevent consumer lag spikes during Kubernetes rolling restarts by configuring Kafka CooperativeStickyAssignor to eliminate stop-the-world partition stalls.",
-      "body": "Prevent consumer lag spikes during Kubernetes rolling restarts by configuring Kafka CooperativeStickyAssignor to eliminate stop-the-world partition stalls.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Evite picos de lag ao reiniciar pods no Kubernetes configurando Kafka CooperativeStickyAssignor para eliminar pausas globais na atribuição de partições.",
-      "body": "Evite picos de lag ao reiniciar pods no Kubernetes configurando Kafka CooperativeStickyAssignor para eliminar pausas globais na atribuição de partições.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

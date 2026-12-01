@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "trino-dynamic-filtering-partition-pruning-in-star-schema",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.773Z",
+  "generatedAt": "2026-12-01T11:39:03.862Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/trino-dynamic-filtering-partition-pruning-in-star-schema.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Optimize Trino Dynamic Filtering to prevent table scans on multi-terabyte fact tables, reducing query latency and cut execution costs across lakehouses.",
-      "body": "Optimize Trino Dynamic Filtering to prevent table scans on multi-terabyte fact tables, reducing query latency and cut execution costs across lakehouses.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Otimize o Trino Dynamic Filtering para evitar varreduras completas em tabelas fato gigantes, reduzindo latência de consultas e custos no lakehouse.",
-      "body": "Otimize o Trino Dynamic Filtering para evitar varreduras completas em tabelas fato gigantes, reduzindo latência de consultas e custos no lakehouse.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "self-healing-data-pipeline-with-claude-mcp-and-agents",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.795Z",
+  "generatedAt": "2026-12-01T11:39:03.875Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Deploy a self-healing data pipeline with Claude MCP to automate error recovery.",
-      "body": "Deploy a self-healing data pipeline with Claude MCP to automate error recovery. Reduce on-call incidents by implementing autonomous schema and quality fixes.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Reduce on-call incidents by implementing autonomous schema and quality fixes.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente um pipeline de dados auto-regenerativo com Claude MCP para automação de erros.",
-      "body": "Implemente um pipeline de dados auto-regenerativo com Claude MCP para automação de erros. Reduza incidentes de plantão com correções autônomas de esquema.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Reduza incidentes de plantão com correções autônomas de esquema.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

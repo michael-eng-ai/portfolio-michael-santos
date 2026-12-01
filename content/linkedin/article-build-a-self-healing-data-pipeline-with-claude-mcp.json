@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "build-a-self-healing-data-pipeline-with-claude-mcp",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.787Z",
+  "generatedAt": "2026-12-01T11:39:03.871Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/build-a-self-healing-data-pipeline-with-claude-mcp.jpg",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "The business pressure behind Build a Self-Healing Data Pipeline with Claude MCP is accelerating faster than most data stacks can absorb.",
-      "body": "Build a self-healing data pipeline with Claude MCP to autonomously resolve schema mismatches and reduce on-call incidents by eighty percent.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Build a self-healing data pipeline with Claude MCP to autonomously resolve schema mismatches and reduce on-call incidents by eighty percent.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Crie um pipeline de dados self-healing com Claude MCP para resolver falhas de schema de forma autônoma e reduzir incidentes de plantão em 80%.",
-      "body": "Crie um pipeline de dados self-healing com Claude MCP para resolver falhas de schema de forma autônoma e reduzir incidentes de plantão em 80%.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

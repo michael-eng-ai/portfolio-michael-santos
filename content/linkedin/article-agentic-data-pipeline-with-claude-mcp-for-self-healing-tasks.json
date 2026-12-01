@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "agentic-data-pipeline-with-claude-mcp-for-self-healing-tasks",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.789Z",
+  "generatedAt": "2026-12-01T11:39:03.872Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/agentic-data-pipeline-with-claude-mcp-for-self-healing-tasks.jpg",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Implement an agentic data pipeline with Claude MCP to resolve runtime schema drift and validation errors automatically, reducing pipeline downtime.",
-      "body": "Implement an agentic data pipeline with Claude MCP to resolve runtime schema drift and validation errors automatically, reducing pipeline downtime.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente um pipeline de dados agente com Claude MCP para resolver falhas de schema e validação automaticamente, reduzindo tempo de indisponibilidade.",
-      "body": "Implemente um pipeline de dados agente com Claude MCP para resolver falhas de schema e validação automaticamente, reduzindo tempo de indisponibilidade.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }
