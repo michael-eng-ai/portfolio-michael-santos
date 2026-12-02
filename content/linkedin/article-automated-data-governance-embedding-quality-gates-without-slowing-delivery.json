@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "automated-data-governance-embedding-quality-gates-without-slowing-delivery",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.802Z",
+  "generatedAt": "2026-12-02T11:39:40.538Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Implement automated data governance by embedding contract enforcement and freshness SLAs directly into pipelines.",
-      "body": "Implement automated data governance by embedding contract enforcement and freshness SLAs directly into pipelines. Enforce standards without becoming a bottleneck.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Enforce standards without becoming a bottleneck.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente governança de dados automatizada embutindo enforcement de contratos e SLAs de freshness nos pipelines.",
-      "body": "Implemente governança de dados automatizada embutindo enforcement de contratos e SLAs de freshness nos pipelines. Garanta conformidade sem criar gargalos.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Garanta conformidade sem criar gargalos.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

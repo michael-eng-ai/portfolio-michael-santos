@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "agentic-data-pipeline-with-claude-mcp-implementation-guide",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.787Z",
+  "generatedAt": "2026-12-02T11:39:40.524Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/agentic-data-pipeline-with-claude-mcp-implementation-guide.jpg",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Deploy an agentic data pipeline with Claude MCP to resolve real-time schema drifts autonomously, reducing manual engineering intervention and on-call alerts.",
-      "body": "Deploy an agentic data pipeline with Claude MCP to resolve real-time schema drifts autonomously, reducing manual engineering intervention and on-call alerts.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente um pipeline de dados agêntico com Claude MCP para resolver falhas de schema autonomamente, reduzindo intervenções manuais e alertas de plantão.",
-      "body": "Implemente um pipeline de dados agêntico com Claude MCP para resolver falhas de schema autonomamente, reduzindo intervenções manuais e alertas de plantão.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

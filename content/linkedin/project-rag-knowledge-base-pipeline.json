@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "rag-knowledge-base-pipeline",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.823Z",
+  "generatedAt": "2026-12-02T11:39:40.557Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "A retrieval-augmented generation pipeline that ingests enterprise documents, chunks and embeds them into pgvector, and serves grounded answers through a FastAPI service backed by Claude.",
-      "body": "A retrieval-augmented generation pipeline that ingests enterprise documents, chunks and embeds them into pgvector, and serves grounded answers through a FastAPI service backed by Claude.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Open the project case on the site and inspect the GitHub implementation."
     },
     "pt": {
       "hook": "Um pipeline de geracao aumentada por recuperacao que ingere documentos corporativos, fragmenta e embede no pgvector, e serve respostas fundamentadas via FastAPI com Claude.",
-      "body": "Um pipeline de geracao aumentada por recuperacao que ingere documentos corporativos, fragmenta e embede no pgvector, e serve respostas fundamentadas via FastAPI com Claude.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Abra o case do projeto no site e inspecione a implementação no GitHub."
     }
   }

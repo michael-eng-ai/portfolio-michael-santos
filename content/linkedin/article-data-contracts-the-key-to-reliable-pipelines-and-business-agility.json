@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "data-contracts-the-key-to-reliable-pipelines-and-business-agility",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.808Z",
+  "generatedAt": "2026-12-02T11:39:40.543Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Implement data contracts to formalize agreements between producers and consumers, prevent breaking schema changes, and build pipelines that drive reliable business decisions.",
-      "body": "Implement data contracts to formalize agreements between producers and consumers, prevent breaking schema changes, and build pipelines that drive reliable business decisions.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente contratos de dados para formalizar acordos entre produtores e consumidores, evitar breaking changes e construir pipelines que impulsionam decisões de negócio confiáveis.",
-      "body": "Implemente contratos de dados para formalizar acordos entre produtores e consumidores, evitar breaking changes e construir pipelines que impulsionam decisões de negócio confiáveis.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }
