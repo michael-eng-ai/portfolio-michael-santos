@@ -1,6 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
+import { hasLiteralMarkdownNewlines } from "@/lib/article-body";
 import {
   articleSchema,
   githubRepoSnapshotSchema,
@@ -20,7 +21,10 @@ async function validateDirectory(directory: string, parser: { parse: (value: unk
     const relativePath = path.join("content", directory, file);
     try {
       const raw = await fs.readFile(path.join(absoluteDirectory, file), "utf8");
-      parser.parse(JSON.parse(raw));
+      const parsed = parser.parse(JSON.parse(raw));
+      if (directory === "articles") {
+        assertArticleBodies(relativePath, parsed);
+      }
     } catch (error) {
       console.error(`Validation failed for ${relativePath}`);
       throw error;
@@ -28,6 +32,23 @@ async function validateDirectory(directory: string, parser: { parse: (value: unk
   }
 
   return jsonFiles.length;
+}
+
+
+function assertArticleBodies(relativePath: string, parsed: unknown) {
+  const locales = (parsed as { locales?: Record<string, { body?: string }> }).locales;
+  if (!locales) {
+    return;
+  }
+
+  for (const [locale, payload] of Object.entries(locales)) {
+    const body = payload?.body;
+    if (typeof body === "string" && hasLiteralMarkdownNewlines(body)) {
+      throw new Error(
+        `${relativePath} locales.${locale}.body has literal \\n sequences used as markdown line breaks. Store real newlines in the JSON string.`,
+      );
+    }
+  }
 }
 
 async function main() {
