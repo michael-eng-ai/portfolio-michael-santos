@@ -702,6 +702,9 @@ async function main() {
   const target = path.join(process.cwd(), "content", "articles", `${slug}.json`);
   await fs.writeFile(target, `${JSON.stringify(article, null, 2)}\n`, "utf8");
   console.log(`Created ${target}`);
+
+  // Lets later social-draft steps in this workflow rewrite only this article.
+  await fs.writeFile(path.join(process.cwd(), ".generated-article-slug"), `${slug}\n`, "utf8");
 }
 
 main().catch((error) => {

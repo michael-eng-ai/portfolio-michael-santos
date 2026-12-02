@@ -257,6 +257,15 @@ export async function getActiveNewsRowBySlug(slug: string) {
   return rows[0] ? normalizeNewsRow(rows[0]) : null;
 }
 
+/** Lookup by slug whether or not the row is still in the active window. */
+export async function getNewsRowBySlug(slug: string) {
+  const { rows } = await queryPostgres<NewsRowRecord>(
+    "select * from public.news where slug = $1 limit 1",
+    [slug],
+  );
+  return rows[0] ? normalizeNewsRow(rows[0]) : null;
+}
+
 export async function getActiveNewsSampleRow() {
   const { rows } = await queryPostgres<NewsRowRecord>(
     "select * from public.news where is_active = true limit 1",

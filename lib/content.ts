@@ -6,6 +6,7 @@ import { z } from "zod";
 
 import {
   getActiveNewsPresence,
+  getNewsRowBySlug,
   listActiveNewsRows,
 } from "@/lib/database";
 import { resolveArticleImage, resolveNewsImage, resolveProjectImage } from "@/lib/editorial-images";
@@ -451,6 +452,21 @@ export async function getNewsReferenceBySlug(slug: string): Promise<NewsReferenc
 
   if (cached) {
     return cached;
+  }
+
+  // Items can leave the short is_active window after cleanup but still have a
+  // row, especially if they were already shared on LinkedIn or X. This extra
+  // query runs only on a cache miss for a specific slug, not on every listing.
+  try {
+    const row = await getNewsRowBySlug(slug);
+    if (row) {
+      return mapNewsRow(row);
+    }
+  } catch (error) {
+    console.warn("[content] failed to load archived news row by slug", {
+      slug,
+      error,
+    });
   }
 
   const fallbackEntries = await readFallbackNewsReferences();

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 import { ContentJourney, type ContentJourneyStep } from "@/components/content-journey";
 import { EditorialCover } from "@/components/editorial-cover";
@@ -81,7 +81,9 @@ export default async function NewsDetailPage({
   ]);
 
   if (!item) {
-    notFound();
+    // Never leave a LinkedIn/X news URL as a 404. If the row is gone, send
+    // readers to the live news index for this locale (308).
+    permanentRedirect(localePath(locale, "/news"));
   }
 
   const content = item.locales[locale];

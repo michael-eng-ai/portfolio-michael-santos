@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { getArticles, getProjects } from "@/lib/content";
 import { findLocalArticleCoverUrl } from "@/lib/article-covers";
+import { readArticleDraftScopeSlug } from "@/lib/article-draft-scope";
 import { localePath, siteConfig } from "@/lib/site";
 import { withSocialUtm } from "@/lib/utm";
 import { buildXThreadPosts } from "@/lib/x-draft-copy";
@@ -116,8 +117,15 @@ async function writeDraft(slug: string, payload: unknown) {
 async function main() {
   const [articles, projects] = await Promise.all([getArticles(), getProjects()]);
   const projectBySlug = new Map(projects.map((project) => [project.slug, project]));
+  const scopedArticleSlug = await readArticleDraftScopeSlug();
+  if (scopedArticleSlug) {
+    console.log(`Scoped X draft generation to article ${scopedArticleSlug}`);
+  }
 
   for (const article of articles) {
+    if (scopedArticleSlug && article.slug !== scopedArticleSlug) {
+      continue;
+    }
     const relatedProject = article.relatedProjectSlugs
       .map((slug) => projectBySlug.get(slug))
       .find((entry) => Boolean(entry));
@@ -149,6 +157,10 @@ async function main() {
         },
       }),
     );
+  }
+
+  if (scopedArticleSlug) {
+    return;
   }
 
   for (const project of projects.filter((entry) => entry.featured)) {
