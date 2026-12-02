@@ -146,11 +146,13 @@ export function buildLinkedinHook({
   const titleNorm = normalizeComparable(title);
   const insightNorm = normalizeComparable(insight);
 
+  // A first sentence may start with the title and still be a usable hook
+  // ("{Title} crash pod workers..."). Only reject an exact title copy or a
+  // headline-like fragment; the generic "business pressure" fallback is last.
   if (
     insight &&
     insightNorm !== titleNorm &&
-    !looksLikeHeadline(insight) &&
-    !insightNorm.startsWith(titleNorm)
+    !looksLikeHeadline(insight)
   ) {
     return insight;
   }

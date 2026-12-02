@@ -199,6 +199,31 @@ function run() {
   );
   assert.equal(stripLeadingHook(POSTGRES_EXCERPT, POSTGRES_EXCERPT), "");
 
+  // Excerpt that starts with the title should keep the first sentence as the
+  // hook (not the generic "business pressure" fallback) and leave the rest
+  // of the excerpt as the body.
+  const duckdbTitle = "DuckDB Out-of-Core Memory Spills in S3 Parquet Scans";
+  const duckdbExcerpt =
+    "DuckDB Out-of-Core Memory Spills in S3 Parquet Scans crash pod workers during high-throughput loads. Tune buffer limits to prevent OOM errors and cut cloud costs.";
+  const duckdb = buildLinkedinLocaleCopy({
+    locale: "en",
+    sourceType: "article",
+    title: duckdbTitle,
+    excerpt: duckdbExcerpt,
+    hasProof: true,
+  });
+  assert.equal(
+    duckdb.hook,
+    "DuckDB Out-of-Core Memory Spills in S3 Parquet Scans crash pod workers during high-throughput loads."
+  );
+  assert.equal(
+    duckdb.body,
+    "Tune buffer limits to prevent OOM errors and cut cloud costs."
+  );
+  assert.doesNotMatch(duckdb.hook, /business pressure/i);
+  const duckdbPost = buildLinkedinShareCommentary(duckdb);
+  assertNoDuplicateHookOrGenericLine(duckdbPost, duckdb.hook);
+
   console.log("linkedin-draft-copy.test.ts: all assertions passed");
 }
 
