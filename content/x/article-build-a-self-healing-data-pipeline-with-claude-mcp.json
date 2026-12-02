@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "build-a-self-healing-data-pipeline-with-claude-mcp",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:52.718Z",
+  "generatedAt": "2026-12-02T11:39:41.083Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/build-a-self-healing-data-pipeline-with-claude-mcp.jpg",
   "mediaSource": "ai",
@@ -15,7 +15,7 @@
   "locales": {
     "en": {
       "posts": [
-        "The business pressure behind Build a Self-Healing Data Pipeline with Claude MC…\n\nhttps://michael.business/en/articles/build-a-self-healing-data-pipeline-with-claude-mcp?utm_source=x&utm_medium=social&utm_campaign=build-a-self-healing-data-pipeline-with-claude-mcp&utm_content=en",
+        "Build a self-healing data pipeline with Claude MCP to autonomously resolve sch…\n\nhttps://michael.business/en/articles/build-a-self-healing-data-pipeline-with-claude-mcp?utm_source=x&utm_medium=social&utm_campaign=build-a-self-healing-data-pipeline-with-claude-mcp&utm_content=en",
         "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/agentic-data-pipeline-mcp"
       ]
     },

@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "real-time-data-architectures-in-2026-streaming-and-cdc-for-trustworthy-operational-analytics",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.815Z",
+  "generatedAt": "2026-12-02T11:39:40.550Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Learn CDC streaming architecture patterns that deliver trustworthy operational analytics.",
-      "body": "Learn CDC streaming architecture patterns that deliver trustworthy operational analytics. Move beyond speed demos to build explainable, real-time data pipelines you can trust in production.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Move beyond speed demos to build explainable, real-time data pipelines you can trust in production.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Descubra padrões de arquitetura CDC streaming que geram análises operacionais confiáveis.",
-      "body": "Descubra padrões de arquitetura CDC streaming que geram análises operacionais confiáveis. Vá além de demos de velocidade para construir pipelines explicáveis e prontos para produção.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Vá além de demos de velocidade para construir pipelines explicáveis e prontos para produção.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

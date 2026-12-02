@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "the-era-of-agentic-ai-in-data-engineering-how-autonomous-agents-are-transforming-pipelines-in-2026",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.802Z",
+  "generatedAt": "2026-12-02T11:39:40.537Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Agentic AI automates data pipelines with 77.1% success.",
-      "body": "Agentic AI automates data pipelines with 77.1% success. Learn how agents reduce engineering overhead while enforcing governance and operational resilience.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Learn how agents reduce engineering overhead while enforcing governance and operational resilience.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "IA agêntica automatiza pipelines com 77,1% de sucesso.",
-      "body": "IA agêntica automatiza pipelines com 77,1% de sucesso. Veja como agentes reduzem overhead de engenharia garantindo governança e resiliência operacional.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Veja como agentes reduzem overhead de engenharia garantindo governança e resiliência operacional.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

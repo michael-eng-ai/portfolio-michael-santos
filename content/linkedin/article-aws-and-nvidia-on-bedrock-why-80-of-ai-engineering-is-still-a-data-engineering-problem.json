@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "aws-and-nvidia-on-bedrock-why-80-of-ai-engineering-is-still-a-data-engineering-problem",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.812Z",
+  "generatedAt": "2026-12-02T11:39:40.548Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "AWS Bedrock's NVIDIA launch proves data pipelines remain the foundation of production AI.",
-      "body": "AWS Bedrock's NVIDIA launch proves data pipelines remain the foundation of production AI. Learn patterns that reduce infrastructure costs for agentic systems.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Learn patterns that reduce infrastructure costs for agentic systems.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "O lançamento da NVIDIA no Bedrock prova que pipelines sustentam IA em produção.",
-      "body": "O lançamento da NVIDIA no Bedrock prova que pipelines sustentam IA em produção. Veja padrões que reduzem custos de infraestrutura para agentes.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Veja padrões que reduzem custos de infraestrutura para agentes.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }
