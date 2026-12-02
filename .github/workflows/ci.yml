@@ -37,5 +37,8 @@ jobs:
       - name: Type check
         run: pnpm check
 
+      - name: Run social and content unit tests
+        run: pnpm test:social-copy
+
       - name: Build application
         run: pnpm build
