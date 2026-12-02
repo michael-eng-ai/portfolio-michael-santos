@@ -4,6 +4,7 @@ import { promisify } from "node:util";
 import { execFile } from "node:child_process";
 import { z } from "zod";
 
+import { unescapeLiteralMarkdownNewlines } from "@/lib/article-body";
 import { getArticles, getNewsReferences, getProjects } from "@/lib/content";
 
 const execFileAsync = promisify(execFile);
@@ -270,12 +271,12 @@ async function main() {
       en: {
         title: payload.titleEn,
         excerpt: payload.excerptEn,
-        body: payload.bodyEn,
+        body: unescapeLiteralMarkdownNewlines(payload.bodyEn),
       },
       pt: {
         title: payload.titlePt,
         excerpt: payload.excerptPt,
-        body: payload.bodyPt,
+        body: unescapeLiteralMarkdownNewlines(payload.bodyPt),
       },
     },
   };

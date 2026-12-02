@@ -5,6 +5,7 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { jsonrepair } from "jsonrepair";
 import OpenAI from "openai";
 
+import { unescapeLiteralMarkdownNewlines } from "@/lib/article-body";
 import { getNewsReferences, getProjects, getArticles } from "@/lib/content";
 import { generateCoverImage } from "@/lib/image-gen";
 import { generateLocalCoverImage } from "@/lib/local-cover";
@@ -689,12 +690,12 @@ async function main() {
       en: {
         title: payload.titleEn,
         excerpt: payload.excerptEn,
-        body: payload.bodyEn,
+        body: unescapeLiteralMarkdownNewlines(payload.bodyEn),
       },
       pt: {
         title: payload.titlePt,
         excerpt: payload.excerptPt,
-        body: payload.bodyPt,
+        body: unescapeLiteralMarkdownNewlines(payload.bodyPt),
       },
     },
   };

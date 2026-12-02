@@ -10,6 +10,7 @@ import {
   listActiveNewsRows,
 } from "@/lib/database";
 import { resolveArticleImage, resolveNewsImage, resolveProjectImage } from "@/lib/editorial-images";
+import { unescapeLiteralMarkdownNewlines } from "@/lib/article-body";
 import { toErrorMessage } from "@/lib/runtime";
 
 export const localizedTextSchema = z.object({
@@ -298,6 +299,16 @@ function hydrateProject(entry: Project): Project {
 function hydrateArticle(entry: Article): Article {
   return {
     ...entry,
+    locales: {
+      en: {
+        ...entry.locales.en,
+        body: unescapeLiteralMarkdownNewlines(entry.locales.en.body),
+      },
+      pt: {
+        ...entry.locales.pt,
+        body: unescapeLiteralMarkdownNewlines(entry.locales.pt.body),
+      },
+    },
     imageUrl: resolveArticleImage({
       slug: entry.slug,
       imageUrl: entry.imageUrl,
