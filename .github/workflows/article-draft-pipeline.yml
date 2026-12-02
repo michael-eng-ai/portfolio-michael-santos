@@ -66,6 +66,8 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DATABASE_SSL: ${{ secrets.DATABASE_SSL }}
 
+      # generateDailyArticle writes .generated-article-slug (and cover status).
+      # The draft scripts then rewrite only that article's social drafts.
       - name: Regenerate LinkedIn drafts
         if: steps.config.outputs.ready == 'true'
         run: pnpm content:linkedin
