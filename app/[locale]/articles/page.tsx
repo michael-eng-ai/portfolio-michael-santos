@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { ArticlesExplorer } from "@/components/articles-explorer";
@@ -9,7 +10,7 @@ import {
   buildItemListJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
-import { Locale, copy, localePath } from "@/lib/site";
+import { Locale, copy, localePath, isLocale } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -17,6 +18,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    return {};
+  }
+
   const locale = rawLocale as Locale;
 
   return buildPageMetadata({
@@ -42,6 +48,11 @@ export default async function ArticlesPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    notFound();
+  }
+
   const locale = rawLocale as Locale;
   const articles = await getArticles();
 

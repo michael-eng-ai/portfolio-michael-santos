@@ -1,7 +1,8 @@
+import { notFound } from "next/navigation";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { TechRadar } from "@/components/tech-radar";
 import { buildPageMetadata } from "@/lib/seo";
-import { Locale, copy } from "@/lib/site";
+import { Locale, copy, isLocale } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -9,6 +10,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    return {};
+  }
+
   const locale = rawLocale as Locale;
 
   return buildPageMetadata({
@@ -42,6 +48,11 @@ export default async function RadarPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    notFound();
+  }
+
   const locale = rawLocale as Locale;
 
   return (

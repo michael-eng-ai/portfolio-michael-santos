@@ -103,7 +103,7 @@ export function Footer({ locale }: FooterProps) {
         </div>
 
         <div className="border-t border-gray-200 pt-10 text-center">
-          <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-400">
+          <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-500">
             &copy; {new Date().getFullYear()} {siteConfig.name}. {copy(locale, "Growth starts with your data.", "O crescimento comeca pelos seus dados.")}
           </p>
         </div>

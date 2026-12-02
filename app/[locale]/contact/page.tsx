@@ -1,8 +1,9 @@
+import { notFound } from "next/navigation";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 import { TrackedExternalLink } from "@/components/tracked-external-link";
 import { buildPageMetadata } from "@/lib/seo";
-import { Locale, copy, siteConfig } from "@/lib/site";
+import { Locale, copy, siteConfig, isLocale } from "@/lib/site";
 
 function XIcon({ size = 28 }: { size?: number }) {
   return (
@@ -18,6 +19,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    return {};
+  }
+
   const locale = rawLocale as Locale;
 
   return buildPageMetadata({
@@ -43,6 +49,11 @@ export default async function ContactPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    notFound();
+  }
+
   const locale = rawLocale as Locale;
 
   return (
@@ -85,7 +96,7 @@ export default async function ContactPage({
             <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-[var(--primary)] transition-colors group-hover:bg-blue-100">
               <Mail aria-hidden="true" size={28} />
             </div>
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">Email</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Email</p>
             <p className="mt-2 text-lg font-bold tracking-tight text-gray-900 break-all">
               {siteConfig.email}
             </p>
@@ -102,7 +113,7 @@ export default async function ContactPage({
             <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-emerald-50 text-[var(--accent-mint)] transition-colors group-hover:bg-emerald-100">
               <Github aria-hidden="true" size={28} />
             </div>
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">GitHub</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">GitHub</p>
             <p className="mt-2 text-lg font-bold tracking-tight text-gray-900">michael-eng-ai</p>
           </TrackedExternalLink>
 
@@ -117,7 +128,7 @@ export default async function ContactPage({
             <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-purple-50 text-[var(--accent)] transition-colors group-hover:bg-purple-100">
               <Linkedin aria-hidden="true" size={28} />
             </div>
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">LinkedIn</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">LinkedIn</p>
             <p className="mt-2 text-lg font-bold tracking-tight text-gray-900">michael-bs</p>
           </TrackedExternalLink>
 
@@ -132,7 +143,7 @@ export default async function ContactPage({
             <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-gray-100 text-gray-900 transition-colors group-hover:bg-gray-200">
               <XIcon size={28} />
             </div>
-            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">X</p>
+            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">X</p>
             <p className="mt-2 text-lg font-bold tracking-tight text-gray-900">michael_ai_4o</p>
           </TrackedExternalLink>
         </div>

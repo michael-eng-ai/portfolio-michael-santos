@@ -68,6 +68,16 @@ export function getResumeDownloadPath(documentLocale: ResumeDocumentLocale) {
   return `/resume/${resumeDocuments[documentLocale].fileName}`;
 }
 
+/** Static PDF generated from the markdown by `node scripts/build-resume-pdf.mjs`. */
+export function getResumePdfPath(documentLocale: ResumeDocumentLocale) {
+  return `/resume/${resumeDocuments[documentLocale].fileName.replace(/\.md$/, ".pdf")}`;
+}
+
+/** The resume document that matches the site language (PDF/HTML shortcuts). */
+export function getDefaultResumeDocument(locale: Locale): ResumeDocumentLocale {
+  return locale === "pt" ? "pt" : "en";
+}
+
 export async function getResumeMarkdown(documentLocale: ResumeDocumentLocale) {
   const { fileName } = getResumeDocumentConfig(documentLocale);
 

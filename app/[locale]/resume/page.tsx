@@ -1,12 +1,14 @@
+import { notFound } from "next/navigation";
 import { TrackedExternalLink } from "@/components/tracked-external-link";
 import { TrackedLink } from "@/components/tracked-link";
 import {
   getResumeCardCopy,
   getResumeDownloadPath,
+  getResumePdfPath,
   resumeDocumentLocales,
 } from "@/lib/resume";
 import { buildPageMetadata } from "@/lib/seo";
-import { Locale, copy } from "@/lib/site";
+import { Locale, copy, isLocale } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -14,6 +16,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    return {};
+  }
+
   const locale = rawLocale as Locale;
 
   return buildPageMetadata({
@@ -39,6 +46,11 @@ export default async function ResumePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    notFound();
+  }
+
   const locale = rawLocale as Locale;
 
   return (
@@ -62,13 +74,14 @@ export default async function ResumePage({
           {resumeDocumentLocales.map((documentLocale) => {
             const content = getResumeCardCopy(locale, documentLocale);
             const markdownPath = getResumeDownloadPath(documentLocale);
+            const pdfPath = getResumePdfPath(documentLocale);
 
             return (
               <section
                 key={documentLocale}
                 className="rounded-[28px] border border-black/10 bg-[linear-gradient(180deg,rgba(248,250,252,0.96),rgba(255,255,255,1))] p-6 shadow-[0_16px_48px_rgba(15,23,42,0.06)]"
               >
-                <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-400">
+                <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-500">
                   {documentLocale.toUpperCase()}
                 </p>
                 <h2 className="mt-3 text-2xl font-bold tracking-tight text-gray-900">
@@ -77,16 +90,26 @@ export default async function ResumePage({
                 <p className="mt-4 text-sm leading-7 text-gray-600 sm:text-base">
                   {content.audience}
                 </p>
-                <p className="mt-3 text-xs uppercase tracking-[0.18em] text-gray-400">
+                <p className="mt-3 text-xs uppercase tracking-[0.18em] text-gray-500">
                   {content.summary}
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
+                  <TrackedExternalLink
+                    href={pdfPath}
+                    target="_blank"
+                    rel="noopener"
+                    eventName="resume_view_click"
+                    eventParams={{ locale, document_locale: documentLocale, target: "pdf", source: "resume_hub", cta_id: `resume_hub_pdf_${documentLocale}` }}
+                    className="brand-button-primary rounded-full px-5 py-3 text-sm font-medium"
+                  >
+                    {copy(locale, "Open PDF", "Abrir PDF")}
+                  </TrackedExternalLink>
                   <TrackedLink
                     href={`/${locale}/resume/${documentLocale}`}
                     eventName="resume_view_click"
-                    eventParams={{ locale, document_locale: documentLocale, source: "resume_hub" }}
-                    className="brand-button-primary rounded-full px-5 py-3 text-sm font-medium"
+                    eventParams={{ locale, document_locale: documentLocale, target: "html", source: "resume_hub", cta_id: `resume_hub_html_${documentLocale}` }}
+                    className="brand-button-secondary rounded-full px-5 py-3 text-sm font-medium"
                   >
                     {copy(locale, "Open HTML version", "Abrir versao HTML")}
                   </TrackedLink>
@@ -107,7 +130,7 @@ export default async function ResumePage({
 
         <div className="mt-10 grid gap-4 rounded-[28px] border border-dashed border-black/10 bg-[var(--surface)] p-6 md:grid-cols-3">
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-400">
+            <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-500">
               {copy(locale, "Best default", "Melhor padrao")}
             </p>
             <p className="mt-3 text-sm leading-6 text-gray-700">
@@ -119,7 +142,7 @@ export default async function ResumePage({
             </p>
           </div>
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-400">
+            <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-500">
               {copy(locale, "PDF path", "Caminho para PDF")}
             </p>
             <p className="mt-3 text-sm leading-6 text-gray-700">
@@ -131,7 +154,7 @@ export default async function ResumePage({
             </p>
           </div>
           <div>
-            <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-400">
+            <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-500">
               {copy(locale, "Backup source", "Fonte de backup")}
             </p>
             <p className="mt-3 text-sm leading-6 text-gray-700">

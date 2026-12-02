@@ -39,7 +39,7 @@ export async function subscribeToNewsletter(input: SubscribeInput) {
             : "Your newsletter subscription is confirmed",
         html:
           input.locale === "pt"
-            ? "<p>Obrigado por se inscrever. Em breve voce recebera novos artigos, projetos e referencias ligando GitHub, site e LinkedIn.</p>"
+            ? "<p>Obrigado por se inscrever. Em breve você receberá novos artigos, projetos e referências ligando GitHub, site e LinkedIn.</p>"
             : "<p>Thanks for subscribing. You will receive new articles, project stories, and references that connect GitHub, the site, and LinkedIn.</p>",
       });
     } catch (error) {

@@ -1,8 +1,10 @@
 "use client";
 
 import { ComponentPropsWithoutRef, MouseEvent } from "react";
+import { usePathname } from "next/navigation";
 
 import { trackEvent } from "@/lib/analytics";
+import { describeLink } from "@/lib/outbound";
 
 type TrackedExternalLinkProps = ComponentPropsWithoutRef<"a"> & {
   eventName: string;
@@ -15,8 +17,13 @@ export function TrackedExternalLink({
   onClick,
   ...props
 }: TrackedExternalLinkProps) {
+  const pathname = usePathname();
+
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
-    trackEvent(eventName, eventParams);
+    const description =
+      typeof props.href === "string" ? describeLink(props.href, pathname) : {};
+    // Explicit params from the call site win over the derived ones.
+    trackEvent(eventName, { ...description, ...eventParams });
     onClick?.(event);
   }
 

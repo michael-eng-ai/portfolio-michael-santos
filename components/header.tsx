@@ -13,6 +13,7 @@ export function Header({ locale }: HeaderProps) {
     { href: localePath(locale, "/articles"), label: copy(locale, "Insights", "Insights"), target: "articles" },
     { href: localePath(locale, "/news"), label: copy(locale, "News", "Noticias"), target: "news" },
     { href: localePath(locale, "/radar"), label: copy(locale, "Radar", "Radar"), target: "radar" },
+    { href: localePath(locale, "/resume"), label: copy(locale, "Resume", "Currículo"), target: "resume" },
     { href: localePath(locale, "/contact"), label: copy(locale, "Contact", "Contato"), target: "contact" },
   ];
 
@@ -28,7 +29,7 @@ export function Header({ locale }: HeaderProps) {
           {siteConfig.name}
         </TrackedLink>
 
-        <nav className="hidden items-center gap-10 lg:flex">
+        <nav className="hidden items-center gap-7 xl:gap-10 lg:flex">
           {navItems.map((item) => (
             <TrackedLink
               key={item.href}

@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { ProjectCard } from "@/components/project-card";
 import { StructuredData } from "@/components/structured-data";
 import { TrackedLink } from "@/components/tracked-link";
@@ -7,7 +8,7 @@ import {
   buildItemListJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
-import { Locale, copy, localePath } from "@/lib/site";
+import { Locale, copy, localePath, isLocale } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -15,6 +16,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    return {};
+  }
+
   const locale = rawLocale as Locale;
 
   return buildPageMetadata({
@@ -40,6 +46,11 @@ export default async function ProjectsPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    notFound();
+  }
+
   const locale = rawLocale as Locale;
   const projects = await getProjects();
 

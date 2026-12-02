@@ -280,24 +280,24 @@ export default async function ProjectDetailPage({
             {snapshot ? (
               <div className="mt-4 grid grid-cols-2 gap-3 text-sm text-gray-600">
                 <div>
-                  <p className="text-gray-400">Stars</p>
+                  <p className="text-gray-500">Stars</p>
                   <p>{snapshot.stars}</p>
                 </div>
                 <div>
-                  <p className="text-gray-400">Forks</p>
+                  <p className="text-gray-500">Forks</p>
                   <p>{snapshot.forks}</p>
                 </div>
                 <div>
-                  <p className="text-gray-400">Issues</p>
+                  <p className="text-gray-500">Issues</p>
                   <p>{snapshot.openIssues}</p>
                 </div>
                 <div>
-                  <p className="text-gray-400">Updated</p>
+                  <p className="text-gray-500">Updated</p>
                   <p>{snapshot.updatedAt ?? "-"}</p>
                 </div>
               </div>
             ) : (
-              <p className="mt-4 text-sm text-gray-400">
+              <p className="mt-4 text-sm text-gray-500">
                 {copy(
                   locale,
                   "This block can be enriched with live repository metadata when GitHub sync is configured.",

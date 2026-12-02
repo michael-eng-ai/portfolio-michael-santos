@@ -213,24 +213,6 @@ export default async function ArticleDetailPage({
           ]),
         ]}
       />
-      <ContentJourney
-        locale={locale}
-        sourceType="article"
-        sourceSlug={article.slug}
-        eyebrow={copy(locale, "Recommended path", "Trilha recomendada")}
-        title={copy(
-          locale,
-          "Use this insight in three moves",
-          "Use este insight em tres movimentos",
-        )}
-        description={copy(
-          locale,
-          "Read the framing, connect it to implementation proof, then keep the weekly signal loop alive so this page turns into a longer relationship with the site.",
-          "Leia o enquadramento, conecte-o a prova de implementacao e depois mantenha vivo o loop semanal de sinais para que esta pagina vire uma relacao mais longa com o site.",
-        )}
-        location="article_journey"
-        steps={journeySteps}
-      />
       <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
         <article className="section-card overflow-hidden rounded-2xl">
           <EditorialCover
@@ -376,6 +358,27 @@ export default async function ArticleDetailPage({
             </div>
           </section>
         </aside>
+      </div>
+
+      <div className="mt-8">
+        <ContentJourney
+          locale={locale}
+          sourceType="article"
+          sourceSlug={article.slug}
+          eyebrow={copy(locale, "Recommended path", "Trilha recomendada")}
+          title={copy(
+            locale,
+            "Use this insight in three moves",
+            "Use este insight em tres movimentos",
+          )}
+          description={copy(
+            locale,
+            "Read the framing, connect it to implementation proof, then follow the weekly signals behind it.",
+            "Leia o enquadramento, conecte-o à prova de implementação e depois acompanhe os sinais semanais por trás dele.",
+          )}
+          location="article_journey"
+          steps={journeySteps}
+        />
       </div>
 
       <TopicCluster

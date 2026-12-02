@@ -92,7 +92,7 @@ export function ArticlesExplorer({ locale, articles }: ArticlesExplorerProps) {
             onClick={() => setTag("")}
             className={`rounded-full border px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] transition ${
               !tag
-                ? "border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary)]"
+                ? "border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary-strong)]"
                 : "border-gray-200 text-gray-600 hover:border-gray-300"
             }`}
           >
@@ -113,7 +113,7 @@ export function ArticlesExplorer({ locale, articles }: ArticlesExplorerProps) {
               }}
               className={`rounded-full border px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] transition ${
                 tag === value
-                  ? "border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary)]"
+                  ? "border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary-strong)]"
                   : "border-gray-200 text-gray-600 hover:border-gray-300"
               }`}
             >

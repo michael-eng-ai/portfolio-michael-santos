@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     if (payload.website.trim().length > 0) {
       return NextResponse.json({
         success: true,
-        message: locale === "pt" ? "Inscricao concluida." : "Subscription completed.",
+        message: locale === "pt" ? "Inscrição concluída." : "Subscription completed.",
       });
     }
 
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: payload.locale === "pt" ? "Inscricao concluida." : "Subscription completed.",
+      message: payload.locale === "pt" ? "Inscrição concluída." : "Subscription completed.",
     });
   } catch (error) {
     console.error("Newsletter subscription failed:", toErrorMessage(error));
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
         success: false,
         message:
           locale === "pt"
-            ? "Nao foi possivel concluir a inscricao agora. Tente novamente em instantes."
+            ? "Não foi possível concluir a inscrição agora. Tente novamente em instantes."
             : "We could not complete your subscription right now. Please try again in a moment.",
       },
       { status: error instanceof z.ZodError ? 400 : 500 },

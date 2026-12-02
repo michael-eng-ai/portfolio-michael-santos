@@ -24,7 +24,7 @@ export function NewsCard({
 
   return (
     <article className="group bg-white p-8 transition-all duration-500 monolith-shadow hover:bg-gray-50 md:p-10">
-      <time className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">
+      <time className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">
         {sourceInitials(item.sourceName)} — {formatDisplayDate(item.publishedAt, locale)}
       </time>
       <h3 className="mb-4 mt-4 text-xl font-bold uppercase leading-tight tracking-tight text-gray-900 transition-colors group-hover:text-[var(--primary)] md:text-2xl">
@@ -56,7 +56,7 @@ export function NewsCard({
           rel="noreferrer"
           eventName="external_link_click"
           eventParams={{ channel: "source", location: `${location}_source`, slug: item.slug }}
-          className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 transition hover:text-gray-700"
+          className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 transition hover:text-gray-700"
         >
           {copy(locale, "Source", "Fonte")}
         </TrackedExternalLink>
