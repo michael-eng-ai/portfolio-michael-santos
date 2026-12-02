@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "self-healing-data-pipeline-with-claude-mcp-and-python",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.788Z",
+  "generatedAt": "2026-12-01T11:39:03.872Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/self-healing-data-pipeline-with-claude-mcp-and-python.jpg",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Implement a self-healing data pipeline with Claude MCP to autonomously detect, patch, and recover from upstream schema drift without manual on-call triage.",
-      "body": "Implement a self-healing data pipeline with Claude MCP to autonomously detect, patch, and recover from upstream schema drift without manual on-call triage.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente um pipeline de dados auto-regenerável com Claude MCP para detectar, corrigir e recuperar desvios de esquema sem intervenção manual no plantão.",
-      "body": "Implemente um pipeline de dados auto-regenerável com Claude MCP para detectar, corrigir e recuperar desvios de esquema sem intervenção manual no plantão.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

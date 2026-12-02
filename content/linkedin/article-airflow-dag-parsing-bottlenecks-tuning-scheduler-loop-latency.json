@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "airflow-dag-parsing-bottlenecks-tuning-scheduler-loop-latency",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.761Z",
+  "generatedAt": "2026-12-01T11:39:03.853Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/airflow-dag-parsing-bottlenecks-tuning-scheduler-loop-latency.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Airflow DAG parsing bottlenecks stall hourly schedules and trigger false SLA misses.",
-      "body": "Airflow DAG parsing bottlenecks stall hourly schedules and trigger false SLA misses. Learn how to tune file parsing intervals and isolate scheduler loops.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Learn how to tune file parsing intervals and isolate scheduler loops.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Gargalos de parsing no Airflow atrasam execuções e causam falsos alertas de SLA.",
-      "body": "Gargalos de parsing no Airflow atrasam execuções e causam falsos alertas de SLA. Veja como configurar o loop do scheduler e otimizar processos DAG.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Veja como configurar o loop do scheduler e otimizar processos DAG.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

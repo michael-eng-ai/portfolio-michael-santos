@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "flink-rocksdb-memory-tuning-for-high-throughput-joins",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.776Z",
+  "generatedAt": "2026-12-01T11:39:03.863Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/flink-rocksdb-memory-tuning-for-high-throughput-joins.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Prevent out-of-memory crashes during streaming joins using Flink RocksDB memory tuning.",
-      "body": "Prevent out-of-memory crashes during streaming joins using Flink RocksDB memory tuning. Balance off-heap allocations, block cache, and compaction threads.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Balance off-heap allocations, block cache, and compaction threads.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Evite falhas de memória em joins contínuos usando ajuste de memória Flink RocksDB.",
-      "body": "Evite falhas de memória em joins contínuos usando ajuste de memória Flink RocksDB. Equilibre alocações fora do heap, block cache e threads de compactação.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Equilibre alocações fora do heap, block cache e threads de compactação.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

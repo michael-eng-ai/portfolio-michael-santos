@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "data-governance-quality-framework",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.823Z",
+  "generatedAt": "2026-12-01T11:39:03.894Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "A production-grade framework that embeds data quality validation, contract enforcement, and governance checks into every layer of the data pipeline, from ingestion to mart delivery.",
-      "body": "A production-grade framework that embeds data quality validation, contract enforcement, and governance checks into every layer of the data pipeline, from ingestion to mart delivery.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Open the project case on the site and inspect the GitHub implementation."
     },
     "pt": {
       "hook": "Um framework production-grade que embute validacao de qualidade, contratos de dados e checks de governanca em cada camada do pipeline, da ingestao a entrega de marts.",
-      "body": "Um framework production-grade que embute validacao de qualidade, contratos de dados e checks de governanca em cada camada do pipeline, da ingestao a entrega de marts.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Abra o case do projeto no site e inspecione a implementação no GitHub."
     }
   }

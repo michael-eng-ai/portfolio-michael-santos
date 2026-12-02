@@ -1,0 +1,29 @@
+{
+  "slug": "article-ml-based-query-cost-prediction-for-trino-clusters",
+  "sourceType": "article",
+  "sourceSlug": "ml-based-query-cost-prediction-for-trino-clusters",
+  "status": "draft",
+  "generatedAt": "2026-12-01T11:39:04.425Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/ml-based-query-cost-prediction-for-trino-clusters.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/ml-based-query-cost-prediction-for-trino-clusters?utm_source=x&utm_medium=social&utm_campaign=ml-based-query-cost-prediction-for-trino-clusters&utm_content=en",
+    "pt": "https://michael.business/pt/articles/ml-based-query-cost-prediction-for-trino-clusters?utm_source=x&utm_medium=social&utm_campaign=ml-based-query-cost-prediction-for-trino-clusters&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "In a simulated Trino example, average error falls from 5 to 4 GB. Both models still miss the same 23 GB query.\n\nhttps://michael.business/en/articles/ml-based-query-cost-prediction-for-trino-clusters?utm_source=x&utm_medium=social&utm_campaign=ml-based-query-cost-prediction-for-trino-clusters&utm_content=en",
+        "Before blocking queries, count missed large reads and false alarms. Keep plan estimates separate from physical input measured after execution."
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Num exemplo simulado no Trino, o erro médio cai de 5 para 4 GB. Os dois modelos ainda deixam passar a mesma consulta de 23 GB.\n\nhttps://michael.business/pt/articles/ml-based-query-cost-prediction-for-trino-clusters?utm_source=x&utm_medium=social&utm_campaign=ml-based-query-cost-prediction-for-trino-clusters&utm_content=pt",
+        "Antes de bloquear consultas, conte os falsos alertas e as leituras grandes que passaram sem aviso. Separe a estimativa do plano da leitura física registrada após a execução."
+      ]
+    }
+  }
+}

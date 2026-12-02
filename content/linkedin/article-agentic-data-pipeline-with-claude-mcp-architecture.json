@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "agentic-data-pipeline-with-claude-mcp-architecture",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.784Z",
+  "generatedAt": "2026-12-01T11:39:03.869Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/agentic-data-pipeline-with-claude-mcp-architecture.jpg",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Deploy an agentic data pipeline with Claude MCP to resolve schema drift autonomously and eliminate manual recovery tasks on critical infrastructure.",
-      "body": "Deploy an agentic data pipeline with Claude MCP to resolve schema drift autonomously and eliminate manual recovery tasks on critical infrastructure.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente um pipeline de dados agente com Claude MCP para resolver schema drift e eliminar tarefas de recuperação manual em sua infraestrutura.",
-      "body": "Implemente um pipeline de dados agente com Claude MCP para resolver schema drift e eliminar tarefas de recuperação manual em sua infraestrutura.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

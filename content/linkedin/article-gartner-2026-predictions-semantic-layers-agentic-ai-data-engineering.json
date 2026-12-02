@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "gartner-2026-predictions-semantic-layers-agentic-ai-data-engineering",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.809Z",
+  "generatedAt": "2026-12-01T11:39:03.884Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Gartner 2026 predictions reveal how semantic layers and agentic AI automate data pipelines.",
-      "body": "Gartner 2026 predictions reveal how semantic layers and agentic AI automate data pipelines. Explore practical strategies for governance and infrastructure using dbt, Kafka, and Iceberg.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Explore practical strategies for governance and infrastructure using dbt, Kafka, and Iceberg.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Previsões Gartner 2026 mostram como camadas semânticas e IA agentiva automatizam pipelines.",
-      "body": "Previsões Gartner 2026 mostram como camadas semânticas e IA agentiva automatizam pipelines. Aprenda estratégias práticas de governança e infraestrutura com dbt, Kafka e Iceberg.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Aprenda estratégias práticas de governança e infraestrutura com dbt, Kafka e Iceberg.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

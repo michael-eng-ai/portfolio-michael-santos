@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "from-static-orchestration-to-agentic-pipelines-productionizing-model-context-protocol-for-data-infrastructure",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.799Z",
+  "generatedAt": "2026-12-01T11:39:03.877Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Productionize Model Context Protocol to build agentic data pipelines that autonomously detect schema drift, enforce governance contracts, and eliminate 3 AM on-call interruptions.",
-      "body": "Productionize Model Context Protocol to build agentic data pipelines that autonomously detect schema drift, enforce governance contracts, and eliminate 3 AM on-call interruptions.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Transforme DAGs estáticos em pipelines agenticos productionizando o MCP para detectar schema drift, impor contratos e eliminar chamadas de emergência às 3h da manhã.",
-      "body": "Transforme DAGs estáticos em pipelines agenticos productionizando o MCP para detectar schema drift, impor contratos e eliminar chamadas de emergência às 3h da manhã.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

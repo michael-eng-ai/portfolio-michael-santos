@@ -1,0 +1,27 @@
+{
+  "slug": "article-ml-based-query-cost-prediction-for-trino-clusters",
+  "sourceType": "article",
+  "sourceSlug": "ml-based-query-cost-prediction-for-trino-clusters",
+  "status": "draft",
+  "generatedAt": "2026-12-01T11:39:03.848Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/ml-based-query-cost-prediction-for-trino-clusters.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/ml-based-query-cost-prediction-for-trino-clusters?utm_source=linkedin&utm_medium=social&utm_campaign=ml-based-query-cost-prediction-for-trino-clusters&utm_content=en",
+    "pt": "https://michael.business/pt/articles/ml-based-query-cost-prediction-for-trino-clusters?utm_source=linkedin&utm_medium=social&utm_campaign=ml-based-query-cost-prediction-for-trino-clusters&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "In a simulation, average error fell from 5 to 4 GB. The 23 GB query still slipped through.",
+      "body": "In a four-query simulation, both models miss the same above-threshold read and raise the same false alarm. I show how to separate plan estimates from observed physical input in Trino and test an alert before using it to block queries.",
+      "cta": "See the four queries and evaluation criteria in the article."
+    },
+    "pt": {
+      "hook": "Num teste simulado, o erro médio caiu de 5 para 4 GB. A consulta de 23 GB ainda passou sem alerta.",
+      "body": "Num exemplo simulado com quatro consultas, os dois modelos deixam passar a mesma leitura acima do limite e disparam o mesmo falso alerta. Mostro como separar a estimativa do plano da leitura física observada no Trino e testar o alerta antes de bloquear consultas.",
+      "cta": "Veja as quatro consultas e os critérios de avaliação no artigo."
+    }
+  }
+}

@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "parquet-bloom-filter-tuning-for-high-cardinality-scans",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.762Z",
+  "generatedAt": "2026-12-01T11:39:03.855Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/parquet-bloom-filter-tuning-for-high-cardinality-scans.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Parquet Bloom Filter tuning resolves analytical query scan timeouts and reduces Amazon S3 read bytes by 68% during high-cardinality telemetry point lookups.",
-      "body": "Parquet Bloom Filter tuning resolves analytical query scan timeouts and reduces Amazon S3 read bytes by 68% during high-cardinality telemetry point lookups.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "O ajuste de Bloom Filter no Parquet elimina timeouts e reduz em 68% os bytes lidos no S3 em consultas analíticas pontuais de altíssima cardinalidade.",
-      "body": "O ajuste de Bloom Filter no Parquet elimina timeouts e reduz em 68% os bytes lidos no S3 em consultas analíticas pontuais de altíssima cardinalidade.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

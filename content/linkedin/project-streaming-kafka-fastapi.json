@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "streaming-kafka-fastapi",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.821Z",
+  "generatedAt": "2026-12-01T11:39:03.893Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "An event-driven serving path where Kafka carries market-style events, Redis holds current state, and FastAPI exposes low-latency endpoints for live consumption.",
-      "body": "An event-driven serving path where Kafka carries market-style events, Redis holds current state, and FastAPI exposes low-latency endpoints for live consumption.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Open the project case on the site and inspect the GitHub implementation."
     },
     "pt": {
       "hook": "Um caminho de serving orientado a eventos em que Kafka carrega eventos de mercado, Redis segura o estado atual e FastAPI expoe endpoints de baixa latencia para consumo vivo.",
-      "body": "Um caminho de serving orientado a eventos em que Kafka carrega eventos de mercado, Redis segura o estado atual e FastAPI expoe endpoints de baixa latencia para consumo vivo.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Abra o case do projeto no site e inspecione a implementação no GitHub."
     }
   }

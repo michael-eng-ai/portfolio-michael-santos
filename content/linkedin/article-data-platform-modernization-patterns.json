@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "data-platform-modernization-patterns",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.818Z",
+  "generatedAt": "2026-12-01T11:39:03.891Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Move beyond tool migration with data platform modernization patterns that separate responsibilities, ensure auditable transformations, and deliver reliable data freshness to the business.",
-      "body": "Move beyond tool migration with data platform modernization patterns that separate responsibilities, ensure auditable transformations, and deliver reliable data freshness to the business.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Saia da migração de ferramentas com padrões de modernização de plataforma de dados que separam responsabilidades, garantem transformações auditáveis e entregam dados confiáveis ao negócio.",
-      "body": "Saia da migração de ferramentas com padrões de modernização de plataforma de dados que separam responsabilidades, garantem transformações auditáveis e entregam dados confiáveis ao negócio.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }
