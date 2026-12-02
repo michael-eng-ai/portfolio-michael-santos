@@ -1,14 +1,17 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { notFound } from "next/navigation";
+import { ArrowRight, Download, Linkedin, Mail } from "lucide-react";
 
 import { EntryPaths } from "@/components/entry-paths";
 import { NewsCard } from "@/components/news-card";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { TrackedExternalLink } from "@/components/tracked-external-link";
 import { TrackedLink } from "@/components/tracked-link";
 import { clampText, editorialLimits } from "@/lib/editorial";
 import { getArticles, getNewsReferences, getProjects } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo";
-import { Locale, copy, localePath } from "@/lib/site";
+import { getDefaultResumeDocument, getResumePdfPath } from "@/lib/resume";
+import { Locale, copy, isLocale, localePath, siteConfig } from "@/lib/site";
 
 export const revalidate = 600;
 
@@ -18,6 +21,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    return {};
+  }
+
   const locale = rawLocale as Locale;
 
   return buildPageMetadata({
@@ -51,7 +59,13 @@ export default async function LocaleHomePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+
+  if (!isLocale(rawLocale)) {
+    notFound();
+  }
+
   const locale = rawLocale as Locale;
+  const resumePdfPath = getResumePdfPath(getDefaultResumeDocument(locale));
   const [projects, articles, news] = await Promise.all([
     getProjects(),
     getArticles(),
@@ -63,7 +77,7 @@ export default async function LocaleHomePage({
   const featuredNews = news.slice(0, 3);
   const entryPaths = [
     {
-      eyebrow: copy(locale, "Return visits", "Retorno recorrente"),
+      eyebrow: copy(locale, "Fresh context", "Contexto atual"),
       title: copy(locale, "Start with market signals", "Comece pelos sinais de mercado"),
       description: copy(
         locale,
@@ -102,17 +116,17 @@ export default async function LocaleHomePage({
       ctaLabel: copy(locale, "Browse the execution proof", "Ver a prova de execucao"),
     },
     {
-      eyebrow: copy(locale, "Retention", "Retencao"),
-      title: copy(locale, "Stay on the weekly loop", "Fique no loop semanal"),
+      eyebrow: copy(locale, "Newsletter", "Newsletter"),
+      title: copy(locale, "Get the weekly note", "Receba a nota semanal"),
       description: copy(
         locale,
-        "Choose the newsletter if you want the shortest path to repeat value without needing to remember to come back.",
-        "Escolha a newsletter se quiser o caminho mais curto para valor recorrente sem precisar lembrar de voltar.",
+        "One short email per week: a market shift, an implementation pattern and a proof worth studying.",
+        "Um e-mail curto por semana: uma mudança de mercado, um padrão de implementação e uma prova que vale estudar.",
       ),
       href: localePath(locale, "/newsletter"),
       target: "newsletter",
       targetType: "newsletter" as const,
-      ctaLabel: copy(locale, "Get the weekly signal pack", "Receber o pacote semanal"),
+      ctaLabel: copy(locale, "Get the weekly note", "Receber a nota semanal"),
     },
   ];
 
@@ -124,61 +138,94 @@ export default async function LocaleHomePage({
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--primary)]/30 to-transparent" />
         <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto max-w-4xl text-center">
-              <span className="mb-6 inline-flex rounded-full border border-[var(--primary)]/15 bg-white/70 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.28em] text-[var(--primary)] shadow-sm backdrop-blur">
-                {copy(locale, "Data Engineering, AI Strategy, And Market Signals", "Engenharia de Dados, Estrategia de IA e Sinais de Mercado")}
+            <span className="mb-6 inline-flex rounded-full border border-[var(--primary)]/15 bg-white/70 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--primary-strong)] shadow-sm backdrop-blur sm:tracking-[0.28em]">
+              {copy(locale, "Senior Data Engineer · João Pessoa, Brazil", "Engenheiro de Dados Sênior · João Pessoa, Brasil")}
+            </span>
+            <h1 className="text-4xl font-extrabold leading-[0.98] tracking-tighter text-gray-950 sm:text-5xl md:text-7xl">
+              {copy(locale, "Michael Santos", "Michael Santos")}
+              <br />
+              <span className="gradient-text">
+                {copy(locale, "Data pipelines that hold up in production.", "Pipelines de dados que aguentam produção.")}
               </span>
-              <h1 className="text-4xl font-extrabold leading-[0.92] tracking-tighter text-gray-950 sm:text-5xl md:text-7xl">
-                {copy(locale, "From Market Pressure To", "Da Pressao de Mercado ao")}
-                <br />
-                <span className="gradient-text">
-                  {copy(locale, "Intelligent Growth.", "Crescimento Inteligente.")}
-                </span>
-              </h1>
-              <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600 sm:text-xl">
-                {copy(
-                  locale,
-                  "Case studies, strategic writing, and curated signals that show how modern data and AI work turns into measurable business leverage.",
-                  "Casos, analises estrategicas e sinais curados que mostram como trabalho moderno de dados e IA vira alavancagem mensuravel de negocio.",
-                )}
-              </p>
-              <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-5">
-                <TrackedLink
-                  href={localePath(locale, "/projects")}
-                  eventName="navigation_click"
-                  eventParams={{ location: "home_hero", target: "projects", locale }}
-                  className="w-full rounded-full bg-[var(--primary)] px-10 py-4 text-center text-base font-bold text-white transition hover:opacity-90 sm:w-auto sm:text-lg"
-                >
-                  {copy(locale, "See How It Works", "Veja Como Funciona")}
-                </TrackedLink>
-                <TrackedLink
-                  href={localePath(locale, "/radar")}
-                  eventName="navigation_click"
-                  eventParams={{ location: "home_hero", target: "radar", locale }}
-                  className="w-full rounded-full border border-gray-300 bg-white px-10 py-4 text-center text-base font-bold text-gray-900 transition hover:border-gray-400 hover:bg-gray-50 sm:w-auto sm:text-lg"
-                >
-                  {copy(locale, "Explore Tech Radar", "Explorar Tech Radar")}
-                </TrackedLink>
-              </div>
-              <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-gray-600">
-                <TrackedLink
-                  href={localePath(locale, "/articles")}
-                  eventName="navigation_click"
-                  eventParams={{ location: "home_hero", target: "articles", locale }}
-                  className="inline-flex items-center gap-2 transition hover:text-[var(--primary)]"
-                >
-                  {copy(locale, "Read the latest insights", "Ler os insights mais recentes")}
-                  <ArrowRight aria-hidden="true" size={14} />
-                </TrackedLink>
-                <TrackedLink
-                  href={localePath(locale, "/newsletter")}
-                  eventName="navigation_click"
-                  eventParams={{ location: "home_hero", target: "newsletter", locale }}
-                  className="inline-flex items-center gap-2 transition hover:text-[var(--primary)]"
-                >
-                  {copy(locale, "Get the weekly signal pack", "Receber o pacote semanal de sinais")}
-                  <ArrowRight aria-hidden="true" size={14} />
-                </TrackedLink>
-              </div>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600 sm:text-xl">
+              {copy(
+                locale,
+                "I design and run cloud data platforms on AWS, Azure and GCP: lakehouse, batch, CDC and streaming, with data quality and governance, in regulated, data-intensive environments.",
+                "Projeto e opero plataformas de dados em nuvem na AWS, Azure e GCP: lakehouse, batch, CDC e streaming, com qualidade e governança de dados, em ambientes regulados e de dados intensivos.",
+              )}
+            </p>
+            <ul className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-center gap-2" aria-label={copy(locale, "Main stack", "Stack principal")}>
+              {["Spark / PySpark", "Databricks", "dbt", "Airflow", "Terraform", "Kafka", "SQL", "AWS", "Azure", "GCP"].map((tech) => (
+                <li key={tech} className="rounded-full border border-gray-300 bg-white/80 px-3 py-1 text-xs font-semibold text-gray-800">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
+              <TrackedExternalLink
+                href={resumePdfPath}
+                target="_blank"
+                rel="noopener"
+                eventName="resume_view_click"
+                eventParams={{ location: "home_hero", target: "pdf", cta_id: "home_hero_resume", locale }}
+                className="brand-button-primary inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-bold sm:text-lg"
+              >
+                <Download aria-hidden="true" size={18} />
+                {copy(locale, "Résumé (PDF)", "Currículo (PDF)")}
+              </TrackedExternalLink>
+              <TrackedExternalLink
+                href={siteConfig.linkedinUrl}
+                target="_blank"
+                rel="noopener"
+                eventName="contact_click"
+                eventParams={{ channel: "linkedin", location: "home_hero", cta_id: "home_hero_linkedin", locale }}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-8 py-4 text-base font-bold text-gray-900 transition hover:border-gray-400 hover:bg-gray-50 sm:text-lg"
+              >
+                <Linkedin aria-hidden="true" size={18} />
+                LinkedIn
+              </TrackedExternalLink>
+              <TrackedLink
+                href={localePath(locale, "/contact")}
+                eventName="contact_click"
+                eventParams={{ channel: "contact_page", location: "home_hero", cta_id: "home_hero_contact", locale }}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-8 py-4 text-base font-bold text-gray-900 transition hover:border-gray-400 hover:bg-gray-50 sm:text-lg"
+              >
+                <Mail aria-hidden="true" size={18} />
+                {copy(locale, "Get in touch", "Entrar em contato")}
+              </TrackedLink>
+            </div>
+            <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-gray-700">
+              <TrackedLink
+                href={localePath(locale, "/projects")}
+                eventName="navigation_click"
+                eventParams={{ location: "home_hero", target: "projects", locale }}
+                className="inline-flex items-center gap-2 transition hover:text-[var(--primary)]"
+              >
+                {copy(locale, "See case studies", "Ver casos de sucesso")}
+                <ArrowRight aria-hidden="true" size={14} />
+              </TrackedLink>
+              <TrackedExternalLink
+                href={siteConfig.githubUrl}
+                target="_blank"
+                rel="noopener"
+                eventName="external_link_click"
+                eventParams={{ channel: "github", location: "home_hero", cta_id: "home_hero_github", locale }}
+                className="inline-flex items-center gap-2 transition hover:text-[var(--primary)]"
+              >
+                {copy(locale, "Code on GitHub", "Código no GitHub")}
+                <ArrowRight aria-hidden="true" size={14} />
+              </TrackedExternalLink>
+              <TrackedLink
+                href={localePath(locale, "/articles")}
+                eventName="navigation_click"
+                eventParams={{ location: "home_hero", target: "articles", locale }}
+                className="inline-flex items-center gap-2 transition hover:text-[var(--primary)]"
+              >
+                {copy(locale, "Read the insights", "Ler os insights")}
+                <ArrowRight aria-hidden="true" size={14} />
+              </TrackedLink>
+            </div>
           </div>
         </div>
       </section>
@@ -187,7 +234,7 @@ export default async function LocaleHomePage({
       <section className="border-y border-gray-200 bg-gray-50 px-6 py-10 md:px-20 md:py-12">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 md:grid-cols-4 md:gap-12">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
               {copy(locale, "Cloud Platforms", "Plataformas Cloud")}
             </p>
             <p className="mt-2 text-sm font-bold leading-relaxed text-gray-900">
@@ -195,7 +242,7 @@ export default async function LocaleHomePage({
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
               {copy(locale, "Data Stack", "Stack de Dados")}
             </p>
             <p className="mt-2 text-sm font-bold leading-relaxed text-gray-900">
@@ -203,7 +250,7 @@ export default async function LocaleHomePage({
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
               {copy(locale, "Pipelines in Production", "Pipelines em Producao")}
             </p>
             <p className="mt-2 text-sm font-bold leading-relaxed text-gray-900">
@@ -211,7 +258,7 @@ export default async function LocaleHomePage({
             </p>
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
               {copy(locale, "Everything Open Source", "Tudo Open Source")}
             </p>
             <p className="mt-2 text-sm font-bold leading-relaxed text-gray-900">
@@ -227,8 +274,8 @@ export default async function LocaleHomePage({
         title={copy(locale, "Use The Site By Intent, Not By Chance", "Use o Site por Intencao, Nao por Acaso")}
         description={copy(
           locale,
-          "Different visitors need different entry points. Pick the layer that matches your goal now, then let the internal links move you toward proof, context, and repeat value.",
-          "Visitantes diferentes precisam de entradas diferentes. Escolha a camada que combina com seu objetivo agora e deixe os links internos levarem voce ate prova, contexto e retorno recorrente.",
+          "Different visitors need different entry points. Pick the one that matches what you are looking for: market context, strategic writing, case studies or the weekly newsletter.",
+          "Visitantes diferentes precisam de entradas diferentes. Escolha a que combina com o que você procura: contexto de mercado, textos estratégicos, casos de sucesso ou a newsletter semanal.",
         )}
         paths={entryPaths}
       />
@@ -242,13 +289,13 @@ export default async function LocaleHomePage({
                 {copy(locale, "Fresh context", "Contexto atual")}
               </p>
               <h2 className="mt-4 text-3xl font-extrabold uppercase tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
-                {copy(locale, "Signals Worth Returning For", "Sinais Que Valem o Retorno")}
+                {copy(locale, "Market Signals Worth Reading", "Sinais de Mercado Que Valem a Leitura")}
               </h2>
               <p className="mt-4 text-lg leading-8 text-gray-600">
                 {copy(
                   locale,
-                  "The latest references are translated into business context and linked back to concrete delivery patterns. This is the part of the site designed to earn repeat visits.",
-                  "As referencias mais recentes sao traduzidas em contexto de negocio e conectadas de volta a padroes concretos de entrega. Esta e a parte do site pensada para gerar retorno recorrente.",
+                  "The latest references are translated into business context and linked back to concrete delivery patterns.",
+                  "As referências mais recentes são traduzidas em contexto de negócio e conectadas de volta a padrões concretos de entrega.",
                 )}
               </p>
             </div>
@@ -579,7 +626,7 @@ export default async function LocaleHomePage({
                   eventParams={{ content_type: "article", slug: article.slug, location: "home_articles", locale }}
                   className="group cursor-pointer bg-white p-10 transition-all duration-500 monolith-shadow hover:bg-gray-50"
                 >
-                  <time className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">
+                  <time className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">
                     {article.publishedAt}
                   </time>
                   <h4 className="mb-8 mt-6 text-xl font-bold uppercase leading-tight tracking-tight text-gray-900 transition-colors group-hover:text-[var(--primary)] md:text-2xl">

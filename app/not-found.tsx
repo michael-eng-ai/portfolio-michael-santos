@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import "@/app/globals.css";
 import { siteConfig } from "@/lib/site";
 
 const title = "Page not found";
@@ -31,14 +32,26 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="container-shell py-24">
-      <div className="section-card rounded-3xl p-10">
-        <p className="text-sm uppercase tracking-[0.3em] text-slate-400">404</p>
-        <h1 className="mt-3 text-4xl font-semibold text-white">Page not found</h1>
-        <p className="mt-4 max-w-xl text-slate-400">
-          The requested content does not exist or is no longer available.
-        </p>
-      </div>
-    </main>
+    <html lang="en">
+      <body className="bg-white text-gray-900 antialiased">
+        <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-24">
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-[var(--primary-strong)]">404</p>
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight">Page not found · Página não encontrada</h1>
+          <p className="mt-4 text-lg text-gray-600">
+            The requested content does not exist or is no longer available.
+            <br />
+            O conteúdo pedido não existe ou não está mais disponível.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="/en" className="brand-button-primary rounded-full px-6 py-3 text-sm font-bold">
+              Home (English)
+            </a>
+            <a href="/pt" className="brand-button-secondary rounded-full px-6 py-3 text-sm font-bold">
+              Início (Português)
+            </a>
+          </div>
+        </main>
+      </body>
+    </html>
   );
 }

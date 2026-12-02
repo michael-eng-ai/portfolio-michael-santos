@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 
 import { trackEvent } from "@/lib/analytics";
+import { resolveAnalyticsContext } from "@/lib/analytics-context";
 import { Locale, copy } from "@/lib/site";
 
 type NewsletterFormProps = {
@@ -33,7 +34,11 @@ export function NewsletterForm({
     setMessage("");
 
     try {
-      trackEvent("newsletter_submit_started", { locale, source });
+      trackEvent("newsletter_submit_started", {
+        locale,
+        source,
+        page_type: resolveAnalyticsContext(window.location.pathname).pageType,
+      });
 
       const response = await fetch("/api/newsletter/subscribe", {
         method: "POST",
@@ -59,7 +64,12 @@ export function NewsletterForm({
       );
       setEmail("");
       setWebsite("");
-      trackEvent("newsletter_signup", { locale, source });
+      trackEvent("newsletter_signup", {
+        locale,
+        source,
+        page_type: resolveAnalyticsContext(window.location.pathname).pageType,
+        method: "email",
+      });
     } catch (error) {
       setStatus("error");
       setMessage(
@@ -67,7 +77,11 @@ export function NewsletterForm({
           ? error.message
           : copy(locale, "Unexpected error.", "Erro inesperado."),
       );
-      trackEvent("newsletter_signup_error", { locale, source });
+      trackEvent("newsletter_signup_error", {
+        locale,
+        source,
+        page_type: resolveAnalyticsContext(window.location.pathname).pageType,
+      });
     }
   }
 
@@ -111,7 +125,7 @@ export function NewsletterForm({
             onChange={(event) => setEmail(event.target.value)}
             placeholder={copy(locale, "your@email.com", "seu@email.com")}
             required
-            className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 outline-none transition-colors focus:border-[var(--primary)]"
+            className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-500 outline-none transition-colors focus:border-[var(--primary)]"
           />
           <button
             type="submit"

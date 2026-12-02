@@ -25,6 +25,12 @@ function run() {
   );
   assert.equal(restorePortugueseDiacritics("engenharia de dados e cloud-native"), "engenharia de dados e cloud-native");
 
+  assert.equal(
+    restorePortugueseDiacritics("Voce recebe a inscricao e a retencao em tres passos"),
+    "Você recebe a inscrição e a retenção em três passos",
+  );
+  assert.equal(restorePortugueseDiacritics("Senior Data Engineer"), "Senior Data Engineer");
+
   const already = "A decisão da OpenAI não arquiteta pipelines.";
   assert.equal(restorePortugueseDiacritics(already), already);
   assert.equal(restorePortugueseDiacritics(restorePortugueseDiacritics("decisoes de negocio")), "decisões de negócio");

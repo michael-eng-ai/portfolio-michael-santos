@@ -25,7 +25,7 @@ export function ProjectCard({
     <article className="group bg-white p-8 transition-all duration-500 monolith-shadow hover:bg-gray-50 md:p-10">
       <div className="mb-4 flex flex-wrap gap-2">
         {project.tags.slice(0, 3).map((tag) => (
-          <span key={tag} className="rounded bg-[var(--primary)]/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[var(--primary)]">
+          <span key={tag} className="rounded bg-[var(--primary)]/10 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-[var(--primary-strong)]">
             {getTagLabel(tag)}
           </span>
         ))}
@@ -36,7 +36,7 @@ export function ProjectCard({
       <p className="mb-6 font-light leading-relaxed text-gray-500">
         {summary}
       </p>
-      <div className="mb-6 flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+      <div className="mb-6 flex flex-wrap gap-2 text-[10px] font-bold uppercase tracking-widest text-gray-500">
         {project.stack.slice(0, 4).map((item) => (
           <span key={item}>{item}</span>
         ))}
@@ -57,7 +57,7 @@ export function ProjectCard({
           rel="noreferrer"
           eventName="external_link_click"
           eventParams={{ channel: "github", location: `${location}_github`, slug: project.slug }}
-          className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 transition hover:text-[var(--accent-mint)]"
+          className="text-xs font-bold uppercase tracking-[0.2em] text-gray-500 transition hover:text-[var(--accent-mint)]"
         >
           {copy(locale, "GitHub", "GitHub")}
         </TrackedExternalLink>

@@ -1,3 +1,5 @@
+import { restorePortugueseDiacritics } from "@/lib/portuguese-text";
+
 export const locales = ["en", "pt"] as const;
 
 export type Locale = (typeof locales)[number];
@@ -65,7 +67,9 @@ export function isLocale(value: string): value is Locale {
 }
 
 export function copy(locale: Locale, en: string, pt: string) {
-  return locale === "pt" ? pt : en;
+  // Portuguese UI strings are authored without diacritics in many places;
+  // restore the common ones at render time so the PT site reads correctly.
+  return locale === "pt" ? restorePortugueseDiacritics(pt) : en;
 }
 
 export function localePath(locale: Locale, path = "") {

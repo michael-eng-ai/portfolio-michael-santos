@@ -168,10 +168,10 @@ export function TopicCluster({
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-wrap gap-2">
-                  <span className="rounded-full bg-[var(--primary)]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--primary)]">
+                  <span className="rounded-full bg-[var(--primary)]/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--primary-strong)]">
                     {getTypeLabel(locale, recommendation.type)}
                   </span>
-                  <span className="rounded-full bg-gray-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-gray-500">
+                  <span className="rounded-full bg-gray-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-gray-600">
                     {getReasonLabel(locale, recommendation)}
                   </span>
                 </div>

@@ -9,7 +9,7 @@ export async function GET() {
       (article) => `
         <item>
           <title><![CDATA[${article.locales.en.title}]]></title>
-          <link>${siteConfig.url}/en/articles/${article.slug}</link>
+          <link>${siteConfig.url}/en/articles/${article.slug}?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=${article.slug}</link>
           <guid>${siteConfig.url}/en/articles/${article.slug}</guid>
           <pubDate>${new Date(article.publishedAt).toUTCString()}</pubDate>
           <description><![CDATA[${article.locales.en.excerpt}]]></description>

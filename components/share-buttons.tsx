@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { trackEvent } from "@/lib/analytics";
 import { Locale, copy } from "@/lib/site";
+import { withSocialUtm } from "@/lib/utm";
 
 type ShareButtonsProps = {
   locale: Locale;
@@ -36,7 +37,10 @@ export function ShareButtons({
   linkedinPublishedUrl,
 }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
-  const linkedInHref = linkedinPublishedUrl?.trim() || buildLinkedInShareUrl(url);
+  // Site links shared from the page carry UTMs so shared traffic is attributable in GA4.
+  const sharedUrl = (source: "linkedin" | "x") =>
+    withSocialUtm(url, { source, medium: "share", campaign: slug, content: locale });
+  const linkedInHref = linkedinPublishedUrl?.trim() || buildLinkedInShareUrl(sharedUrl("linkedin"));
   const linkedInLabel = linkedinPublishedUrl?.trim()
     ? copy(locale, "Discuss on LinkedIn", "Discutir no LinkedIn")
     : "LinkedIn";
@@ -69,7 +73,7 @@ export function ShareButtons({
 
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">
+      <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">
         {copy(locale, "Share", "Compartilhar")}
       </span>
       <a
@@ -82,7 +86,7 @@ export function ShareButtons({
         {linkedInLabel}
       </a>
       <a
-        href={buildXShareUrl(url, title)}
+        href={buildXShareUrl(sharedUrl("x"), title)}
         target="_blank"
         rel="noreferrer"
         className={linkClassName}

@@ -8,6 +8,7 @@ import { TrackedLink } from "@/components/tracked-link";
 import {
   getResumeCardCopy,
   getResumeDownloadPath,
+  getResumePdfPath,
   getResumeMarkdown,
   isResumeDocumentLocale,
   resumeDocumentLocales,
@@ -74,6 +75,7 @@ export default async function ResumeDocumentPage({
   const content = getResumeCardCopy(locale, documentLocale);
   const markdown = await getResumeMarkdown(documentLocale);
   const downloadPath = getResumeDownloadPath(documentLocale);
+  const pdfPath = getResumePdfPath(documentLocale);
 
   return (
     <main className="px-6 pb-20 pt-28 md:px-20">
@@ -100,7 +102,7 @@ export default async function ResumeDocumentPage({
               <p className="mt-4 text-base leading-7 text-gray-600 sm:text-lg">
                 {content.audience}
               </p>
-              <p className="mt-3 text-sm uppercase tracking-[0.18em] text-gray-400">
+              <p className="mt-3 text-sm uppercase tracking-[0.18em] text-gray-500">
                 {content.summary}
               </p>
             </div>
@@ -114,10 +116,20 @@ export default async function ResumeDocumentPage({
               >
                 {copy(locale, "Back to resume hub", "Voltar para central de curriculos")}
               </TrackedLink>
+              <TrackedExternalLink
+                href={pdfPath}
+                target="_blank"
+                rel="noopener"
+                eventName="resume_view_click"
+                eventParams={{ locale, document_locale: documentLocale, target: "pdf", source: "resume_document", cta_id: `resume_document_pdf_${documentLocale}` }}
+                className="brand-button-primary rounded-full px-5 py-3 text-sm font-medium"
+              >
+                {copy(locale, "Open PDF", "Abrir PDF")}
+              </TrackedExternalLink>
               <PrintResumeButton
                 locale={locale}
                 documentLocale={documentLocale}
-                className="brand-button-primary rounded-full px-5 py-3 text-sm font-medium"
+                className="brand-button-secondary rounded-full px-5 py-3 text-sm font-medium"
               >
                 {copy(locale, "Print or save as PDF", "Imprimir ou salvar em PDF")}
               </PrintResumeButton>
@@ -138,7 +150,7 @@ export default async function ResumeDocumentPage({
           <div className="resume-sheet__accent" aria-hidden="true" />
           <div className="grid gap-8 border-b border-black/10 pb-8 sm:grid-cols-3">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-400">
+              <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-500">
                 {copy(locale, "Focus", "Foco")}
               </p>
               <p className="mt-3 text-sm leading-6 text-gray-700">
@@ -150,7 +162,7 @@ export default async function ResumeDocumentPage({
               </p>
             </div>
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-400">
+              <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-500">
                 {copy(locale, "Cloud span", "Cobertura cloud")}
               </p>
               <p className="mt-3 text-sm leading-6 text-gray-700">
@@ -158,7 +170,7 @@ export default async function ResumeDocumentPage({
               </p>
             </div>
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-400">
+              <p className="text-xs font-black uppercase tracking-[0.28em] text-gray-500">
                 {copy(locale, "Best use", "Melhor uso")}
               </p>
               <p className="mt-3 text-sm leading-6 text-gray-700">

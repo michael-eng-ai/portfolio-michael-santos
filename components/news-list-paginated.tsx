@@ -92,7 +92,7 @@ export function NewsListPaginated({
       </div>
 
       {pageItems.length === 0 && (
-        <p className="py-12 text-center text-gray-400">
+        <p className="py-12 text-center text-gray-500">
           {copy(locale, "No news found for this category.", "Nenhuma noticia encontrada para esta categoria.")}
         </p>
       )}

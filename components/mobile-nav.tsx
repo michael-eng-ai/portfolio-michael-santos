@@ -35,7 +35,7 @@ export function MobileNav({ locale }: MobileNavProps) {
     { href: localePath(locale, "/news"), label: copy(locale, "News", "Noticias"), target: "news" },
     { href: localePath(locale, "/radar"), label: copy(locale, "Radar", "Radar"), target: "radar" },
     { href: localePath(locale, "/newsletter"), label: copy(locale, "Newsletter", "Newsletter"), target: "newsletter" },
-    { href: localePath(locale, "/resume"), label: copy(locale, "Resume", "Curriculo"), target: "resume" },
+    { href: localePath(locale, "/resume"), label: copy(locale, "Resume", "Currículo"), target: "resume" },
     { href: localePath(locale, "/contact"), label: copy(locale, "Contact", "Contato"), target: "contact" },
   ];
 

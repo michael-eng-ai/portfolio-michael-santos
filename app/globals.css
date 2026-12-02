@@ -13,7 +13,7 @@
   --accent: #7c3aed;
   --accent-soft: #ede9fe;
   --accent-warm: #d97706;
-  --accent-mint: #059669;
+  --accent-mint: #047857;
   --border: rgba(0, 0, 0, 0.08);
   --success: #059669;
   --warning: #d97706;
@@ -45,9 +45,13 @@ h4,
   letter-spacing: -0.04em;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Keep in @layer base: an unlayered `a { color }` beats every Tailwind utility
+   (text-white, text-gray-500, hover:text-...) on anchors. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 .app-shell {

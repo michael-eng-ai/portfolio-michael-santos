@@ -2,7 +2,7 @@
 
 Senior Data Engineer | Spark, dbt, Airflow, Terraform | AWS, Azure, GCP | Lakehouse, Streaming, Analytics
 
-- Location: Joao Pessoa, Brazil
+- Location: João Pessoa, Brazil
 - Email: eng.michaelbarbosa@hotmail.com
 - LinkedIn: https://www.linkedin.com/in/michael-bs/
 - GitHub: https://github.com/michael-eng-ai
