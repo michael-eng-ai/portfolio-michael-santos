@@ -1,0 +1,27 @@
+{
+  "slug": "article-snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes",
+  "status": "draft",
+  "generatedAt": "2026-12-03T11:45:49.510Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Learn how a Snowflake materialized view…\n\nhttps://michael.business/en/articles/snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes&utm_content=en"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Descubra como um plano de atualização d…\n\nhttps://michael.business/pt/articles/snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-meet-sla-after-latency-spikes&utm_content=pt"
+      ]
+    }
+  }
+}
