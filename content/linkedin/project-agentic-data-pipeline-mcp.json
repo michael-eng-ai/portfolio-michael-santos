@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "agentic-data-pipeline-mcp",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.824Z",
+  "generatedAt": "2026-12-04T11:07:50.692Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "A next-generation data pipeline where Claude-powered agents connected via Model Context Protocol autonomously detect schema changes, fix data quality issues, reroute failed loads, and report decisions through structured audit logs.",
-      "body": "A next-generation data pipeline where Claude-powered agents connected via Model Context Protocol autonomously detect schema changes, fix data quality issues, reroute failed loads, and report decisions through structured audit logs.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Open the project case on the site and inspect the GitHub implementation."
     },
     "pt": {
       "hook": "Um pipeline de dados de proxima geracao onde agentes Claude conectados via Model Context Protocol detectam autonomamente mudancas de schema, corrigem problemas de qualidade, redirecionam cargas falhas e reportam decisoes via logs de auditoria estruturados.",
-      "body": "Um pipeline de dados de proxima geracao onde agentes Claude conectados via Model Context Protocol detectam autonomamente mudancas de schema, corrigem problemas de qualidade, redirecionam cargas falhas e reportam decisoes via logs de auditoria estruturados.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Abra o case do projeto no site e inspecione a implementação no GitHub."
     }
   }

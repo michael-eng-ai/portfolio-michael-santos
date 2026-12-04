@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "duckdb-out-of-core-memory-spills-in-s3-parquet-scans",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:52.704Z",
+  "generatedAt": "2026-12-04T11:07:51.565Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/duckdb-out-of-core-memory-spills-in-s3-parquet-scans.png",
   "mediaSource": "ai",
@@ -15,13 +15,13 @@
   "locales": {
     "en": {
       "posts": [
-        "The business pressure behind DuckDB Out-of-Core Memory Spills in S3 Parque…\n\nhttps://michael.business/en/articles/duckdb-out-of-core-memory-spills-in-s3-parquet-scans?utm_source=x&utm_medium=social&utm_campaign=duckdb-out-of-core-memory-spills-in-s3-parquet-scans&utm_content=en",
+        "DuckDB Out-of-Core Memory Spills in S3 Parquet Scans crash pod workers dur…\n\nhttps://michael.business/en/articles/duckdb-out-of-core-memory-spills-in-s3-parquet-scans?utm_source=x&utm_medium=social&utm_campaign=duckdb-out-of-core-memory-spills-in-s3-parquet-scans&utm_content=en",
         "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
       ]
     },
     "pt": {
       "posts": [
-        "A pressão de negócio por trás de Spills de Memória Out-of-Core no DuckDB c…\n\nhttps://michael.business/pt/articles/duckdb-out-of-core-memory-spills-in-s3-parquet-scans?utm_source=x&utm_medium=social&utm_campaign=duckdb-out-of-core-memory-spills-in-s3-parquet-scans&utm_content=pt",
+        "Spills de memória out-of-core no DuckDB com Parquet S3 travam pods sob car…\n\nhttps://michael.business/pt/articles/duckdb-out-of-core-memory-spills-in-s3-parquet-scans?utm_source=x&utm_medium=social&utm_campaign=duckdb-out-of-core-memory-spills-in-s3-parquet-scans&utm_content=pt",
         "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
       ]
     }

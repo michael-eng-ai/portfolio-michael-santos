@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "self-healing-data-pipelines-with-claude-mcp-and-autonomous-agents",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.804Z",
+  "generatedAt": "2026-12-04T11:07:50.667Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Build self-healing data pipelines that autonomously detect schema changes and fix failures without 3 AM pages.",
-      "body": "Build self-healing data pipelines that autonomously detect schema changes and fix failures without 3 AM pages. Open-source implementation with Claude MCP included.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Open-source implementation with Claude MCP included.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente pipelines auto-corrigíveis com Claude MCP para detectar mudanças de schema e corrigir falhas.",
-      "body": "Implemente pipelines auto-corrigíveis com Claude MCP para detectar mudanças de schema e corrigir falhas. Reduza alertas 3h com guardrails e código open-source.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Reduza alertas 3h com guardrails e código open-source.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

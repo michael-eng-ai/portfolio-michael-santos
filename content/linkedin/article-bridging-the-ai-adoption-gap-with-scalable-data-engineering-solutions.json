@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "bridging-the-ai-adoption-gap-with-scalable-data-engineering-solutions",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.810Z",
+  "generatedAt": "2026-12-04T11:07:50.673Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Learn how scalable data engineering closes the AI adoption gap between experimentation and structural integration.",
-      "body": "Learn how scalable data engineering closes the AI adoption gap between experimentation and structural integration. Reduce infrastructure costs and achieve measurable ROI with modern pipelines.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Reduce infrastructure costs and achieve measurable ROI with modern pipelines.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Veja como engenharia de dados escalável fecha a lacuna de adoção de IA entre experimentação e integração estrutural.",
-      "body": "Veja como engenharia de dados escalável fecha a lacuna de adoção de IA entre experimentação e integração estrutural. Reduza custos de infraestrutura e alcance ROI mensurável com pipelines modernos.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Reduza custos de infraestrutura e alcance ROI mensurável com pipelines modernos.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }
