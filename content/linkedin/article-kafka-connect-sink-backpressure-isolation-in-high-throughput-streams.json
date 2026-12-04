@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "kafka-connect-sink-backpressure-isolation-in-high-throughput-streams",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.771Z",
+  "generatedAt": "2026-12-04T11:07:50.632Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/kafka-connect-sink-backpressure-isolation-in-high-throughput-streams.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Kafka Connect Sink Backpressure Isolation prevents consumer lag spikes from crashing downstream database writers.",
-      "body": "Kafka Connect Sink Backpressure Isolation prevents consumer lag spikes from crashing downstream database writers. Restore streaming SLOs and cut memory waste.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Restore streaming SLOs and cut memory waste.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Isolamento de Backpressure em Kafka Connect Sink evita picos de lag ao gravar no banco.",
-      "body": "Isolamento de Backpressure em Kafka Connect Sink evita picos de lag ao gravar no banco. Recupere SLOs de streaming e reduza o desperdício de memória.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Recupere SLOs de streaming e reduza o desperdício de memória.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

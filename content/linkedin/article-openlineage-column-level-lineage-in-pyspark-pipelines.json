@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "openlineage-column-level-lineage-in-pyspark-pipelines",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.774Z",
+  "generatedAt": "2026-12-04T11:07:50.636Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/openlineage-column-level-lineage-in-pyspark-pipelines.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Prevent silent reporting failures by configuring OpenLineage column-level lineage in PySpark to trace field transformations and cut incident MTTR.",
-      "body": "Prevent silent reporting failures by configuring OpenLineage column-level lineage in PySpark to trace field transformations and cut incident MTTR.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Evite falhas em relatórios configurando OpenLineage column-level lineage em PySpark para rastrear transformações de campos e reduzir o MTTR.",
-      "body": "Evite falhas em relatórios configurando OpenLineage column-level lineage em PySpark para rastrear transformações de campos e reduzir o MTTR.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

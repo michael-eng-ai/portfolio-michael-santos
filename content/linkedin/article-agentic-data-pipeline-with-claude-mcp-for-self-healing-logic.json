@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "agentic-data-pipeline-with-claude-mcp-for-self-healing-logic",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.794Z",
+  "generatedAt": "2026-12-04T11:07:50.656Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Deploy an agentic data pipeline with Claude MCP to automate schema recovery.",
-      "body": "Deploy an agentic data pipeline with Claude MCP to automate schema recovery. Reduce manual on-call hours by implementing self-healing orchestration logic.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Reduce manual on-call hours by implementing self-healing orchestration logic.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente uma pipeline de dados agentica com Claude MCP para automatizar a recuperação de esquema e reduzir horas de sobreaviso com lógica de autocura.",
-      "body": "Implemente uma pipeline de dados agentica com Claude MCP para automatizar a recuperação de esquema e reduzir horas de sobreaviso com lógica de autocura.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

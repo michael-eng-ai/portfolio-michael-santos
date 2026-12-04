@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "bigquery-slot-contention-and-partition-skew-mitigation",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.772Z",
+  "generatedAt": "2026-12-04T11:07:50.634Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/bigquery-slot-contention-and-partition-skew-mitigation.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "BigQuery Slot Contention spikes query latency by 400ms during peak batch loads.",
-      "body": "BigQuery Slot Contention spikes query latency by 400ms during peak batch loads. Optimize partition boundaries and slot allocations to slash analytical costs.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Optimize partition boundaries and slot allocations to slash analytical costs.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "A contenção de slots no BigQuery eleva a latência em 400ms nos picos.",
-      "body": "A contenção de slots no BigQuery eleva a latência em 400ms nos picos. Otimize limites de partição e alocação de slots para reduzir custos analíticos.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Otimize limites de partição e alocação de slots para reduzir custos analíticos.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

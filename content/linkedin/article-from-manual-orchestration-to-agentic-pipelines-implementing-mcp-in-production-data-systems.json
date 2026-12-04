@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "from-manual-orchestration-to-agentic-pipelines-implementing-mcp-in-production-data-systems",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.798Z",
+  "generatedAt": "2026-12-04T11:07:50.660Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Deploy MCP agentic pipelines that self-heal schema drift and reroute failed loads automatically.",
-      "body": "Deploy MCP agentic pipelines that self-heal schema drift and reroute failed loads automatically. Eliminate manual intervention while maintaining continuous data flow and system reliability.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Eliminate manual intervention while maintaining continuous data flow and system reliability.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Pipelines agenticos com MCP corrigem drift de schema e reroteiam cargas falhas automaticamente.",
-      "body": "Pipelines agenticos com MCP corrigem drift de schema e reroteiam cargas falhas automaticamente. Elimine intervenção manual e mantenha sistemas de dados resilientes em produção.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Elimine intervenção manual e mantenha sistemas de dados resilientes em produção.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "the-impact-of-databricks-lakeflow-and-the-evolution-of-dbt-fusion-engine-on-modern-data-engineering-in-2026",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.814Z",
+  "generatedAt": "2026-12-04T11:07:50.677Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Databricks LakeFlow and dbt Fusion Engine unify pipelines and governance, eliminating fragmentation.",
-      "body": "Databricks LakeFlow and dbt Fusion Engine unify pipelines and governance, eliminating fragmentation. Discover scalable, reliable data platforms in 2026.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Discover scalable, reliable data platforms in 2026.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Databricks LakeFlow e dbt Fusion Engine unificam pipelines e governança, eliminando fragmentação.",
-      "body": "Databricks LakeFlow e dbt Fusion Engine unificam pipelines e governança, eliminando fragmentação. Veja como entregar análises confiáveis e escaláveis em 2026.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Veja como entregar análises confiáveis e escaláveis em 2026.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

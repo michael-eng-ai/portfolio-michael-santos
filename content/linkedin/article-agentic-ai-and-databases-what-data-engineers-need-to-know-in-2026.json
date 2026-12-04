@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "agentic-ai-and-databases-what-data-engineers-need-to-know-in-2026",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.806Z",
+  "generatedAt": "2026-12-04T11:07:50.668Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Agentic databases with sub-10-second lifespans now dominate Lakebase.",
-      "body": "Agentic databases with sub-10-second lifespans now dominate Lakebase. Discover strategies to manage 1000x faster iteration cycles and reduce storage overhead in 2026.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Discover strategies to manage 1000x faster iteration cycles and reduce storage overhead in 2026.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Bancos de dados agênticos com vida útil inferior a 10 segundos agora dominam o Lakebase.",
-      "body": "Bancos de dados agênticos com vida útil inferior a 10 segundos agora dominam o Lakebase. Aprenda a gerenciar ciclos de iteração 1000x mais rápidos e reduzir custos de infraestrutura.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Aprenda a gerenciar ciclos de iteração 1000x mais rápidos e reduzir custos de infraestrutura.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

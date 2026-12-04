@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "building-a-data-observability-platform-with-open-source-tools",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.803Z",
+  "generatedAt": "2026-12-04T11:07:50.665Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Learn to build a production-grade data observability platform with open-source tools for anomaly detection and lineage tracking.",
-      "body": "Learn to build a production-grade data observability platform with open-source tools for anomaly detection and lineage tracking. Cut infrastructure costs and avoid vendor lock-in.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Cut infrastructure costs and avoid vendor lock-in.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Aprenda a construir uma plataforma de data observability open-source para detecção de anomalias e lineage.",
-      "body": "Aprenda a construir uma plataforma de data observability open-source para detecção de anomalias e lineage. Reduz custos de infraestrutura e elimina vendor lock-in.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Reduz custos de infraestrutura e elimina vendor lock-in.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }
