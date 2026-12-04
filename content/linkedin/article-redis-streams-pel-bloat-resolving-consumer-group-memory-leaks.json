@@ -1,0 +1,27 @@
+{
+  "slug": "article-redis-streams-pel-bloat-resolving-consumer-group-memory-leaks",
+  "sourceType": "article",
+  "sourceSlug": "redis-streams-pel-bloat-resolving-consumer-group-memory-leaks",
+  "status": "draft",
+  "generatedAt": "2026-12-04T11:47:21.545Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/redis-streams-pel-bloat-resolving-consumer-group-memory-leaks.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/redis-streams-pel-bloat-resolving-consumer-group-memory-leaks?utm_source=linkedin&utm_medium=social&utm_campaign=redis-streams-pel-bloat-resolving-consumer-group-memory-leaks&utm_content=en",
+    "pt": "https://michael.business/pt/articles/redis-streams-pel-bloat-resolving-consumer-group-memory-leaks?utm_source=linkedin&utm_medium=social&utm_campaign=redis-streams-pel-bloat-resolving-consumer-group-memory-leaks&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/streaming-kafka-fastapi"
+  },
+  "locales": {
+    "en": {
+      "hook": "Prevent unevictable RAM crashes in Redis Streams.",
+      "body": "Fix PEL bloat from unacknowledged consumer groups with targeted XAUTOCLAIM and scheduled trimming.",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Evite falhas de RAM no Redis Streams.",
+      "body": "Elimine o bloat no PEL causado por grupos de consumo travados usando XAUTOCLAIM e retenção controlada de memória.",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
