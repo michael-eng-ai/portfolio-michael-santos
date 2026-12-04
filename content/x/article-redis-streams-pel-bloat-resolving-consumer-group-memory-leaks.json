@@ -1,0 +1,29 @@
+{
+  "slug": "article-redis-streams-pel-bloat-resolving-consumer-group-memory-leaks",
+  "sourceType": "article",
+  "sourceSlug": "redis-streams-pel-bloat-resolving-consumer-group-memory-leaks",
+  "status": "draft",
+  "generatedAt": "2026-12-04T11:47:22.416Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/redis-streams-pel-bloat-resolving-consumer-group-memory-leaks.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/redis-streams-pel-bloat-resolving-consumer-group-memory-leaks?utm_source=x&utm_medium=social&utm_campaign=redis-streams-pel-bloat-resolving-consumer-group-memory-leaks&utm_content=en",
+    "pt": "https://michael.business/pt/articles/redis-streams-pel-bloat-resolving-consumer-group-memory-leaks?utm_source=x&utm_medium=social&utm_campaign=redis-streams-pel-bloat-resolving-consumer-group-memory-leaks&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/streaming-kafka-fastapi"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Prevent unevictable RAM crashes in Redis Streams.\n\nThe s…\n\nhttps://michael.business/en/articles/redis-streams-pel-bloat-resolving-consumer-group-memory-leaks?utm_source=x&utm_medium=social&utm_campaign=redis-streams-pel-bloat-resolving-consumer-group-memory-leaks&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/streaming-kafka-fastapi"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Evite falhas de RAM no Redis Streams.\n\nO breakdown no si…\n\nhttps://michael.business/pt/articles/redis-streams-pel-bloat-resolving-consumer-group-memory-leaks?utm_source=x&utm_medium=social&utm_campaign=redis-streams-pel-bloat-resolving-consumer-group-memory-leaks&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/streaming-kafka-fastapi"
+      ]
+    }
+  }
+}
