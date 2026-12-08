@@ -1,0 +1,27 @@
+{
+  "slug": "article-velox-c-execution-in-pyspark-cutting-cluster-compute-cost",
+  "sourceType": "article",
+  "sourceSlug": "velox-c-execution-in-pyspark-cutting-cluster-compute-cost",
+  "status": "draft",
+  "generatedAt": "2026-12-08T11:34:45.987Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/velox-c-execution-in-pyspark-cutting-cluster-compute-cost.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/velox-c-execution-in-pyspark-cutting-cluster-compute-cost?utm_source=linkedin&utm_medium=social&utm_campaign=velox-c-execution-in-pyspark-cutting-cluster-compute-cost&utm_content=en",
+    "pt": "https://michael.business/pt/articles/velox-c-execution-in-pyspark-cutting-cluster-compute-cost?utm_source=linkedin&utm_medium=social&utm_campaign=velox-c-execution-in-pyspark-cutting-cluster-compute-cost&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "hook": "Velox C++ execution eliminates JVM garbage collection pauses and serialization overhead in PySpark jobs, slashing cloud compute costs and query runtimes.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "A execução Velox C++ elimina pausas de GC da JVM e gargalos de serialização no PySpark, reduzindo custos de computação em nuvem e tempo de execução.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
