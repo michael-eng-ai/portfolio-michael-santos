@@ -1,0 +1,27 @@
+{
+  "slug": "article-timescaledb-chunk-sizing-patterns-for-tiered-storage",
+  "sourceType": "article",
+  "sourceSlug": "timescaledb-chunk-sizing-patterns-for-tiered-storage",
+  "status": "draft",
+  "generatedAt": "2026-12-07T11:35:34.602Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/timescaledb-chunk-sizing-patterns-for-tiered-storage.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/timescaledb-chunk-sizing-patterns-for-tiered-storage?utm_source=linkedin&utm_medium=social&utm_campaign=timescaledb-chunk-sizing-patterns-for-tiered-storage&utm_content=en",
+    "pt": "https://michael.business/pt/articles/timescaledb-chunk-sizing-patterns-for-tiered-storage?utm_source=linkedin&utm_medium=social&utm_campaign=timescaledb-chunk-sizing-patterns-for-tiered-storage&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/streaming-kafka-fastapi"
+  },
+  "locales": {
+    "en": {
+      "hook": "Resolve TimescaleDB out-of-memory crashes by optimizing hypertables chunk intervals and object tiering to preserve sub-second telemetry query SLOs.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Elimine falhas de memória no TimescaleDB otimizando intervalos de chunks em hypertables com armazenamento em camadas para manter consultas sub-segundo.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
