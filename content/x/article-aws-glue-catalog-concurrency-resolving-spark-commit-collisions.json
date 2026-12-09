@@ -1,0 +1,29 @@
+{
+  "slug": "article-aws-glue-catalog-concurrency-resolving-spark-commit-collisions",
+  "sourceType": "article",
+  "sourceSlug": "aws-glue-catalog-concurrency-resolving-spark-commit-collisions",
+  "status": "draft",
+  "generatedAt": "2026-12-09T11:37:45.675Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/aws-glue-catalog-concurrency-resolving-spark-commit-collisions.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/aws-glue-catalog-concurrency-resolving-spark-commit-collisions?utm_source=x&utm_medium=social&utm_campaign=aws-glue-catalog-concurrency-resolving-spark-commit-collisions&utm_content=en",
+    "pt": "https://michael.business/pt/articles/aws-glue-catalog-concurrency-resolving-spark-commit-collisions?utm_source=x&utm_medium=social&utm_campaign=aws-glue-catalog-concurrency-resolving-spark-commit-collisions&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Stop AWS Glue catalog concurrency collisions and Concu…\n\nhttps://michael.business/en/articles/aws-glue-catalog-concurrency-resolving-spark-commit-collisions?utm_source=x&utm_medium=social&utm_campaign=aws-glue-catalog-concurrency-resolving-spark-commit-collisions&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Resolva conflitos de concorrência no AWS Glue Catalog…\n\nhttps://michael.business/pt/articles/aws-glue-catalog-concurrency-resolving-spark-commit-collisions?utm_source=x&utm_medium=social&utm_campaign=aws-glue-catalog-concurrency-resolving-spark-commit-collisions&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    }
+  }
+}

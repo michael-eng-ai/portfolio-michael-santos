@@ -1,0 +1,27 @@
+{
+  "slug": "article-aws-glue-catalog-concurrency-resolving-spark-commit-collisions",
+  "sourceType": "article",
+  "sourceSlug": "aws-glue-catalog-concurrency-resolving-spark-commit-collisions",
+  "status": "draft",
+  "generatedAt": "2026-12-09T11:37:44.984Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/aws-glue-catalog-concurrency-resolving-spark-commit-collisions.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/aws-glue-catalog-concurrency-resolving-spark-commit-collisions?utm_source=linkedin&utm_medium=social&utm_campaign=aws-glue-catalog-concurrency-resolving-spark-commit-collisions&utm_content=en",
+    "pt": "https://michael.business/pt/articles/aws-glue-catalog-concurrency-resolving-spark-commit-collisions?utm_source=linkedin&utm_medium=social&utm_campaign=aws-glue-catalog-concurrency-resolving-spark-commit-collisions&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "hook": "Stop AWS Glue catalog concurrency collisions and ConcurrentModificationException failures during parallel Spark writes to eliminate cascading job retry delays.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Resolva conflitos de concorrência no AWS Glue Catalog e erros ConcurrentModificationException no Spark para eliminar atrasos e estabilizar SLAs de ingestão.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
