@@ -1,0 +1,29 @@
+{
+  "slug": "article-velox-c-execution-in-pyspark-cutting-cluster-compute-cost",
+  "sourceType": "article",
+  "sourceSlug": "velox-c-execution-in-pyspark-cutting-cluster-compute-cost",
+  "status": "draft",
+  "generatedAt": "2026-12-08T11:34:46.693Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/velox-c-execution-in-pyspark-cutting-cluster-compute-cost.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/velox-c-execution-in-pyspark-cutting-cluster-compute-cost?utm_source=x&utm_medium=social&utm_campaign=velox-c-execution-in-pyspark-cutting-cluster-compute-cost&utm_content=en",
+    "pt": "https://michael.business/pt/articles/velox-c-execution-in-pyspark-cutting-cluster-compute-cost?utm_source=x&utm_medium=social&utm_campaign=velox-c-execution-in-pyspark-cutting-cluster-compute-cost&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Velox C++ execution eliminates JVM garbage collection pauses and…\n\nhttps://michael.business/en/articles/velox-c-execution-in-pyspark-cutting-cluster-compute-cost?utm_source=x&utm_medium=social&utm_campaign=velox-c-execution-in-pyspark-cutting-cluster-compute-cost&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "A execução Velox C++ elimina pausas de GC da JVM e gargalos de s…\n\nhttps://michael.business/pt/articles/velox-c-execution-in-pyspark-cutting-cluster-compute-cost?utm_source=x&utm_medium=social&utm_campaign=velox-c-execution-in-pyspark-cutting-cluster-compute-cost&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    }
+  }
+}
