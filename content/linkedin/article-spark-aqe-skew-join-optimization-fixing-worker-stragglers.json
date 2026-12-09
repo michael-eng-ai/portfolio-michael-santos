@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "spark-aqe-skew-join-optimization-fixing-worker-stragglers",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.763Z",
+  "generatedAt": "2026-12-02T11:39:40.509Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/spark-aqe-skew-join-optimization-fixing-worker-stragglers.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Resolve SLA breaches caused by task stragglers with Spark AQE skew join optimization.",
-      "body": "Resolve SLA breaches caused by task stragglers with Spark AQE skew join optimization. Split skewed shuffle partitions to cut runtimes and stop compute cost waste.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Split skewed shuffle partitions to cut runtimes and stop compute cost waste.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Resolva quebras de SLA causadas por tarefas lentas com Spark AQE skew join optimization.",
-      "body": "Resolva quebras de SLA causadas por tarefas lentas com Spark AQE skew join optimization. Divida partições desbalanceadas e reduza custos operacionais de computação.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Divida partições desbalanceadas e reduza custos operacionais de computação.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

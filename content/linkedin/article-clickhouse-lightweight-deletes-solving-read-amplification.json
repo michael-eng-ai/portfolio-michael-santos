@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "clickhouse-lightweight-deletes-solving-read-amplification",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.770Z",
+  "generatedAt": "2026-12-02T11:39:40.513Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/clickhouse-lightweight-deletes-solving-read-amplification.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Fix ClickHouse lightweight delete read amplification to eliminate 4x query latency spikes and optimize S3 read costs across analytical workloads.",
-      "body": "Fix ClickHouse lightweight delete read amplification to eliminate 4x query latency spikes and optimize S3 read costs across analytical workloads.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Mitigue o read amplification por deletes leves no ClickHouse para eliminar picos de latência de 4x e otimizar custos de leitura no S3.",
-      "body": "Mitigue o read amplification por deletes leves no ClickHouse para eliminar picos de latência de 4x e otimizar custos de leitura no S3.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

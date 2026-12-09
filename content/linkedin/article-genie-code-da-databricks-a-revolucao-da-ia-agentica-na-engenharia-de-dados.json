@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "genie-code-da-databricks-a-revolucao-da-ia-agentica-na-engenharia-de-dados",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.808Z",
+  "generatedAt": "2026-12-02T11:39:40.542Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Discover how Databricks Genie Code automates critical data pipeline tasks and governance, doubling coding success rates to boost engineering productivity.",
-      "body": "Discover how Databricks Genie Code automates critical data pipeline tasks and governance, doubling coding success rates to boost engineering productivity.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Entenda como o Genie Code da Databricks automatiza pipelines e governança de dados, dobrando a taxa de sucesso e acelerando a produtividade das equipes.",
-      "body": "Entenda como o Genie Code da Databricks automatiza pipelines e governança de dados, dobrando a taxa de sucesso e acelerando a produtividade das equipes.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }
