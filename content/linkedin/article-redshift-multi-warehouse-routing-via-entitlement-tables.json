@@ -1,0 +1,27 @@
+{
+  "slug": "article-redshift-multi-warehouse-routing-via-entitlement-tables",
+  "sourceType": "article",
+  "sourceSlug": "redshift-multi-warehouse-routing-via-entitlement-tables",
+  "status": "draft",
+  "generatedAt": "2026-12-10T11:37:00.260Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/redshift-multi-warehouse-routing-via-entitlement-tables.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/redshift-multi-warehouse-routing-via-entitlement-tables?utm_source=linkedin&utm_medium=social&utm_campaign=redshift-multi-warehouse-routing-via-entitlement-tables&utm_content=en",
+    "pt": "https://michael.business/pt/articles/redshift-multi-warehouse-routing-via-entitlement-tables?utm_source=linkedin&utm_medium=social&utm_campaign=redshift-multi-warehouse-routing-via-entitlement-tables&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/data-governance-quality-framework"
+  },
+  "locales": {
+    "en": {
+      "hook": "Solve Redshift multi-warehouse routing bottlenecks by enforcing row-level entitlement isolation, slashing p95 analytical queue latency by 74%.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Elimine gargalos de roteamento multi-warehouse no Redshift isolando acessos com tabelas de controle e reduza a latência de filas analíticas p95.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "article-redshift-multi-warehouse-routing-via-entitlement-tables",
+  "sourceType": "article",
+  "sourceSlug": "redshift-multi-warehouse-routing-via-entitlement-tables",
+  "status": "draft",
+  "generatedAt": "2026-12-10T11:37:00.861Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/redshift-multi-warehouse-routing-via-entitlement-tables.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/redshift-multi-warehouse-routing-via-entitlement-tables?utm_source=x&utm_medium=social&utm_campaign=redshift-multi-warehouse-routing-via-entitlement-tables&utm_content=en",
+    "pt": "https://michael.business/pt/articles/redshift-multi-warehouse-routing-via-entitlement-tables?utm_source=x&utm_medium=social&utm_campaign=redshift-multi-warehouse-routing-via-entitlement-tables&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/data-governance-quality-framework"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Solve Redshift multi-warehouse routing bottlenecks by enforcing row-…\n\nhttps://michael.business/en/articles/redshift-multi-warehouse-routing-via-entitlement-tables?utm_source=x&utm_medium=social&utm_campaign=redshift-multi-warehouse-routing-via-entitlement-tables&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/data-governance-quality-framework"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Elimine gargalos de roteamento multi-warehouse no Redshift isolando…\n\nhttps://michael.business/pt/articles/redshift-multi-warehouse-routing-via-entitlement-tables?utm_source=x&utm_medium=social&utm_campaign=redshift-multi-warehouse-routing-via-entitlement-tables&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/data-governance-quality-framework"
+      ]
+    }
+  }
+}
