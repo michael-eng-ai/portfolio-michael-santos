@@ -1,0 +1,29 @@
+{
+  "slug": "article-redshift-spectrum-s3-503-errors-tuning-prefix-hashing",
+  "sourceType": "article",
+  "sourceSlug": "redshift-spectrum-s3-503-errors-tuning-prefix-hashing",
+  "status": "draft",
+  "generatedAt": "2026-12-11T11:37:07.065Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/redshift-spectrum-s3-503-errors-tuning-prefix-hashing.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/redshift-spectrum-s3-503-errors-tuning-prefix-hashing?utm_source=x&utm_medium=social&utm_campaign=redshift-spectrum-s3-503-errors-tuning-prefix-hashing&utm_content=en",
+    "pt": "https://michael.business/pt/articles/redshift-spectrum-s3-503-errors-tuning-prefix-hashing?utm_source=x&utm_medium=social&utm_campaign=redshift-spectrum-s3-503-errors-tuning-prefix-hashing&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Resolve Redshift Spectrum S3 503 SlowDown errors and eliminate hourly qu…\n\nhttps://michael.business/en/articles/redshift-spectrum-s3-503-errors-tuning-prefix-hashing?utm_source=x&utm_medium=social&utm_campaign=redshift-spectrum-s3-503-errors-tuning-prefix-hashing&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Elimine erros 503 SlowDown no Redshift Spectrum e evite timeouts de quer…\n\nhttps://michael.business/pt/articles/redshift-spectrum-s3-503-errors-tuning-prefix-hashing?utm_source=x&utm_medium=social&utm_campaign=redshift-spectrum-s3-503-errors-tuning-prefix-hashing&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "article-redshift-spectrum-s3-503-errors-tuning-prefix-hashing",
+  "sourceType": "article",
+  "sourceSlug": "redshift-spectrum-s3-503-errors-tuning-prefix-hashing",
+  "status": "draft",
+  "generatedAt": "2026-12-11T11:37:06.240Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/redshift-spectrum-s3-503-errors-tuning-prefix-hashing.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/redshift-spectrum-s3-503-errors-tuning-prefix-hashing?utm_source=linkedin&utm_medium=social&utm_campaign=redshift-spectrum-s3-503-errors-tuning-prefix-hashing&utm_content=en",
+    "pt": "https://michael.business/pt/articles/redshift-spectrum-s3-503-errors-tuning-prefix-hashing?utm_source=linkedin&utm_medium=social&utm_campaign=redshift-spectrum-s3-503-errors-tuning-prefix-hashing&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "hook": "Resolve Redshift Spectrum S3 503 SlowDown errors and eliminate hourly query timeouts by restructuring S3 key prefixes with hash-partitioned distribution.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Elimine erros 503 SlowDown no Redshift Spectrum e evite timeouts de queries críticas reestruturando chaves S3 com particionamento distribuído por hash.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
