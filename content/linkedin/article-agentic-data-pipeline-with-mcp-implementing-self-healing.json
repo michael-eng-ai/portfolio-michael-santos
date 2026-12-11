@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "agentic-data-pipeline-with-mcp-implementing-self-healing",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.793Z",
+  "generatedAt": "2026-12-11T11:09:16.028Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Implement an agentic data pipeline with MCP to automate schema drift detection and error recovery.",
-      "body": "Implement an agentic data pipeline with MCP to automate schema drift detection and error recovery. Reduce operational overhead and manual on-call interventions.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Reduce operational overhead and manual on-call interventions.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente um pipeline de dados agêntico com MCP para automatizar detecção de drift de schema e recuperação de erros.",
-      "body": "Implemente um pipeline de dados agêntico com MCP para automatizar detecção de drift de schema e recuperação de erros. Reduza carga operacional e intervenção manual.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Reduza carga operacional e intervenção manual.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

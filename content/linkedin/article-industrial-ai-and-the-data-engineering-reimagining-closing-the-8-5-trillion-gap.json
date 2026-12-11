@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "industrial-ai-and-the-data-engineering-reimagining-closing-the-8-5-trillion-gap",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.801Z",
+  "generatedAt": "2026-12-11T11:09:16.035Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Industrial AI adoption stalls without modern data engineering.",
-      "body": "Industrial AI adoption stalls without modern data engineering. Discover architecture patterns that unlock the $8.5 trillion opportunity and scale manufacturing analytics.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Discover architecture patterns that unlock the $8.5 trillion opportunity and scale manufacturing analytics.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "IA industrial exige engenharia de dados moderna.",
-      "body": "IA industrial exige engenharia de dados moderna. Conheça arquiteturas que desbloqueiam os US$ 8,5 trilhões em oportunidade e escalam a manufatura inteligente.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Conheça arquiteturas que desbloqueiam os US$ 8,5 trilhões em oportunidade e escalam a manufatura inteligente.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

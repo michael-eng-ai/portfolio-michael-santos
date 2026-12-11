@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "asyncpg-connection-pool-starvation-in-live-serving-apis",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.765Z",
+  "generatedAt": "2026-12-11T11:09:16.005Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/asyncpg-connection-pool-starvation-in-live-serving-apis.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Resolve AsyncPG connection pool starvation during live event bursts.",
-      "body": "Resolve AsyncPG connection pool starvation during live event bursts. Eliminate 503 spikes and p99 latency regressions using acquire timeouts and pooling.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Eliminate 503 spikes and p99 latency regressions using acquire timeouts and pooling.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Resolva o esgotamento de pool AsyncPG em picos de eventos.",
-      "body": "Resolva o esgotamento de pool AsyncPG em picos de eventos. Elimine erros 503 e regressões de p99 ajustando acquire timeouts e reciclagem de conexões.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Elimine erros 503 e regressões de p99 ajustando acquire timeouts e reciclagem de conexões.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

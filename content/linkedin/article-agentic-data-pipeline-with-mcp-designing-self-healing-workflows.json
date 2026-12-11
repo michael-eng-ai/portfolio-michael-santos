@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "agentic-data-pipeline-with-mcp-designing-self-healing-workflows",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.786Z",
+  "generatedAt": "2026-12-11T11:09:16.024Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/agentic-data-pipeline-with-mcp-designing-self-healing-workflows.jpg",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Implement an agentic data pipeline with MCP to autonomously repair schema drift and ingest pipeline failures, drastically reducing on-call developer overhead.",
-      "body": "Implement an agentic data pipeline with MCP to autonomously repair schema drift and ingest pipeline failures, drastically reducing on-call developer overhead.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Implemente um pipeline de dados agêntico com MCP para reparar quebras de schema de forma autônoma, reduzindo drasticamente o tempo de plantão de engenharia.",
-      "body": "Implemente um pipeline de dados agêntico com MCP para reparar quebras de schema de forma autônoma, reduzindo drasticamente o tempo de plantão de engenharia.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "agentic-data-pipeline-with-claude-mcp-for-self-healing-etl",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.796Z",
+  "generatedAt": "2026-12-11T11:09:16.031Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Build an agentic data pipeline with Claude MCP to automate schema drift detection and recovery.",
-      "body": "Build an agentic data pipeline with Claude MCP to automate schema drift detection and recovery. Improve reliability and reduce manual on-call engineering hours.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Improve reliability and reduce manual on-call engineering hours.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Construa um pipeline de dados agêntico com Claude MCP para automatizar a detecção de desvios de esquema.",
-      "body": "Construa um pipeline de dados agêntico com Claude MCP para automatizar a detecção de desvios de esquema. Melhore a confiabilidade e reduza horas de plantão.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Melhore a confiabilidade e reduza horas de plantão.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

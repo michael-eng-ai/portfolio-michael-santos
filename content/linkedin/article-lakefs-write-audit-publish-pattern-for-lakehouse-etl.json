@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "lakefs-write-audit-publish-pattern-for-lakehouse-etl",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.775Z",
+  "generatedAt": "2026-12-11T11:09:16.015Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/lakefs-write-audit-publish-pattern-for-lakehouse-etl.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "LakeFS write-audit-publish pattern for data lakes stops corrupted ETL updates before production reads, enforcing quality gates and zero-downtime rollbacks.",
-      "body": "LakeFS write-audit-publish pattern for data lakes stops corrupted ETL updates before production reads, enforcing quality gates and zero-downtime rollbacks.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "O padrão write-audit-publish com LakeFS para data lakes bloqueia atualizações ETL corrompidas antes do consumo, garantindo rollbacks com zero downtime.",
-      "body": "O padrão write-audit-publish com LakeFS para data lakes bloqueia atualizações ETL corrompidas antes do consumo, garantindo rollbacks com zero downtime.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

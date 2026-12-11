@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "self-healing-data-pipeline-with-claude-mcp-for-reliability",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.795Z",
+  "generatedAt": "2026-12-11T11:09:16.030Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Build a self-healing data pipeline with Claude MCP to automate schema fixes and error recovery.",
-      "body": "Build a self-healing data pipeline with Claude MCP to automate schema fixes and error recovery. Reduce on-call fatigue and increase system uptime significantly.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Reduce on-call fatigue and increase system uptime significantly.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Construa um pipeline de dados auto-regenerativo com Claude MCP para automatizar correções e erros.",
-      "body": "Construa um pipeline de dados auto-regenerativo com Claude MCP para automatizar correções e erros. Reduza a fadiga de sobreaviso e aumente o tempo de atividade.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Reduza a fadiga de sobreaviso e aumente o tempo de atividade.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }
