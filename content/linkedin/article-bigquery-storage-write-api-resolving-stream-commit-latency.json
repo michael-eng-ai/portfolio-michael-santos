@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "bigquery-storage-write-api-resolving-stream-commit-latency",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.764Z",
+  "generatedAt": "2026-12-11T11:09:16.005Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/bigquery-storage-write-api-resolving-stream-commit-latency.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Eliminate streaming commit deadlocks and high write latency in BigQuery Storage Write API using explicit pending stream leases and offset tracking.",
-      "body": "Eliminate streaming commit deadlocks and high write latency in BigQuery Storage Write API using explicit pending stream leases and offset tracking.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Elimine deadlocks de commit e alta latência na BigQuery Storage Write API com leases explícitos de stream pending e rastreamento rigoroso de offsets.",
-      "body": "Elimine deadlocks de commit e alta latência na BigQuery Storage Write API com leases explícitos de stream pending e rastreamento rigoroso de offsets.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

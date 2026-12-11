@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "why-agentic-ai-fails-at-scale-the-data-engineering-fix",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.807Z",
+  "generatedAt": "2026-12-11T11:09:16.041Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Most agentic AI pilots fail to reach production due to weak data pipelines, not models.",
-      "body": "Most agentic AI pilots fail to reach production due to weak data pipelines, not models. Learn the data engineering practices that enable sustainable scaling and proven ROI.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Learn the data engineering practices that enable sustainable scaling and proven ROI.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "A maioria dos pilotos de IA agêntica falham em produção por pipelines frágeis.",
-      "body": "A maioria dos pilotos de IA agêntica falham em produção por pipelines frágeis. Veja como a engenharia de dados viabiliza escalabilidade sustentável e ROI mensurável.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Veja como a engenharia de dados viabiliza escalabilidade sustentável e ROI mensurável.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

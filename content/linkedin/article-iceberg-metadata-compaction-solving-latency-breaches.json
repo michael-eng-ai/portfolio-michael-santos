@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "iceberg-metadata-compaction-solving-latency-breaches",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.779Z",
+  "generatedAt": "2026-12-11T11:09:16.018Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/iceberg-metadata-compaction-solving-latency-breaches.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Iceberg metadata bloat causes query timeouts across lakehouses.",
-      "body": "Iceberg metadata bloat causes query timeouts across lakehouses. Learn manifest rewriting and snapshot purging to restore sub-second SQL performance.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "Learn manifest rewriting and snapshot purging to restore sub-second SQL performance.",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "O acúmulo de metadados no Iceberg causa timeouts de consulta.",
-      "body": "O acúmulo de metadados no Iceberg causa timeouts de consulta. Aprenda reescrita de manifests e expiração para restaurar a performance em SQL.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "Aprenda reescrita de manifests e expiração para restaurar a performance em SQL.",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }

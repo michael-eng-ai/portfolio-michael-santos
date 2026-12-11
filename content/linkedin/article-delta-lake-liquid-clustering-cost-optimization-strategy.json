@@ -3,7 +3,7 @@
   "sourceType": "article",
   "sourceSlug": "delta-lake-liquid-clustering-cost-optimization-strategy",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:51.768Z",
+  "generatedAt": "2026-12-11T11:09:16.008Z",
   "publishedUrl": null,
   "mediaPath": "/images/articles/delta-lake-liquid-clustering-cost-optimization-strategy.png",
   "mediaSource": "ai",
@@ -15,12 +15,12 @@
   "locales": {
     "en": {
       "hook": "Prevent cloud storage read amplification and reduce Delta Lake Liquid Clustering costs while eliminating partitioning skew in multi-terabyte analytical queries.",
-      "body": "Prevent cloud storage read amplification and reduce Delta Lake Liquid Clustering costs while eliminating partitioning skew in multi-terabyte analytical queries.\n\nOperational proof is in the GitHub repository referenced in this post.",
+      "body": "",
       "cta": "Read the full article on the site, then open GitHub for operational proof."
     },
     "pt": {
       "hook": "Evite a amplificação de leitura em nuvem e reduza custos do Delta Lake Liquid Clustering, eliminando o desequilíbrio em consultas de múltiplos terabytes.",
-      "body": "Evite a amplificação de leitura em nuvem e reduza custos do Delta Lake Liquid Clustering, eliminando o desequilíbrio em consultas de múltiplos terabytes.\n\nA prova operacional está no repositório GitHub referenciado neste post.",
+      "body": "",
       "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
     }
   }
