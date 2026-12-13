@@ -29,8 +29,12 @@ import {
   DEFAULT_OPENAI_FALLBACK_MODEL,
   DEFAULT_OPENAI_MODEL,
   GEMINI_THINKING_HEADROOM,
+  OPENAI_REASONING_HEADROOM,
   buildOpenAiResponsesBody,
   geminiAnswerText,
+  openAiIncompleteReason,
+  openAiMaxOutputTokens,
+  openAiModelRejectsTemperature,
   geminiMaxOutputTokens,
   geminiRequestConfig,
   geminiThinkingConfig,
@@ -154,6 +158,14 @@ describe("Groq model selection", () => {
       response_format: { type: "json_object" },
     });
     expect(generateContentMock).not.toHaveBeenCalled();
+  });
+
+  it("still sends temperature to Groq chat completions", async () => {
+    createMock.mockResolvedValue(groqResponse("ok"));
+
+    await generateText({ prompt: "write", temperature: 0.4 });
+
+    expect(createMock.mock.calls[0][0].temperature).toBe(0.4);
   });
 
   it("falls back to the next Groq model when the first returns 404", async () => {
@@ -364,8 +376,8 @@ describe("OpenAI provider", () => {
       model: "gpt-6.3-astra",
       input: "write the briefing",
       instructions: "be specific",
-      max_output_tokens: 8192,
-      temperature: 0.7,
+      max_output_tokens: 8192 + OPENAI_REASONING_HEADROOM,
+      reasoning: { effort: "low" },
       store: false,
       text: {
         format: {
@@ -375,6 +387,7 @@ describe("OpenAI provider", () => {
         },
       },
     });
+    expect(body).not.toHaveProperty("temperature");
     expect(body.text?.format.schema).toMatchObject({
       type: "object",
       additionalProperties: false,
@@ -389,6 +402,126 @@ describe("OpenAI provider", () => {
       output_text: "",
       output: [{ type: "message", content: [{ type: "output_text", text: "{\"from\":\"output\"}" }] }],
     })).toBe('{"from":"output"}');
+  });
+
+  it("omits temperature for gpt-6, gpt-5, and o-series models and keeps it for chat models", () => {
+    const request = { prompt: "write", temperature: 0.7 };
+    const rejectsTemperature = [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol",
+      "gpt-6.3-astra-2026-12-01",
+      "models/gpt-6.2-sol",
+      "ft:gpt-6.3-astra:org:custom",
+      "gpt-5",
+      "gpt-5.1",
+      "gpt-5-mini",
+      "GPT-5.2",
+      "o1",
+      "o1-mini",
+      "o1-preview",
+      "o1-pro",
+      "o3",
+      "o3-mini",
+      "o3-pro",
+      "o4",
+      "o4-mini",
+      "models/o4-mini-2025-04-16",
+    ];
+
+    for (const model of rejectsTemperature) {
+      expect(openAiModelRejectsTemperature(model)).toBe(true);
+      const body = buildOpenAiResponsesBody(request, model);
+      expect(body).not.toHaveProperty("temperature");
+      expect(body).toMatchObject({ reasoning: { effort: "low" } });
+    }
+
+    for (const model of ["gpt-4.1", "gpt-4.1-mini", "gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"]) {
+      expect(openAiModelRejectsTemperature(model)).toBe(false);
+      const body = buildOpenAiResponsesBody(request, model);
+      expect(body).toMatchObject({
+        model,
+        temperature: 0.7,
+      });
+      expect(body).not.toHaveProperty("reasoning");
+    }
+
+    expect(buildOpenAiResponsesBody({ prompt: "write", temperature: 0 }, "gpt-4.1")).toMatchObject({
+      temperature: 0,
+    });
+    expect(buildOpenAiResponsesBody({ prompt: "write", temperature: 0 }, "gpt-6.3-astra")).not.toHaveProperty(
+      "temperature",
+    );
+    expect(buildOpenAiResponsesBody({ prompt: "write" }, "gpt-4.1")).not.toHaveProperty("temperature");
+  });
+
+  it("adds low reasoning effort and output headroom for reasoning models only", () => {
+    expect(OPENAI_REASONING_HEADROOM).toBe(8192);
+    expect(openAiMaxOutputTokens("gpt-6.3-astra", 8192)).toBe(8192 + OPENAI_REASONING_HEADROOM);
+    expect(openAiMaxOutputTokens("gpt-6.2-sol", 256)).toBe(256 + OPENAI_REASONING_HEADROOM);
+    expect(openAiMaxOutputTokens("gpt-5", 512)).toBe(512 + OPENAI_REASONING_HEADROOM);
+    expect(openAiMaxOutputTokens("gpt-5.1", 1024)).toBe(1024 + OPENAI_REASONING_HEADROOM);
+    expect(openAiMaxOutputTokens("o3-mini", 900)).toBe(900 + OPENAI_REASONING_HEADROOM);
+    expect(openAiMaxOutputTokens("o1", 64)).toBe(64 + OPENAI_REASONING_HEADROOM);
+    expect(openAiMaxOutputTokens("o4-mini", 8192)).toBe(8192 + OPENAI_REASONING_HEADROOM);
+    expect(openAiMaxOutputTokens("gpt-6.3-astra", undefined)).toBeUndefined();
+    expect(openAiMaxOutputTokens("gpt-4.1", 8192)).toBe(8192);
+    expect(openAiMaxOutputTokens("gpt-4o", 256)).toBe(256);
+    expect(openAiMaxOutputTokens("gpt-4.1-mini", undefined)).toBeUndefined();
+
+    const astra = buildOpenAiResponsesBody({
+      prompt: "write the briefing",
+      maxTokens: 8192,
+      temperature: 0.7,
+    }, "gpt-6.3-astra");
+    expect(astra).toMatchObject({
+      max_output_tokens: 8192 + OPENAI_REASONING_HEADROOM,
+      reasoning: { effort: "low" },
+    });
+    expect(astra).not.toHaveProperty("temperature");
+
+    const sol = buildOpenAiResponsesBody({
+      prompt: "curate",
+      maxTokens: 512,
+    }, "gpt-6.2-sol");
+    expect(sol).toMatchObject({
+      max_output_tokens: 512 + OPENAI_REASONING_HEADROOM,
+      reasoning: { effort: "low" },
+    });
+    expect(sol).not.toHaveProperty("temperature");
+
+    for (const model of ["gpt-4.1", "gpt-4o"]) {
+      const body = buildOpenAiResponsesBody({
+        prompt: "write",
+        maxTokens: 1024,
+        temperature: 0.2,
+      }, model);
+      expect(body).toMatchObject({
+        model,
+        max_output_tokens: 1024,
+        temperature: 0.2,
+      });
+      expect(body).not.toHaveProperty("reasoning");
+    }
+  });
+
+  it("treats status incomplete as a failed response and keeps the reason", () => {
+    expect(openAiIncompleteReason({
+      status: "incomplete",
+      incomplete_details: { reason: "max_output_tokens" },
+    })).toBe("max_output_tokens");
+    expect(openAiIncompleteReason({
+      status: "incomplete",
+      incomplete_details: { reason: "content_filter" },
+      output_text: "partial",
+    })).toBe("content_filter");
+    expect(openAiIncompleteReason({ status: "incomplete" })).toBe("unknown");
+    expect(openAiIncompleteReason({
+      incomplete_details: { reason: "max_output_tokens" },
+    })).toBe("max_output_tokens");
+    expect(openAiIncompleteReason({
+      status: "completed",
+      output_text: "ok",
+    })).toBeUndefined();
   });
 
   it("calls gpt-6.3-astra through the Responses API", async () => {
@@ -409,9 +542,148 @@ describe("OpenAI provider", () => {
     expect(responsesCreateMock).toHaveBeenCalledTimes(1);
     expect(responsesCreateMock.mock.calls[0][0]).toMatchObject({
       model: "gpt-6.3-astra",
+      max_output_tokens: 8192 + OPENAI_REASONING_HEADROOM,
+      reasoning: { effort: "low" },
       text: { format: { type: "json_schema" } },
     });
     expect(createMock).not.toHaveBeenCalled();
+    expect(generateContentMock).not.toHaveBeenCalled();
+  });
+
+  it("calls gpt-6.3-astra and gpt-6.2-sol without temperature", async () => {
+    responsesCreateMock.mockResolvedValue({ output_text: "ok" });
+
+    for (const model of ["gpt-6.3-astra", "gpt-6.2-sol"]) {
+      responsesCreateMock.mockClear();
+      const result = await generateText({
+        prompt: "write the briefing",
+        temperature: 0.7,
+        provider: "openai",
+        model,
+      });
+
+      expect(result).toEqual({ text: "ok", provider: "openai", model });
+      expect(responsesCreateMock).toHaveBeenCalledTimes(1);
+      expect(responsesCreateMock.mock.calls[0][0]).toMatchObject({
+        model,
+        reasoning: { effort: "low" },
+      });
+      expect(responsesCreateMock.mock.calls[0][0]).not.toHaveProperty("temperature");
+      expect(responsesCreateMock.mock.calls[0][0]).not.toHaveProperty("max_output_tokens");
+    }
+  });
+
+  it("retries once without temperature when a chat model rejects the field", async () => {
+    responsesCreateMock
+      .mockRejectedValueOnce(
+        new Error("400 Unsupported parameter: 'temperature' is not supported with this model."),
+      )
+      .mockResolvedValueOnce({ output_text: "ok" });
+
+    const result = await generateText({
+      prompt: "write",
+      temperature: 0.7,
+      provider: "openai",
+      model: "gpt-4.1",
+    });
+
+    expect(result).toEqual({ text: "ok", provider: "openai", model: "gpt-4.1" });
+    expect(responsesCreateMock).toHaveBeenCalledTimes(2);
+    expect(responsesCreateMock.mock.calls[0][0]).toMatchObject({
+      model: "gpt-4.1",
+      temperature: 0.7,
+    });
+    expect(responsesCreateMock.mock.calls[1][0]).toMatchObject({ model: "gpt-4.1" });
+    expect(responsesCreateMock.mock.calls[1][0]).not.toHaveProperty("temperature");
+    expect(generateContentMock).not.toHaveBeenCalled();
+  });
+
+  it("does not retry gpt-6 when temperature was already omitted", async () => {
+    responsesCreateMock.mockRejectedValue(
+      new Error("400 Unsupported parameter: 'temperature' is not supported with this model."),
+    );
+
+    await expect(generateText({
+      prompt: "write",
+      temperature: 0.7,
+      provider: "openai",
+      model: "gpt-6.3-astra",
+    })).rejects.toThrow("Unsupported parameter");
+
+    expect(responsesCreateMock).toHaveBeenCalledTimes(1);
+    expect(responsesCreateMock.mock.calls[0][0]).not.toHaveProperty("temperature");
+    expect(generateContentMock).not.toHaveBeenCalled();
+  });
+
+  it("retries the next OpenAI model when the response status is incomplete", async () => {
+    responsesCreateMock.mockImplementation(async (body: { model: string }) => {
+      if (body.model === DEFAULT_OPENAI_MODEL) {
+        return {
+          status: "incomplete",
+          incomplete_details: { reason: "max_output_tokens" },
+          output_text: "",
+        };
+      }
+      return { status: "completed", output_text: "from-sol" };
+    });
+
+    const result = await generateText({ prompt: "write", maxTokens: 256 });
+
+    expect(result).toEqual({
+      text: "from-sol",
+      provider: "openai",
+      model: "gpt-6.2-sol",
+    });
+    expect(responsesCreateMock.mock.calls.map((call) => call[0].max_output_tokens)).toEqual([
+      256 + OPENAI_REASONING_HEADROOM,
+      256 + OPENAI_REASONING_HEADROOM,
+    ]);
+    expect(generateContentMock).not.toHaveBeenCalled();
+  });
+
+  it("falls through to Gemini when an incomplete status has another reason", async () => {
+    responsesCreateMock.mockResolvedValue({
+      status: "incomplete",
+      incomplete_details: { reason: "content_filter" },
+      output_text: "partial",
+    });
+    generateContentMock.mockResolvedValue({ text: "from-gemini" });
+
+    const result = await generateText({ prompt: "write", maxTokens: 512 });
+
+    expect(result).toEqual({
+      text: "from-gemini",
+      provider: "gemini",
+      model: "gemini-4-neon",
+    });
+    expect(responsesCreateMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("includes the incomplete reason when the pinned model cannot finish", async () => {
+    responsesCreateMock.mockResolvedValue({ status: "incomplete" });
+
+    await expect(generateText({
+      prompt: "write",
+      provider: "openai",
+      model: "gpt-6.3-astra",
+      maxTokens: 8192,
+    })).rejects.toThrow("OpenAI response incomplete: unknown (gpt-6.3-astra)");
+    expect(responsesCreateMock).toHaveBeenCalledTimes(1);
+    expect(generateContentMock).not.toHaveBeenCalled();
+  });
+
+  it("does not retry a 400 that is not an unsupported temperature error", async () => {
+    responsesCreateMock.mockRejectedValue(new Error("400 invalid prompt"));
+
+    await expect(generateText({
+      prompt: "write",
+      temperature: 0.7,
+      provider: "openai",
+      model: "gpt-4.1",
+    })).rejects.toThrow("400 invalid prompt");
+
+    expect(responsesCreateMock).toHaveBeenCalledTimes(1);
+    expect(responsesCreateMock.mock.calls[0][0].temperature).toBe(0.7);
     expect(generateContentMock).not.toHaveBeenCalled();
   });
 

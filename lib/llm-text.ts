@@ -25,13 +25,28 @@ const GPT_OSS_REASONING_HEADROOM = 1024;
  * thinking trace cannot truncate or erase the JSON.
  */
 export const GEMINI_THINKING_HEADROOM = 8192;
+/**
+ * Responses API max_output_tokens includes reasoning tokens and visible output.
+ * The caller's maxTokens stays the answer budget; this reserve sits on top so
+ * a reasoning trace cannot return status "incomplete" before the text is done.
+ * Callers range from 256 (replies) to 8192 (daily briefing).
+ */
+export const OPENAI_REASONING_HEADROOM = 8192;
 
 export type LlmProvider = "openai" | "gemini" | "groq";
 
 export type GenerateTextOptions = {
   prompt: string;
   systemInstruction?: string;
+  /**
+   * Visible answer budget. OpenAI reasoning models add reasoning headroom on
+   * top when setting max_output_tokens. Gemini 4 adds thinking headroom.
+   */
   maxTokens?: number;
+  /**
+   * Sampling temperature. Left off OpenAI Responses requests for models that
+   * reject the field (gpt-5*, gpt-6*, and o1/o3/o4). Still sent to Gemini and Groq.
+   */
   temperature?: number;
   /** Override automatic provider resolution. */
   provider?: LlmProvider;
@@ -205,6 +220,7 @@ function jsonSchemaIsStrict(schema: JsonSchema): boolean {
 
 export type OpenAiResponseLike = {
   output_text?: string | null;
+  status?: string | null;
   incomplete_details?: { reason?: string | null } | null;
   output?: Array<{
     type?: string;
@@ -230,19 +246,63 @@ export function openAiResponseText(response: OpenAiResponseLike): string {
 }
 
 /**
+ * gpt-5*, gpt-6*, and o1/o3/o4 reasoning models. They reject `temperature` on
+ * the Responses API (`400 Unsupported parameter: 'temperature'`), and
+ * max_output_tokens counts their reasoning tokens. Dated snapshots and
+ * fine-tune ids (`ft:gpt-6.3-astra:...`) are matched per segment.
+ * gpt-4* chat models are not in this set.
+ */
+export function openAiModelRejectsTemperature(model: string): boolean {
+  const segments = model.trim().toLowerCase().split(/[/:]/);
+  return segments.some((segment) => {
+    if (segment.startsWith("gpt-5") || segment.startsWith("gpt-6")) return true;
+    return /^o[134](?:-|$)/.test(segment);
+  });
+}
+
+/**
+ * Answer budget plus reasoning headroom. Reasoning models default to effort
+ * medium, and that trace is billed against max_output_tokens. gpt-4* keeps
+ * the caller's budget unchanged.
+ */
+export function openAiMaxOutputTokens(model: string, maxTokens: number | undefined): number | undefined {
+  if (maxTokens === undefined) return undefined;
+  if (!openAiModelRejectsTemperature(model)) return maxTokens;
+  return maxTokens + OPENAI_REASONING_HEADROOM;
+}
+
+/**
+ * Incomplete Responses API payload. status "incomplete" is a failed response
+ * even when the reason is not max_output_tokens. Returns the reason to surface.
+ */
+export function openAiIncompleteReason(response: OpenAiResponseLike): string | undefined {
+  const reason = response.incomplete_details?.reason?.trim() || undefined;
+  if (response.status === "incomplete" || reason === "max_output_tokens") {
+    return reason ?? "unknown";
+  }
+  return undefined;
+}
+
+/**
  * Responses API body. gpt-6.3-astra is served from POST /v1/responses, and
  * json_schema structured outputs are the supported way to enforce responseSchema.
+ * Reasoning models omit temperature, ask for low effort (they reject "none"),
+ * and receive reasoning headroom on max_output_tokens.
  */
 export function buildOpenAiResponsesBody(options: GenerateTextOptions, model: string) {
   const schema = options.responseSchema ? geminiSchemaToJsonSchema(options.responseSchema) : undefined;
+  const reasoningModel = openAiModelRejectsTemperature(model);
+  const temperature = reasoningModel ? undefined : options.temperature;
+  const maxOutputTokens = openAiMaxOutputTokens(model, options.maxTokens);
 
   return {
     model,
     input: options.prompt,
     store: false as const,
     ...(options.systemInstruction ? { instructions: options.systemInstruction } : {}),
-    ...(options.maxTokens !== undefined ? { max_output_tokens: options.maxTokens } : {}),
-    ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
+    ...(maxOutputTokens !== undefined ? { max_output_tokens: maxOutputTokens } : {}),
+    ...(temperature !== undefined ? { temperature } : {}),
+    ...(reasoningModel ? { reasoning: { effort: "low" as const } } : {}),
     ...(schema
       ? {
           text: {
@@ -355,7 +415,8 @@ function isFallbackEligibleError(error: unknown): boolean {
     message.includes("unavailable") ||
     message.includes("invalid_api_key") ||
     message.includes("incorrect api key") ||
-    message.includes("max_output_tokens")
+    message.includes("max_output_tokens") ||
+    message.includes("incomplete")
   );
 }
 
@@ -518,6 +579,32 @@ async function generateWithGemini(
   throw lastError instanceof Error ? lastError : new Error("Gemini request failed.");
 }
 
+/** OpenAI 400 when a model refuses the temperature field on /v1/responses. */
+function isUnsupportedTemperatureError(error: unknown): boolean {
+  const message = (error instanceof Error ? error.message : String(error)).toLowerCase();
+  return message.includes("unsupported parameter") && message.includes("temperature");
+}
+
+async function createOpenAiResponse(
+  client: OpenAI,
+  options: GenerateTextOptions,
+  model: string,
+) {
+  const body = buildOpenAiResponsesBody(options, model);
+  try {
+    return await client.responses.create(body);
+  } catch (error) {
+    if (!("temperature" in body) || !isUnsupportedTemperatureError(error)) {
+      throw error;
+    }
+
+    console.warn(`[llm] OpenAI model ${model} rejected temperature; retrying without it.`);
+    return client.responses.create(
+      buildOpenAiResponsesBody({ ...options, temperature: undefined }, model),
+    );
+  }
+}
+
 async function generateWithOpenAI(
   options: GenerateTextOptions,
   models: string[],
@@ -533,9 +620,10 @@ async function generateWithOpenAI(
   for (let index = 0; index < models.length; index += 1) {
     const model = models[index];
     try {
-      const response = await client.responses.create(buildOpenAiResponsesBody(options, model));
-      if (response.incomplete_details?.reason === "max_output_tokens") {
-        throw new Error(`OpenAI response incomplete: max_output_tokens (${model})`);
+      const response = await createOpenAiResponse(client, options, model);
+      const incompleteReason = openAiIncompleteReason(response);
+      if (incompleteReason) {
+        throw new Error(`OpenAI response incomplete: ${incompleteReason} (${model})`);
       }
       const content = openAiResponseText(response);
       if (!content) {
