@@ -32,6 +32,10 @@ export type GenerateTextOptions = {
   prompt: string;
   systemInstruction?: string;
   maxTokens?: number;
+  /**
+   * Sampling temperature. Left off OpenAI Responses requests for models that
+   * reject the field (gpt-5*, gpt-6*, and o1/o3/o4). Still sent to Gemini and Groq.
+   */
   temperature?: number;
   /** Override automatic provider resolution. */
   provider?: LlmProvider;
@@ -230,11 +234,27 @@ export function openAiResponseText(response: OpenAiResponseLike): string {
 }
 
 /**
+ * gpt-5*, gpt-6*, and o1/o3/o4 reasoning models reject `temperature` on the
+ * Responses API (`400 Unsupported parameter: 'temperature'`). Dated snapshots
+ * and fine-tune ids (`ft:gpt-6.3-astra:...`) are matched per segment.
+ * gpt-4* and other chat models still accept the field.
+ */
+export function openAiModelRejectsTemperature(model: string): boolean {
+  const segments = model.trim().toLowerCase().split(/[/:]/);
+  return segments.some((segment) => {
+    if (segment.startsWith("gpt-5") || segment.startsWith("gpt-6")) return true;
+    return /^o[134](?:-|$)/.test(segment);
+  });
+}
+
+/**
  * Responses API body. gpt-6.3-astra is served from POST /v1/responses, and
  * json_schema structured outputs are the supported way to enforce responseSchema.
+ * Temperature is omitted for models that reject it so the request is not a 400.
  */
 export function buildOpenAiResponsesBody(options: GenerateTextOptions, model: string) {
   const schema = options.responseSchema ? geminiSchemaToJsonSchema(options.responseSchema) : undefined;
+  const temperature = openAiModelRejectsTemperature(model) ? undefined : options.temperature;
 
   return {
     model,
@@ -242,7 +262,7 @@ export function buildOpenAiResponsesBody(options: GenerateTextOptions, model: st
     store: false as const,
     ...(options.systemInstruction ? { instructions: options.systemInstruction } : {}),
     ...(options.maxTokens !== undefined ? { max_output_tokens: options.maxTokens } : {}),
-    ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
+    ...(temperature !== undefined ? { temperature } : {}),
     ...(schema
       ? {
           text: {
@@ -518,6 +538,32 @@ async function generateWithGemini(
   throw lastError instanceof Error ? lastError : new Error("Gemini request failed.");
 }
 
+/** OpenAI 400 when a model refuses the temperature field on /v1/responses. */
+function isUnsupportedTemperatureError(error: unknown): boolean {
+  const message = (error instanceof Error ? error.message : String(error)).toLowerCase();
+  return message.includes("unsupported parameter") && message.includes("temperature");
+}
+
+async function createOpenAiResponse(
+  client: OpenAI,
+  options: GenerateTextOptions,
+  model: string,
+) {
+  const body = buildOpenAiResponsesBody(options, model);
+  try {
+    return await client.responses.create(body);
+  } catch (error) {
+    if (!("temperature" in body) || !isUnsupportedTemperatureError(error)) {
+      throw error;
+    }
+
+    console.warn(`[llm] OpenAI model ${model} rejected temperature; retrying without it.`);
+    return client.responses.create(
+      buildOpenAiResponsesBody({ ...options, temperature: undefined }, model),
+    );
+  }
+}
+
 async function generateWithOpenAI(
   options: GenerateTextOptions,
   models: string[],
@@ -533,7 +579,7 @@ async function generateWithOpenAI(
   for (let index = 0; index < models.length; index += 1) {
     const model = models[index];
     try {
-      const response = await client.responses.create(buildOpenAiResponsesBody(options, model));
+      const response = await createOpenAiResponse(client, options, model);
       if (response.incomplete_details?.reason === "max_output_tokens") {
         throw new Error(`OpenAI response incomplete: max_output_tokens (${model})`);
       }
