@@ -28,7 +28,12 @@ import {
   DEFAULT_GROQ_MODEL,
   DEFAULT_OPENAI_FALLBACK_MODEL,
   DEFAULT_OPENAI_MODEL,
+  GEMINI_THINKING_HEADROOM,
   buildOpenAiResponsesBody,
+  geminiAnswerText,
+  geminiMaxOutputTokens,
+  geminiRequestConfig,
+  geminiThinkingConfig,
   generateText,
   groqCompletionOptions,
   groqFinalContent,
@@ -532,5 +537,175 @@ describe("OpenAI provider", () => {
     expect(responsesCreateMock).toHaveBeenCalledTimes(1);
     expect(createMock).not.toHaveBeenCalled();
     expect(generateContentMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("Gemini 4 thinking models", () => {
+  const briefing = JSON.stringify({
+    tags: ["iceberg"],
+    editorialPt: "Contratos de freshness falham em silêncio.",
+  });
+
+  beforeEach(() => {
+    createMock.mockReset();
+    responsesCreateMock.mockReset();
+    generateContentMock.mockReset();
+    vi.stubEnv("LLM_PROVIDER", "gemini");
+    vi.stubEnv("OPENAI_API_KEY", "");
+    vi.stubEnv("GROQ_API_KEY", "");
+    vi.stubEnv("GEMINI_API_KEY", "test-gemini");
+    vi.stubEnv("GEMINI_MODEL", "");
+    vi.stubEnv("GEMINI_FALLBACK_MODEL", "");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("adds thinking headroom and a low thinking level for Gemini 4", () => {
+    expect(geminiMaxOutputTokens("gemini-4-neon", 8192)).toBe(8192 + GEMINI_THINKING_HEADROOM);
+    expect(geminiMaxOutputTokens("models/gemini-4-hydrogen", 1024)).toBe(1024 + GEMINI_THINKING_HEADROOM);
+    expect(geminiMaxOutputTokens("gemini-2.0-flash", 8192)).toBe(8192);
+    expect(geminiMaxOutputTokens("gemini-4-neon", undefined)).toBeUndefined();
+    expect(geminiThinkingConfig("gemini-4-neon")).toEqual({
+      includeThoughts: false,
+      thinkingLevel: "LOW",
+    });
+    expect(geminiThinkingConfig("gemini-2.5-flash")).toBeUndefined();
+
+    expect(geminiRequestConfig({
+      prompt: "write the briefing",
+      systemInstruction: "return json",
+      maxTokens: 8192,
+      temperature: 0.7,
+      responseSchema: { type: "OBJECT" } as Schema,
+    }, "gemini-4-hydrogen")).toMatchObject({
+      systemInstruction: "return json",
+      temperature: 0.7,
+      maxOutputTokens: 8192 + GEMINI_THINKING_HEADROOM,
+      responseMimeType: "application/json",
+      thinkingConfig: { includeThoughts: false, thinkingLevel: "LOW" },
+    });
+  });
+
+  it("skips thought parts and returns only the answer text", () => {
+    expect(geminiAnswerText({
+      text: `plan the json${briefing}`,
+      candidates: [{
+        finishReason: "STOP",
+        content: {
+          parts: [
+            { thought: true, text: "plan the json" },
+            { text: briefing },
+          ],
+        },
+      }],
+    })).toBe(briefing);
+
+    expect(geminiAnswerText({
+      candidates: [{
+        content: { parts: [{ thought: true, text: "only a thought" }] },
+      }],
+    })).toBe("");
+
+    expect(geminiAnswerText({ text: "  from-text  " })).toBe("from-text");
+  });
+
+  it("sends the thinking config and does not return thought text as the briefing", async () => {
+    generateContentMock.mockResolvedValue({
+      text: `plan the json${briefing}`,
+      candidates: [{
+        finishReason: "STOP",
+        content: {
+          parts: [
+            { thought: true, text: "plan the json" },
+            { text: briefing },
+          ],
+        },
+      }],
+    });
+
+    const result = await generateText({
+      prompt: "write the briefing",
+      maxTokens: 8192,
+      responseSchema: { type: "OBJECT" } as Schema,
+    });
+
+    expect(result).toEqual({
+      text: briefing,
+      provider: "gemini",
+      model: "gemini-4-neon",
+    });
+    expect(generateContentMock.mock.calls[0][0].config).toMatchObject({
+      maxOutputTokens: 8192 + GEMINI_THINKING_HEADROOM,
+      thinkingConfig: { includeThoughts: false, thinkingLevel: "LOW" },
+      responseMimeType: "application/json",
+    });
+    expect(generateContentMock.mock.calls[0][0].config.thinkingConfig.thinkingBudget).toBeUndefined();
+  });
+
+  it("does not accept truncated JSON and falls through to gemini-4-hydrogen", async () => {
+    generateContentMock.mockImplementation(async (request: { model: string }) => {
+      if (request.model === DEFAULT_GEMINI_MODEL) {
+        return {
+          text: '{"titleEn":"cut"',
+          candidates: [{
+            finishReason: "MAX_TOKENS",
+            content: {
+              parts: [
+                { thought: true, text: "still planning the editorial" },
+                { text: '{"titleEn":"cut"' },
+              ],
+            },
+          }],
+        };
+      }
+      return {
+        candidates: [{
+          finishReason: "STOP",
+          content: {
+            parts: [
+              { thought: true, text: "skip" },
+              { text: briefing },
+            ],
+          },
+        }],
+      };
+    });
+
+    const result = await generateText({ prompt: "write", maxTokens: 8192 });
+
+    expect(result).toEqual({
+      text: briefing,
+      provider: "gemini",
+      model: "gemini-4-hydrogen",
+    });
+    expect(generateContentMock.mock.calls.map((call) => call[0].model)).toEqual([
+      "gemini-4-neon",
+      "gemini-4-hydrogen",
+    ]);
+    expect(generateContentMock.mock.calls[0][0].config.maxOutputTokens).toBe(8192 + GEMINI_THINKING_HEADROOM);
+  });
+
+  it("tries gemini-4-hydrogen when neon returns only thought parts", async () => {
+    generateContentMock.mockImplementation(async (request: { model: string }) => {
+      if (request.model === DEFAULT_GEMINI_MODEL) {
+        return {
+          candidates: [{
+            finishReason: "STOP",
+            content: { parts: [{ thought: true, text: "no answer yet" }] },
+          }],
+        };
+      }
+      return { text: briefing };
+    });
+
+    const result = await generateText({ prompt: "write" });
+
+    expect(result).toEqual({
+      text: briefing,
+      provider: "gemini",
+      model: DEFAULT_GEMINI_FALLBACK_MODEL,
+    });
   });
 });

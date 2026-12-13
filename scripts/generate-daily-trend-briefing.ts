@@ -83,7 +83,8 @@ export function isBriefingOutputError(error: unknown): boolean {
   return (
     message.startsWith("Missing required field:") ||
     message.startsWith("Invalid briefing JSON:") ||
-    message.includes("did not contain text content")
+    message.includes("did not contain text content") ||
+    message.includes("max_output_tokens")
   );
 }
 
@@ -172,6 +173,8 @@ export async function generateValidBriefing(
             generate({
               prompt,
               systemInstruction: BRIEFING_SYSTEM_INSTRUCTION,
+              // Answer budget. Gemini 4 adds thinking headroom in lib/llm-text.ts
+              // so thought tokens are not taken out of these 8192.
               maxTokens: 8192,
               temperature: 0.7,
               responseSchema: BRIEFING_SCHEMA,

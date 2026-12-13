@@ -30,8 +30,11 @@ type InitializeUploadResponse = {
   };
 };
 
+/** Active LinkedIn Marketing/REST version. 202612 is not released; 202611 runs until 2027-11-16. */
+export const DEFAULT_LINKEDIN_VERSION = "202611";
+
 export function linkedInApiVersion(): string {
-  return process.env.LINKEDIN_VERSION?.trim() || "202612";
+  return process.env.LINKEDIN_VERSION?.trim() || DEFAULT_LINKEDIN_VERSION;
 }
 
 export function linkedInRestHeaders(accessToken: string): Record<string, string> {

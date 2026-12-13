@@ -197,6 +197,19 @@ jobs:
             echo "No daily briefing article or image to commit."
           fi
 
+      # The job checkout is the SHA from the start of the run. Step "Auto-merge
+      # LinkedIn news delivery state PR" lands a commit on main after that.
+      # create-pull-request only rebases onto base when HEAD is not that base
+      # branch, so detach at origin/main and set base: main. Otherwise the
+      # assets branch stays behind main and branch protection rejects the merge
+      # ("head branch is not up to date with the base branch").
+      - name: Base daily briefing assets on latest main
+        if: always() && steps.briefing_assets.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DELIVERY_STATE_PR: ${{ steps.persist_state.outputs.pull-request-number }}
+        run: bash .github/scripts/prepare-briefing-assets-base.sh
+
       - name: Persist daily briefing article and image
         if: always() && steps.briefing_assets.outputs.changed == 'true'
         id: persist_briefing
@@ -207,6 +220,7 @@ jobs:
           body: |
             Automated Daily Trend Briefing article and contextual editorial image.
             The news row is already in the database. This pull request adds the article file and the raster under `public/images/news` so the portfolio card and Open Graph image can serve it.
+          base: main
           branch: chore/daily-briefing-assets
           add-paths: |
             content/articles
@@ -230,6 +244,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash .github/scripts/cancel-pending-ci.sh chore/daily-briefing-assets
+          # If main moved again after the branch was cut, update the head and
+          # re-mark validate on the new SHA before merge. Branch protection
+          # rejects a head that is behind main.
+          bash .github/scripts/sync-pr-with-base.sh \
+            "${{ steps.persist_briefing.outputs.pull-request-number }}" \
+            "Validated daily briefing article and image"
           gh pr merge ${{ steps.persist_briefing.outputs.pull-request-number }} \
             --squash --delete-branch --auto || \
           gh pr merge ${{ steps.persist_briefing.outputs.pull-request-number }} \

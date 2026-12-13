@@ -6,6 +6,7 @@ import {
   briefingFailureShouldSkip,
   buildBriefingRetryPrompt,
   generateValidBriefing,
+  isBriefingOutputError,
   parseResponse,
   resolveBriefingTargets,
 } from "@/scripts/generate-daily-trend-briefing";
@@ -330,5 +331,12 @@ describe("generateValidBriefing", () => {
     expect(briefingFailureShouldSkip(new Error("429 quota exceeded"))).toBe(
       true
     );
+  });
+
+  it("retries a Gemini response that was cut off by the token budget", () => {
+    expect(isBriefingOutputError(new Error("Gemini response did not contain text content."))).toBe(true);
+    expect(isBriefingOutputError(new Error("Gemini response truncated: max_output_tokens (gemini-4-neon)"))).toBe(true);
+    expect(isBriefingOutputError(new Error("Missing required field: editorialPt"))).toBe(true);
+    expect(isBriefingOutputError(new Error("Missing required field: tags"))).toBe(true);
   });
 });
