@@ -1,4 +1,4 @@
-import { GoogleGenAI, type Schema } from "@google/genai";
+import { GoogleGenAI, type Schema, type ThinkingConfig } from "@google/genai";
 import OpenAI from "openai";
 
 /** Paid Tier 1 text model. gemini-2.5-* was retired on 1 Dec 2026. */
@@ -19,6 +19,12 @@ export const DEFAULT_OPENAI_FALLBACK_MODEL = "gpt-6.2-sol";
  * This reserve sits on top of the caller's answer budget.
  */
 const GPT_OSS_REASONING_HEADROOM = 1024;
+/**
+ * Gemini 4 thinking tokens count against maxOutputTokens. The caller's
+ * maxTokens stays the answer budget; this reserve is added on top so a
+ * thinking trace cannot truncate or erase the JSON.
+ */
+export const GEMINI_THINKING_HEADROOM = 8192;
 
 export type LlmProvider = "openai" | "gemini" | "groq";
 
@@ -381,6 +387,93 @@ export function isLlmUnavailableError(error: unknown): boolean {
   );
 }
 
+/** Gemini 4 ids, including publisher-prefixed names such as models/gemini-4-neon. */
+export function isGemini4Model(model: string): boolean {
+  const name = model.trim().toLowerCase().split("/").pop() ?? "";
+  return name.startsWith("gemini-4");
+}
+
+/**
+ * Answer budget plus thinking headroom. Gemini 4 bills thought tokens against
+ * maxOutputTokens, and the default thinking level (HIGH) can consume the
+ * entire caller budget before any JSON is emitted.
+ */
+export function geminiMaxOutputTokens(model: string, maxTokens: number | undefined): number | undefined {
+  if (maxTokens === undefined) return undefined;
+  if (!isGemini4Model(model)) return maxTokens;
+  return maxTokens + GEMINI_THINKING_HEADROOM;
+}
+
+/**
+ * Gemini 4 rejects thinkingBudget (400 INVALID_ARGUMENT). LOW keeps a short
+ * trace so structured JSON still fits. MINIMAL is not supported on Gemini 4.
+ * includeThoughts is false so thought parts are omitted; extraction still
+ * skips them when a response includes them anyway.
+ */
+export function geminiThinkingConfig(model: string): ThinkingConfig | undefined {
+  if (!isGemini4Model(model)) return undefined;
+  return {
+    includeThoughts: false,
+    thinkingLevel: "LOW" as ThinkingConfig["thinkingLevel"],
+  };
+}
+
+export function geminiRequestConfig(options: GenerateTextOptions, model: string) {
+  const maxOutputTokens = geminiMaxOutputTokens(model, options.maxTokens);
+  const thinkingConfig = geminiThinkingConfig(model);
+  return {
+    ...(options.systemInstruction
+      ? { systemInstruction: options.systemInstruction }
+      : {}),
+    ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
+    ...(maxOutputTokens !== undefined ? { maxOutputTokens } : {}),
+    ...(thinkingConfig ? { thinkingConfig } : {}),
+    ...(options.responseSchema
+      ? {
+          responseMimeType: "application/json" as const,
+          responseSchema: options.responseSchema,
+        }
+      : {}),
+  };
+}
+
+export type GeminiPartLike = {
+  text?: string;
+  thought?: boolean;
+};
+
+export type GeminiResponseLike = {
+  text?: string;
+  candidates?: Array<{
+    finishReason?: string;
+    content?: { parts?: GeminiPartLike[] };
+  }>;
+};
+
+/** Visible answer only. Thought parts (part.thought === true) are not JSON. */
+export function geminiAnswerText(response: GeminiResponseLike): string {
+  const parts = response.candidates?.[0]?.content?.parts;
+  if (Array.isArray(parts)) {
+    return parts
+      .filter((part) => part.thought !== true && typeof part.text === "string")
+      .map((part) => part.text ?? "")
+      .join("")
+      .trim();
+  }
+
+  return typeof response.text === "string" ? response.text.trim() : "";
+}
+
+export function geminiResponseTruncated(response: GeminiResponseLike): boolean {
+  const reason = String(response.candidates?.[0]?.finishReason ?? "").toUpperCase();
+  return reason === "MAX_TOKENS" || reason === "FINISH_REASON_MAX_TOKENS";
+}
+
+function isGeminiEmptyOutputError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error);
+  return message.includes("did not contain text content");
+}
+
 async function generateWithGemini(
   options: GenerateTextOptions,
   models: string[],
@@ -399,35 +492,22 @@ async function generateWithGemini(
       const response = await ai.models.generateContent({
         model,
         contents: options.prompt,
-        config: {
-          ...(options.systemInstruction
-            ? { systemInstruction: options.systemInstruction }
-            : {}),
-          ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
-          ...(options.maxTokens !== undefined ? { maxOutputTokens: options.maxTokens } : {}),
-          ...(options.responseSchema
-            ? {
-                responseMimeType: "application/json",
-                responseSchema: options.responseSchema,
-              }
-            : {}),
-        },
+        config: geminiRequestConfig(options, model),
       });
 
-      const text = response.text;
-      const fallbackText = response.candidates?.[0]?.content?.parts
-        ?.map((part) => "text" in part ? part.text : "")
-        .filter(Boolean)
-        .join("");
+      if (geminiResponseTruncated(response)) {
+        throw new Error(`Gemini response truncated: max_output_tokens (${model})`);
+      }
 
-      if (!text && !fallbackText) {
+      const text = geminiAnswerText(response);
+      if (!text) {
         throw new Error("Gemini response did not contain text content.");
       }
-      return { text: text ?? fallbackText ?? "", model };
+      return { text, model };
     } catch (error) {
       lastError = error;
       const nextModel = models[index + 1];
-      if (nextModel && isFallbackEligibleError(error)) {
+      if (nextModel && (isFallbackEligibleError(error) || isGeminiEmptyOutputError(error))) {
         console.warn(`[llm] Gemini model ${model} failed; trying ${nextModel}.`);
         continue;
       }
