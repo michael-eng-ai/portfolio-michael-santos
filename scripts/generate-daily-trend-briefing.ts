@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { Type, type Schema } from "@google/genai";
 import { jsonrepair } from "jsonrepair";
@@ -8,7 +9,15 @@ import Parser from "rss-parser";
 import { getRequiredWriteDatabaseEnvKeys, listActiveNewsRows, upsertNewsRows } from "@/lib/database";
 import { articleSchema, newsSchema } from "@/lib/content";
 import { resolveNewsImage } from "@/lib/editorial-images";
-import { generateText, isLlmUnavailableError, resolveLlmProvider } from "@/lib/llm-text";
+import {
+  generateText,
+  groqModelsToTry,
+  isLlmUnavailableError,
+  resolveLlmProvider,
+  type GenerateTextOptions,
+  type GenerateTextResult,
+  type LlmProvider,
+} from "@/lib/llm-text";
 import { writeNewsSnapshot } from "@/lib/news-utils";
 import { toErrorMessage, withRetry } from "@/lib/runtime";
 
@@ -36,6 +45,8 @@ const SUPABASE_SITE_PROJECT = 'Supabase project "site" (ref ouxycojwjztfqiklvtin
 const MIN_HEADLINES = 3;
 const MAX_HEADLINES = 8;
 const HEADLINE_MAX_AGE_HOURS = 48;
+/** Invalid JSON or a missing field is retried this many times on each model before the next one. */
+const BRIEFING_OUTPUT_ATTEMPTS = 3;
 
 type TrendKeyword = {
   query: string;
@@ -180,27 +191,195 @@ FORMAT your response as JSON:
 Return ONLY the JSON object, no markdown fences or extra text.`;
 }
 
-function parseResponse(response: string): BriefingContent {
+const REQUIRED_BRIEFING_FIELDS: (keyof BriefingContent)[] = [
+  "titleEn", "titlePt", "summaryEn", "summaryPt",
+  "whyItMattersEn", "whyItMattersPt", "editorialEn", "editorialPt", "tags",
+];
+
+export function parseResponse(response: string): BriefingContent {
   const cleaned = response.replace(/```json\n?/g, "").replace(/```\n?/g, "").trim();
-  let parsed: BriefingContent;
+  let parsed: unknown;
   try {
-    parsed = JSON.parse(cleaned) as BriefingContent;
+    parsed = JSON.parse(cleaned);
   } catch {
-    parsed = JSON.parse(jsonrepair(cleaned)) as BriefingContent;
+    try {
+      parsed = JSON.parse(jsonrepair(cleaned));
+    } catch (error) {
+      throw new Error(`Invalid briefing JSON: ${toErrorMessage(error)}`);
+    }
   }
 
-  const requiredFields: (keyof BriefingContent)[] = [
-    "titleEn", "titlePt", "summaryEn", "summaryPt",
-    "whyItMattersEn", "whyItMattersPt", "editorialEn", "editorialPt", "tags",
-  ];
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Invalid briefing JSON: response was not an object");
+  }
 
-  for (const field of requiredFields) {
-    if (!parsed[field]) {
+  const record = parsed as BriefingContent;
+
+  for (const field of REQUIRED_BRIEFING_FIELDS) {
+    if (!record[field]) {
       throw new Error(`Missing required field: ${field}`);
     }
   }
 
-  return parsed;
+  return record;
+}
+
+type BriefingModelTarget = {
+  provider: LlmProvider;
+  model?: string;
+};
+
+type BriefingGenerator = (options: GenerateTextOptions) => Promise<GenerateTextResult>;
+
+export class BriefingGenerationError extends Error {
+  readonly invalidOutput: boolean;
+  readonly unavailableOnly: boolean;
+
+  constructor(message: string, flags: { invalidOutput: boolean; unavailableOnly: boolean }) {
+    super(message);
+    this.name = "BriefingGenerationError";
+    this.invalidOutput = flags.invalidOutput;
+    this.unavailableOnly = flags.unavailableOnly;
+  }
+}
+
+/** Scheduled runs skip only when every provider is down, not when a model returned bad JSON. */
+export function briefingFailureShouldSkip(error: unknown): boolean {
+  if (error instanceof BriefingGenerationError) {
+    return error.unavailableOnly && !error.invalidOutput;
+  }
+  return isLlmUnavailableError(error);
+}
+
+export function isBriefingOutputError(error: unknown): boolean {
+  const message = toErrorMessage(error);
+  return (
+    message.startsWith("Missing required field:") ||
+    message.startsWith("Invalid briefing JSON:") ||
+    message.includes("did not contain text content")
+  );
+}
+
+export function buildBriefingRetryPrompt(basePrompt: string, errorMessage: string): string {
+  return `${basePrompt}
+
+The previous response was rejected: ${errorMessage}
+Return ONLY one JSON object with every required field set to a non-empty value: titleEn, titlePt, summaryEn, summaryPt, whyItMattersEn, whyItMattersPt, editorialEn, editorialPt, and tags.
+Do not omit any field. Do not wrap the JSON in markdown.`;
+}
+
+/**
+ * Groq primary, then GROQ_FALLBACK_MODEL, then Gemini when that key is set.
+ * Gemini is first when it is the selected provider.
+ */
+export function resolveBriefingTargets(preferred: LlmProvider = resolveLlmProvider()): BriefingModelTarget[] {
+  const groqReady = Boolean(process.env.GROQ_API_KEY?.trim());
+  const geminiReady = Boolean(process.env.GEMINI_API_KEY?.trim());
+  const groqTargets: BriefingModelTarget[] = groqReady
+    ? groqModelsToTry().map((model) => ({ provider: "groq", model }))
+    : [];
+  const geminiTargets: BriefingModelTarget[] = geminiReady ? [{ provider: "gemini" }] : [];
+
+  return preferred === "gemini"
+    ? [...geminiTargets, ...groqTargets]
+    : [...groqTargets, ...geminiTargets];
+}
+
+function transportFailureShouldRetry(error: unknown): boolean {
+  const message = toErrorMessage(error);
+  return (
+    message.includes("rate") ||
+    message.includes("overloaded") ||
+    message.includes("timeout") ||
+    message.includes("529")
+  );
+}
+
+/**
+ * Parse the model output and, when a required field is missing or the JSON is invalid,
+ * retry the same model with that error in the prompt. After those attempts, try the
+ * Groq fallback model and Gemini (if configured). Fail only once that chain is exhausted.
+ */
+export async function generateValidBriefing(
+  basePrompt: string,
+  options?: {
+    generate?: BriefingGenerator;
+    targets?: BriefingModelTarget[];
+    attempts?: number;
+    transportAttempts?: number;
+  },
+): Promise<{ briefing: BriefingContent; provider: LlmProvider; model: string }> {
+  const generate = options?.generate ?? ((request) => generateText(request));
+  const targets = options?.targets ?? resolveBriefingTargets();
+  const attempts = options?.attempts ?? BRIEFING_OUTPUT_ATTEMPTS;
+
+  if (targets.length === 0) {
+    throw new Error(
+      "No LLM provider configured. Set GROQ_API_KEY or GEMINI_API_KEY before generating a briefing.",
+    );
+  }
+
+  const failures: string[] = [];
+  let sawInvalidOutput = false;
+  let sawNonUnavailableFailure = false;
+
+  for (const [targetIndex, target] of targets.entries()) {
+    const label = target.model ? `${target.provider} (${target.model})` : target.provider;
+    if (targetIndex > 0) {
+      console.warn(`[briefing] trying ${label} after the previous model did not return a valid briefing.`);
+    }
+
+    let prompt = basePrompt;
+    for (let attempt = 1; attempt <= attempts; attempt += 1) {
+      try {
+        const result = await withRetry(
+          () =>
+            generate({
+              prompt,
+              maxTokens: 4096,
+              responseSchema: BRIEFING_SCHEMA,
+              provider: target.provider,
+              ...(target.model ? { model: target.model } : {}),
+            }),
+          {
+            attempts: options?.transportAttempts ?? 3,
+            delayMs: 1_500,
+            shouldRetry: transportFailureShouldRetry,
+          },
+        );
+        const briefing = parseResponse(result.text);
+        console.log(`Generated briefing via ${result.provider} (${result.model})`);
+        return { briefing, provider: result.provider, model: result.model };
+      } catch (error) {
+        const message = toErrorMessage(error);
+        failures.push(`${label} attempt ${attempt}: ${message}`);
+
+        if (isBriefingOutputError(error)) {
+          sawInvalidOutput = true;
+          if (attempt < attempts) {
+            console.warn(
+              `[briefing] ${label} returned invalid output (attempt ${attempt}/${attempts}): ${message}. Retrying with the error in the prompt.`,
+            );
+            prompt = buildBriefingRetryPrompt(basePrompt, message);
+            continue;
+          }
+        } else if (!isLlmUnavailableError(error)) {
+          sawNonUnavailableFailure = true;
+        }
+
+        console.warn(`[briefing] ${label} failed (${message}). Trying the next model if one is configured.`);
+        break;
+      }
+    }
+  }
+
+  throw new BriefingGenerationError(
+    `Briefing generation failed after retries and fallbacks. ${failures.join(" | ")}`,
+    {
+      invalidOutput: sawInvalidOutput,
+      unavailableOnly: failures.length > 0 && !sawInvalidOutput && !sawNonUnavailableFailure,
+    },
+  );
 }
 
 function estimateReadingMinutes(...paragraphs: string[]) {
@@ -292,21 +471,7 @@ async function main(): Promise<void> {
   console.log(`Collected ${headlines.length} trending headlines. Generating briefing...`);
 
   const prompt = buildPrompt(headlines);
-
-  const result = await withRetry(
-    () => generateText({ prompt, maxTokens: 4096, responseSchema: BRIEFING_SCHEMA }),
-    {
-      attempts: 3,
-      delayMs: 1_500,
-      shouldRetry: (error) => {
-        const message = toErrorMessage(error);
-        return message.includes("rate") || message.includes("overloaded") || message.includes("timeout") || message.includes("529");
-      },
-    },
-  );
-
-  console.log(`Generated briefing via ${result.provider} (${result.model})`);
-  const briefing = parseResponse(result.text);
+  const { briefing } = await generateValidBriefing(prompt);
   const slug = todaySlug();
   const sourceUrl = `https://${SITE_HOST}/en/news/${slug}`;
   const nowIso = new Date().toISOString();
@@ -389,14 +554,22 @@ async function main(): Promise<void> {
   console.log("SUCCESS: Daily trend briefing generated and saved");
 }
 
-main().catch((error) => {
-  if (isLlmUnavailableError(error)) {
-    // Every provider is rate-limited / out of quota / suspended. Skip this run
-    // instead of failing the workflow (and opening a failure issue); the next
-    // scheduled run retries once capacity returns.
-    console.warn(`[briefing] skipped: all LLM providers are unavailable — ${toErrorMessage(error)}`);
-    process.exit(0);
-  }
-  console.error(error);
-  process.exit(1);
-});
+function isDirectRun(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  return import.meta.url === pathToFileURL(path.resolve(entry)).href;
+}
+
+if (isDirectRun()) {
+  main().catch((error) => {
+    if (briefingFailureShouldSkip(error)) {
+      // Every provider is rate-limited / out of quota / suspended. Skip this run
+      // instead of failing the workflow (and opening a failure issue); the next
+      // scheduled run retries once capacity returns. Invalid JSON still fails.
+      console.warn(`[briefing] skipped: all LLM providers are unavailable — ${toErrorMessage(error)}`);
+      process.exit(0);
+    }
+    console.error(error);
+    process.exit(1);
+  });
+}
