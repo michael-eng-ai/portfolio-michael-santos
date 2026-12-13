@@ -96,7 +96,9 @@ const tasks: Record<WorkerTask, Step[]> = {
 function getMissingEnv(requiredEnv: string[]) {
   return requiredEnv.flatMap((key) => {
     if (key === "__LLM__") {
-      return process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY ? [] : ["GEMINI_API_KEY or GROQ_API_KEY"];
+      return process.env.OPENAI_API_KEY || process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY
+        ? []
+        : ["OPENAI_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY"];
     }
 
     return key.split(",").map((entry) => entry.trim()).filter((entry) => entry.length > 0 && !process.env[entry]);

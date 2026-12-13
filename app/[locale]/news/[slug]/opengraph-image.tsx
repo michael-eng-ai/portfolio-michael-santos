@@ -1,5 +1,8 @@
+import { readFile } from "node:fs/promises";
+
 import { ImageResponse } from "next/og";
 
+import { resolvePublicRasterDiskPath } from "@/lib/article-covers";
 import { getNewsReferenceBySlug } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import type { Locale } from "@/lib/site";
@@ -35,6 +38,26 @@ export default async function OgImage({
   const item = await getNewsReferenceBySlug(slug);
   const title = item?.locales[locale as Locale]?.title ?? siteConfig.title;
   const source = item?.sourceName ?? "";
+  const diskPath = resolvePublicRasterDiskPath(item?.imageUrl);
+
+  if (diskPath) {
+    try {
+      const bytes = await readFile(diskPath);
+      const contentType = diskPath.toLowerCase().endsWith(".png")
+        ? "image/png"
+        : diskPath.toLowerCase().endsWith(".webp")
+          ? "image/webp"
+          : "image/jpeg";
+      return new Response(bytes, {
+        headers: {
+          "Content-Type": contentType,
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
+    } catch {
+      // Fall through to the branded text card when the file cannot be read.
+    }
+  }
 
   return new ImageResponse(
     (

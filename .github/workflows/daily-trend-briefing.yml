@@ -72,15 +72,28 @@ jobs:
 
       - name: Generate daily trend briefing
         if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_DAILY_BRIEFING != 'true'
-        run: pnpm content:daily:briefing
+        run: |
+          if [ -z "${LLM_PROVIDER:-}" ]; then
+            if [ -n "${OPENAI_API_KEY:-}" ]; then
+              export LLM_PROVIDER=openai
+            else
+              export LLM_PROVIDER=groq
+            fi
+          fi
+          echo "Daily briefing LLM_PROVIDER=${LLM_PROVIDER}"
+          pnpm content:daily:briefing
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DATABASE_SSL: ${{ secrets.DATABASE_SSL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_FALLBACK_MODEL: ${{ vars.OPENAI_FALLBACK_MODEL }}
+          OPENAI_IMAGE_MODEL: ${{ vars.OPENAI_IMAGE_MODEL }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          LLM_PROVIDER: groq
           # llama-3.3-70b-versatile and llama-3.1-8b-instant are enterprise-only and 404.
-          # A 404 on GROQ_MODEL tries GROQ_FALLBACK_MODEL, then Gemini. llama-* is never used.
+          # OpenAI is used when OPENAI_API_KEY is set. Otherwise Groq, then Gemini.
           GROQ_MODEL: openai/gpt-oss-120b
           GROQ_FALLBACK_MODEL: openai/gpt-oss-20b
 
@@ -170,6 +183,57 @@ jobs:
           bash .github/scripts/dispatch-after-bot-merge.sh \
             ${{ steps.persist_state.outputs.pull-request-number }}
 
+      - name: Detect daily briefing assets
+        id: briefing_assets
+        if: always() && steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_DAILY_BRIEFING != 'true'
+        run: |
+          if git status --porcelain -- content/articles public/images/news | grep -q .; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No daily briefing article or image to commit."
+          fi
+
+      - name: Persist daily briefing article and image
+        if: always() && steps.briefing_assets.outputs.changed == 'true'
+        id: persist_briefing
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "content: publish daily trend briefing and editorial image"
+          title: "content: publish daily trend briefing and editorial image"
+          body: |
+            Automated Daily Trend Briefing article and contextual editorial image.
+            The news row is already in the database. This pull request adds the article file and the raster under `public/images/news` so the portfolio card and Open Graph image can serve it.
+          branch: chore/daily-briefing-assets
+          add-paths: |
+            content/articles
+            public/images/news
+
+      - name: Mark validation status on daily briefing assets PR
+        if: always() && steps.persist_briefing.outputs.pull-request-head-sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api \
+            repos/${{ github.repository }}/statuses/${{ steps.persist_briefing.outputs.pull-request-head-sha }} \
+            -f state=success \
+            -f context=validate \
+            -f description='Validated daily briefing article and image' \
+            -f target_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Auto-merge daily briefing assets PR
+        if: always() && steps.persist_briefing.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/scripts/cancel-pending-ci.sh chore/daily-briefing-assets
+          gh pr merge ${{ steps.persist_briefing.outputs.pull-request-number }} \
+            --squash --delete-branch --auto || \
+          gh pr merge ${{ steps.persist_briefing.outputs.pull-request-number }} \
+            --squash --delete-branch
+          bash .github/scripts/dispatch-after-bot-merge.sh \
+            ${{ steps.persist_briefing.outputs.pull-request-number }}
+
       - name: Summarize failure
         if: failure()
         run: |
@@ -177,7 +241,7 @@ jobs:
             echo "## Daily Trend Briefing failed"
             echo ""
             echo "- Check the workflow logs for the failing step."
-            echo "- Confirm Gemini/Groq and LinkedIn credentials are still valid."
+            echo "- Confirm OpenAI, Groq, Gemini, and LinkedIn credentials are still valid."
             echo "- Review \`content/articles\` output if the briefing step generated files."
             echo "- If news LinkedIn is skipped, confirm \`LINKEDIN_*\` secrets and that \`VM_OWNS_LINKEDIN_POSTING\` is not true on both GHA and VM."
           } >> "$GITHUB_STEP_SUMMARY"

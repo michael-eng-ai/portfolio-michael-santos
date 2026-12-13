@@ -8,12 +8,11 @@ import {
   listPendingNewsRowsForDelivery,
   updateNewsRowBySlug,
 } from "@/lib/database";
+import { resolvePublicRasterDiskPath } from "@/lib/article-covers";
 import { resolveLinkedinAuthorUrn } from "@/lib/linkedin-author";
-import { buildLinkedinPublishedUrl, buildLinkedinUgcShareContent } from "@/lib/linkedin";
-import {
-  isRetryableLinkedinPublishError,
-  linkedinPostIdFromCreateResponse,
-} from "@/lib/linkedin-retry";
+import { buildLinkedinPublishedUrl } from "@/lib/linkedin";
+import { publishNewsToLinkedIn } from "@/lib/linkedin-news-post";
+import { isRetryableLinkedinPublishError } from "@/lib/linkedin-retry";
 import {
   buildDeliveryFailurePatch,
   buildDeliverySuccessPatch,
@@ -26,7 +25,6 @@ import { Locale } from "@/lib/site";
 import { buildLocalizedSiteUrl, resolveSocialLocale } from "@/lib/utm";
 
 const MAX_POSTS_PER_RUN = 1;
-const LINKEDIN_API_BASE = "https://api.linkedin.com/v2";
 const FILE_NEWS_STATE_PATH = path.join(
   process.cwd(),
   "content",
@@ -46,6 +44,7 @@ type NewsRow = Record<string, unknown> & {
   published_at: string;
   posted_to_linkedin_at: string | null;
   linkedin_attempt_count?: number | null;
+  image_url?: string | null;
 };
 
 type FileNewsItem = {
@@ -57,6 +56,7 @@ type FileNewsItem = {
     en: { title: string; summary: string; whyItMatters: string };
     pt: { title: string; summary: string; whyItMatters: string };
   };
+  imageUrl?: string | null;
 };
 
 type FileDeliveryState = Record<
@@ -113,41 +113,23 @@ function buildLinkedInPost(
 async function postToLinkedIn(
   accessToken: string,
   authorUrn: string,
+  article: NewsRow,
   post: ReturnType<typeof buildLinkedInPost>,
 ): Promise<string> {
-  const body = {
-    author: authorUrn,
-    lifecycleState: "PUBLISHED",
-    specificContent: {
-      "com.linkedin.ugc.ShareContent": buildLinkedinUgcShareContent({
-        commentary: post.text,
-        articleUrl: post.articleUrl,
-        title: post.title,
-        description: post.description,
-      }),
-    },
-    visibility: {
-      "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC",
-    },
-  };
-
-  const response = await fetch(`${LINKEDIN_API_BASE}/ugcPosts`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      "Content-Type": "application/json",
-      "X-Restli-Protocol-Version": "2.0.0",
-    },
-    body: JSON.stringify(body),
+  const imagePath = resolvePublicRasterDiskPath(article.image_url);
+  const result = await publishNewsToLinkedIn({
+    accessToken,
+    authorUrn,
+    commentary: post.text,
+    articleUrl: post.articleUrl,
+    title: post.title,
+    description: post.description,
+    imagePath,
   });
-
-  const status = response.status;
-  if (status >= 200 && status < 300) {
-    return linkedinPostIdFromCreateResponse(status, response.headers.get("x-restli-id"));
+  if (result.attachment === "image") {
+    console.log(`LinkedIn post for ${article.slug} includes the generated briefing image`);
   }
-
-  const errorDetail = await response.text();
-  return linkedinPostIdFromCreateResponse(status, null, errorDetail);
+  return result.postId;
 }
 
 async function validateLinkedInToken(accessToken: string): Promise<boolean> {
@@ -200,6 +182,7 @@ async function listFileBasedNewsCandidates(): Promise<NewsRow[]> {
       published_at: item.publishedAt,
       posted_to_linkedin_at: null,
       linkedin_attempt_count: 0,
+      image_url: item.imageUrl ?? null,
     });
   }
 
@@ -253,7 +236,7 @@ async function publishRows(
     }
 
     try {
-      const postId = await withRetry(() => postToLinkedIn(accessToken, author.authorUrn, post), {
+      const postId = await withRetry(() => postToLinkedIn(accessToken, author.authorUrn, article, post), {
         attempts: 3,
         delayMs: 1_500,
         shouldRetry: (error) => isRetryableLinkedinPublishError(error),

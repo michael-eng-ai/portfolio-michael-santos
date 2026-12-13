@@ -1,35 +1,21 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-import { Type, type Schema } from "@google/genai";
-import { jsonrepair } from "jsonrepair";
 import Parser from "rss-parser";
 
-import { getRequiredWriteDatabaseEnvKeys, listActiveNewsRows, upsertNewsRows } from "@/lib/database";
+import { isPublishableBriefingRaster, resolveBriefingNewsImage } from "@/lib/briefing-image";
 import { articleSchema, newsSchema } from "@/lib/content";
-import { resolveNewsImage } from "@/lib/editorial-images";
+import {
+  BRIEFING_SCHEMA,
+  BRIEFING_SYSTEM_INSTRUCTION,
+  buildDailyBriefingPrompt,
+  parseBriefingResponse,
+  type BriefingContent,
+} from "@/lib/daily-briefing";
+import { getRequiredWriteDatabaseEnvKeys, listActiveNewsRows, upsertNewsRows } from "@/lib/database";
 import { generateText, isLlmUnavailableError, resolveLlmProvider } from "@/lib/llm-text";
 import { writeNewsSnapshot } from "@/lib/news-utils";
 import { toErrorMessage, withRetry } from "@/lib/runtime";
-
-const BRIEFING_SCHEMA: Schema = {
-  type: Type.OBJECT,
-  properties: {
-    titleEn: { type: Type.STRING },
-    titlePt: { type: Type.STRING },
-    summaryEn: { type: Type.STRING },
-    summaryPt: { type: Type.STRING },
-    whyItMattersEn: { type: Type.STRING },
-    whyItMattersPt: { type: Type.STRING },
-    editorialEn: { type: Type.STRING },
-    editorialPt: { type: Type.STRING },
-    tags: { type: Type.ARRAY, items: { type: Type.STRING } },
-  },
-  required: [
-    "titleEn", "titlePt", "summaryEn", "summaryPt",
-    "whyItMattersEn", "whyItMattersPt", "editorialEn", "editorialPt", "tags",
-  ],
-};
 
 const SITE_HOST = "michael.business";
 const SUPABASE_SITE_PROJECT = 'Supabase project "site" (ref ouxycojwjztfqiklvtin)';
@@ -47,18 +33,6 @@ type Headline = {
   title: string;
   link: string;
   pubDate: string;
-  tags: string[];
-};
-
-type BriefingContent = {
-  titleEn: string;
-  titlePt: string;
-  summaryEn: string;
-  summaryPt: string;
-  whyItMattersEn: string;
-  whyItMattersPt: string;
-  editorialEn: string;
-  editorialPt: string;
   tags: string[];
 };
 
@@ -132,77 +106,6 @@ async function fetchHeadlines(keywords: TrendKeyword[]): Promise<Headline[]> {
   return headlines.slice(0, MAX_HEADLINES);
 }
 
-function buildPrompt(headlines: Headline[]): string {
-  const headlineList = headlines
-    .map((h, i) => `${i + 1}. ${h.title}`)
-    .join("\n");
-
-  const allTags = [...new Set(headlines.flatMap((h) => h.tags))];
-
-  return `You are a senior data engineering consultant writing a daily trend briefing. Your audience is CTOs, data engineers, analytics engineers, and technical decision-makers who need to understand what is happening in the data and AI ecosystem TODAY.
-
-TRENDING HEADLINES (from the last 48 hours):
-${headlineList}
-
-RELATED TOPICS: ${allTags.join(", ")}
-
-INSTRUCTIONS:
-Write a comprehensive daily trend briefing that:
-1. Synthesizes these headlines into 2-3 key themes (do not analyze each headline individually)
-2. Explains what these trends mean for data engineering teams in practice
-3. Connects trends to architectural decisions, operational implications, or business strategy
-4. Provides concrete takeaways or recommendations
-5. Maintains a forward-looking perspective -- what should teams prepare for?
-
-Write 300-400 words per language. Write in first person as a practicing senior data engineer.
-
-RULES:
-- Do NOT list or summarize individual headlines -- synthesize them into themes
-- Be specific and opinionated, not generic
-- Reference real technologies, patterns, and frameworks
-- No bullet points -- write flowing paragraphs
-- No introductory phrases like "Today's briefing covers..." -- jump straight into analysis
-- Write ORIGINAL analysis, not a summary of the articles
-
-FORMAT your response as JSON:
-{
-  "titleEn": "Daily Trend Briefing: [compelling theme in 8 words or less]",
-  "titlePt": "Briefing de Tendencias: [same theme in Portuguese]",
-  "summaryEn": "2-3 sentence summary of the key trends and their implications",
-  "summaryPt": "Same summary in Brazilian Portuguese",
-  "whyItMattersEn": "1-2 sentences on why data teams should pay attention today",
-  "whyItMattersPt": "Same in Brazilian Portuguese",
-  "editorialEn": "Full 300-400 word editorial analysis in English",
-  "editorialPt": "Full 300-400 word editorial analysis in Brazilian Portuguese",
-  "tags": ${JSON.stringify(allTags)}
-}
-
-Return ONLY the JSON object, no markdown fences or extra text.`;
-}
-
-function parseResponse(response: string): BriefingContent {
-  const cleaned = response.replace(/```json\n?/g, "").replace(/```\n?/g, "").trim();
-  let parsed: BriefingContent;
-  try {
-    parsed = JSON.parse(cleaned) as BriefingContent;
-  } catch {
-    parsed = JSON.parse(jsonrepair(cleaned)) as BriefingContent;
-  }
-
-  const requiredFields: (keyof BriefingContent)[] = [
-    "titleEn", "titlePt", "summaryEn", "summaryPt",
-    "whyItMattersEn", "whyItMattersPt", "editorialEn", "editorialPt", "tags",
-  ];
-
-  for (const field of requiredFields) {
-    if (!parsed[field]) {
-      throw new Error(`Missing required field: ${field}`);
-    }
-  }
-
-  return parsed;
-}
-
 function estimateReadingMinutes(...paragraphs: string[]) {
   const wordCount = paragraphs
     .join(" ")
@@ -212,11 +115,17 @@ function estimateReadingMinutes(...paragraphs: string[]) {
   return Math.max(3, Math.ceil(wordCount / 200));
 }
 
-async function writeBriefingArticle(slug: string, briefing: BriefingContent, publishedAt: string) {
+async function writeBriefingArticle(
+  slug: string,
+  briefing: BriefingContent,
+  publishedAt: string,
+  imageUrl?: string,
+) {
   const article = articleSchema.parse({
     slug,
     publishedAt: publishedAt.slice(0, 10),
     featured: false,
+    ...(imageUrl && isPublishableBriefingRaster(imageUrl) ? { imageUrl } : {}),
     category: {
       en: "Daily Trend Briefing",
       pt: "Briefing de Tendencias",
@@ -291,10 +200,17 @@ async function main(): Promise<void> {
 
   console.log(`Collected ${headlines.length} trending headlines. Generating briefing...`);
 
-  const prompt = buildPrompt(headlines);
+  const tags = [...new Set(headlines.flatMap((headline) => headline.tags))];
+  const prompt = buildDailyBriefingPrompt(headlines, tags);
 
   const result = await withRetry(
-    () => generateText({ prompt, maxTokens: 4096, responseSchema: BRIEFING_SCHEMA }),
+    () => generateText({
+      prompt,
+      systemInstruction: BRIEFING_SYSTEM_INSTRUCTION,
+      maxTokens: 8192,
+      temperature: 0.7,
+      responseSchema: BRIEFING_SCHEMA,
+    }),
     {
       attempts: 3,
       delayMs: 1_500,
@@ -306,13 +222,21 @@ async function main(): Promise<void> {
   );
 
   console.log(`Generated briefing via ${result.provider} (${result.model})`);
-  const briefing = parseResponse(result.text);
+  const briefing = parseBriefingResponse(result.text);
   const slug = todaySlug();
   const sourceUrl = `https://${SITE_HOST}/en/news/${slug}`;
   const nowIso = new Date().toISOString();
-  const today = nowIso.slice(0, 10);
+  const category = { en: "Trend Briefing", pt: "Briefing de Tendencias" };
+  const image = await resolveBriefingNewsImage({
+    slug,
+    tags: briefing.tags,
+    category,
+    sourceName: "Daily Trend Briefing",
+    briefing,
+  });
+  console.log(`Briefing image: ${image.source}${image.model ? ` (${image.model})` : ""}`);
 
-  await writeBriefingArticle(slug, briefing, nowIso);
+  await writeBriefingArticle(slug, briefing, nowIso, image.imageUrl);
 
   if (!canWriteDatabase) {
     console.log(
@@ -327,14 +251,8 @@ async function main(): Promise<void> {
     published_at: nowIso,
     source_name: "Daily Trend Briefing",
     source_url: sourceUrl,
-    image_url: resolveNewsImage({
-      slug,
-      imageUrl: null,
-      sourceName: "Daily Trend Briefing",
-      tags: briefing.tags,
-      category: { en: "Trend Briefing", pt: "Briefing de Tendencias" },
-    }),
-    category: { en: "Trend Briefing", pt: "Briefing de Tendencias" },
+    image_url: image.imageUrl,
+    category,
     tags: briefing.tags,
     related_project_slugs: [],
     locales: {
