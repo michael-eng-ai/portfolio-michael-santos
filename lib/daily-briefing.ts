@@ -1,6 +1,8 @@
 import { Type, type Schema } from "@google/genai";
 import { jsonrepair } from "jsonrepair";
 
+import { toErrorMessage } from "@/lib/runtime";
+
 export const BRIEFING_REQUIRED_FIELDS = [
   "titleEn",
   "titlePt",
@@ -130,23 +132,33 @@ Keep every required field. Return only the JSON object.`;
 
 export function parseBriefingResponse(response: string): BriefingContent {
   const cleaned = response.replace(/```json\n?/g, "").replace(/```\n?/g, "").trim();
-  let parsed: BriefingContent;
+  let parsed: unknown;
   try {
-    parsed = JSON.parse(cleaned) as BriefingContent;
+    parsed = JSON.parse(cleaned);
   } catch {
-    parsed = JSON.parse(jsonrepair(cleaned)) as BriefingContent;
+    try {
+      parsed = JSON.parse(jsonrepair(cleaned));
+    } catch (error) {
+      throw new Error(`Invalid briefing JSON: ${toErrorMessage(error)}`);
+    }
   }
 
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Invalid briefing JSON: response was not an object");
+  }
+
+  const record = parsed as BriefingContent;
+
   for (const field of BRIEFING_REQUIRED_FIELDS) {
-    if (!parsed[field]) {
+    if (!record[field]) {
       throw new Error(`Missing required field: ${field}`);
     }
   }
 
-  if (!Array.isArray(parsed.tags) || parsed.tags.some((tag) => typeof tag !== "string" || !tag.trim())) {
+  if (!Array.isArray(record.tags) || record.tags.some((tag) => typeof tag !== "string" || !tag.trim())) {
     throw new Error("Missing required field: tags");
   }
 
-  const imagePrompt = typeof parsed.imagePrompt === "string" ? parsed.imagePrompt.trim() : "";
-  return imagePrompt ? { ...parsed, imagePrompt } : { ...parsed, imagePrompt: undefined };
+  const imagePrompt = typeof record.imagePrompt === "string" ? record.imagePrompt.trim() : "";
+  return imagePrompt ? { ...record, imagePrompt } : { ...record, imagePrompt: undefined };
 }
