@@ -72,6 +72,7 @@ describe("resolveBriefingTargets", () => {
 
   it("tries the Groq primary, GROQ_FALLBACK_MODEL, then Gemini when both keys exist", () => {
     vi.stubEnv("LLM_PROVIDER", "groq");
+    vi.stubEnv("OPENAI_API_KEY", "");
     vi.stubEnv("GROQ_API_KEY", "test-groq");
     vi.stubEnv("GEMINI_API_KEY", "test-gemini");
     vi.stubEnv("GROQ_MODEL", "openai/gpt-oss-120b");
@@ -80,12 +81,14 @@ describe("resolveBriefingTargets", () => {
     expect(resolveBriefingTargets()).toEqual([
       { provider: "groq", model: "openai/gpt-oss-120b" },
       { provider: "groq", model: "openai/gpt-oss-20b" },
-      { provider: "gemini" },
+      { provider: "gemini", model: "gemini-4-neon" },
+      { provider: "gemini", model: "gemini-4-hydrogen" },
     ]);
   });
 
   it("skips Gemini when GEMINI_API_KEY is not set", () => {
     vi.stubEnv("LLM_PROVIDER", "groq");
+    vi.stubEnv("OPENAI_API_KEY", "");
     vi.stubEnv("GROQ_API_KEY", "test-groq");
     vi.stubEnv("GEMINI_API_KEY", "");
     vi.stubEnv("GROQ_MODEL", "openai/gpt-oss-120b");
@@ -94,6 +97,28 @@ describe("resolveBriefingTargets", () => {
     expect(resolveBriefingTargets().map(target => target.provider)).toEqual([
       "groq",
       "groq",
+    ]);
+  });
+
+  it("tries Astra, Sol, then Gemini, then Groq when OpenAI is selected", () => {
+    vi.stubEnv("LLM_PROVIDER", "openai");
+    vi.stubEnv("OPENAI_API_KEY", "test-openai");
+    vi.stubEnv("OPENAI_MODEL", "");
+    vi.stubEnv("OPENAI_FALLBACK_MODEL", "");
+    vi.stubEnv("GROQ_API_KEY", "test-groq");
+    vi.stubEnv("GEMINI_API_KEY", "test-gemini");
+    vi.stubEnv("GEMINI_MODEL", "");
+    vi.stubEnv("GEMINI_FALLBACK_MODEL", "");
+    vi.stubEnv("GROQ_MODEL", "openai/gpt-oss-120b");
+    vi.stubEnv("GROQ_FALLBACK_MODEL", "openai/gpt-oss-20b");
+
+    expect(resolveBriefingTargets()).toEqual([
+      { provider: "openai", model: "gpt-6.3-astra" },
+      { provider: "openai", model: "gpt-6.2-sol" },
+      { provider: "gemini", model: "gemini-4-neon" },
+      { provider: "gemini", model: "gemini-4-hydrogen" },
+      { provider: "groq", model: "openai/gpt-oss-120b" },
+      { provider: "groq", model: "openai/gpt-oss-20b" },
     ]);
   });
 });

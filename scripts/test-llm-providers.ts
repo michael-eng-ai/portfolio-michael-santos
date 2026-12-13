@@ -1,7 +1,11 @@
 import { generateText, type LlmProvider } from "@/lib/llm-text";
 import { toErrorMessage } from "@/lib/runtime";
 
-const PROVIDERS: LlmProvider[] = ["groq", "gemini"];
+const PROVIDERS: LlmProvider[] = [
+  ...(process.env.OPENAI_API_KEY?.trim() ? ["openai" as const] : []),
+  "groq",
+  "gemini",
+];
 
 async function testProvider(provider: LlmProvider) {
   const startedAt = Date.now();

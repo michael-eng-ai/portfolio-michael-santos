@@ -41,6 +41,16 @@ export function isRasterArticleCover(imageUrl?: string | null): boolean {
   return /\.(jpe?g|png|webp)(\?|$)/i.test(imageUrl);
 }
 
+/** On-disk path for a root-relative raster under public/images, when the file exists. */
+export function resolvePublicRasterDiskPath(imageUrl?: string | null): string | null {
+  if (!imageUrl?.startsWith("/images/") || !isRasterArticleCover(imageUrl)) {
+    return null;
+  }
+
+  const diskPath = path.join(process.cwd(), "public", imageUrl.replace(/^\//, "").split("?")[0]);
+  return existsSync(diskPath) ? diskPath : null;
+}
+
 export function isGenericSvgCover(imageUrl?: string | null): boolean {
   if (!imageUrl) {
     return true;

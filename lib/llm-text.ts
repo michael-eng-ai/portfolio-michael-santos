@@ -1,19 +1,26 @@
 import { GoogleGenAI, type Schema } from "@google/genai";
 import OpenAI from "openai";
 
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+/** Paid Tier 1 text model. gemini-2.5-* was retired on 1 Dec 2026. */
+export const DEFAULT_GEMINI_MODEL = "gemini-4-neon";
+/** Used when GEMINI_MODEL is unavailable or rate-limited. */
+export const DEFAULT_GEMINI_FALLBACK_MODEL = "gemini-4-hydrogen";
 /** Developer-tier Groq chat model. llama-3.3-70b-versatile is enterprise-only and 404s. */
 export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 /** Used when GROQ_MODEL returns 404. llama-* ids are never accepted here. */
 export const DEFAULT_GROQ_FALLBACK_MODEL = "openai/gpt-oss-20b";
 const DEFAULT_GROQ_BASE_URL = "https://api.groq.com/openai/v1";
+/** OpenAI Responses API model for briefing copy. Released December 2026. */
+export const DEFAULT_OPENAI_MODEL = "gpt-6.3-astra";
+/** Used when OPENAI_MODEL is unavailable or rate-limited. */
+export const DEFAULT_OPENAI_FALLBACK_MODEL = "gpt-6.2-sol";
 /**
  * GPT-OSS counts reasoning tokens against max_completion_tokens.
  * This reserve sits on top of the caller's answer budget.
  */
 const GPT_OSS_REASONING_HEADROOM = 1024;
 
-export type LlmProvider = "gemini" | "groq";
+export type LlmProvider = "openai" | "gemini" | "groq";
 
 export type GenerateTextOptions = {
   prompt: string;
@@ -22,14 +29,19 @@ export type GenerateTextOptions = {
   temperature?: number;
   /** Override automatic provider resolution. */
   provider?: LlmProvider;
-  /** Override the model. Defaults: gemini-2.5-flash | openai/gpt-oss-120b */
+  /** Override the model. Defaults: gpt-6.3-astra | gemini-4-neon | openai/gpt-oss-120b */
   model?: string;
   /**
-   * Optional schema enforcement. When provided AND provider is "gemini",
-   * Gemini's responseSchema is used so the model is forced to emit
-   * schema-conforming JSON. Groq receives a JSON response-format hint.
+   * Optional schema enforcement.
+   * OpenAI sends it as a Responses API json_schema. Gemini uses responseSchema.
+   * Groq receives a JSON response-format hint.
    */
   responseSchema?: Schema;
+};
+
+export type BriefingTarget = {
+  provider: LlmProvider;
+  models: string[];
 };
 
 export type GenerateTextResult = {
@@ -42,42 +54,202 @@ export type GenerateTextResult = {
  * Resolves the LLM provider to use, in priority order:
  *   1. options.provider (explicit override)
  *   2. process.env.LLM_PROVIDER (deployment-time override)
- *   3. GEMINI_API_KEY presence
- *   4. GROQ_API_KEY presence
+ *   3. OPENAI_API_KEY presence
+ *   4. GEMINI_API_KEY presence
+ *   5. GROQ_API_KEY presence
+ *
+ * When OPENAI_API_KEY is absent, Gemini then Groq keep the previous default.
  */
 export function resolveLlmProvider(override?: LlmProvider): LlmProvider {
   if (override) return override;
 
-  const envProvider = process.env.LLM_PROVIDER?.toLowerCase();
-  if (envProvider === "gemini" || envProvider === "groq") {
+  const envProvider = process.env.LLM_PROVIDER?.trim().toLowerCase();
+  if (envProvider === "openai" || envProvider === "gemini" || envProvider === "groq") {
     return envProvider;
   }
 
-  if (envProvider === "anthropic") {
-    throw new Error("Unsupported LLM_PROVIDER. Set LLM_PROVIDER=gemini or LLM_PROVIDER=groq.");
+  if (envProvider) {
+    throw new Error(
+      "Unsupported LLM_PROVIDER. Set LLM_PROVIDER=openai, LLM_PROVIDER=gemini, or LLM_PROVIDER=groq.",
+    );
   }
 
-  if (process.env.GEMINI_API_KEY) return "gemini";
-  if (process.env.GROQ_API_KEY) return "groq";
+  if (process.env.OPENAI_API_KEY?.trim()) return "openai";
+  if (process.env.GEMINI_API_KEY?.trim()) return "gemini";
+  if (process.env.GROQ_API_KEY?.trim()) return "groq";
 
   throw new Error(
-    "No LLM provider configured. Set GEMINI_API_KEY or GROQ_API_KEY (or LLM_PROVIDER=gemini|groq).",
+    "No LLM provider configured. Set OPENAI_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY (or LLM_PROVIDER=openai|gemini|groq).",
   );
 }
 
 function hasProviderKey(provider: LlmProvider): boolean {
-  return provider === "gemini"
-    ? Boolean(process.env.GEMINI_API_KEY)
-    : Boolean(process.env.GROQ_API_KEY);
+  if (provider === "openai") return Boolean(process.env.OPENAI_API_KEY?.trim());
+  if (provider === "gemini") return Boolean(process.env.GEMINI_API_KEY?.trim());
+  return Boolean(process.env.GROQ_API_KEY?.trim());
 }
 
 function getProviderPlan(preferred: LlmProvider, allowFallback: boolean): LlmProvider[] {
-  const fallbackOrder: LlmProvider[] = ["gemini", "groq"];
+  // When OpenAI is primary, Gemini is the next provider and Groq is last.
+  const fallbackOrder: LlmProvider[] = ["openai", "gemini", "groq"];
   const providers = allowFallback
     ? [preferred, ...fallbackOrder.filter((provider) => provider !== preferred)]
     : [preferred];
 
   return providers.filter((provider) => hasProviderKey(provider));
+}
+
+function configuredModel(envValue: string | undefined, fallback: string): string {
+  const configured = envValue?.trim();
+  return configured || fallback;
+}
+
+/** Gemini models to call, in order. GEMINI_MODEL overrides the primary. An explicit model is used alone. */
+export function geminiModelsToTry(explicitModel?: string): string[] {
+  const pinned = explicitModel?.trim();
+  if (pinned) return [pinned];
+
+  const primary = configuredModel(process.env.GEMINI_MODEL, DEFAULT_GEMINI_MODEL);
+  const secondary = configuredModel(process.env.GEMINI_FALLBACK_MODEL, DEFAULT_GEMINI_FALLBACK_MODEL);
+  return [...new Set([primary, secondary])];
+}
+
+/** OpenAI models to call, in order. An explicit options.model is used alone. */
+export function openaiModelsToTry(explicitModel?: string): string[] {
+  const pinned = explicitModel?.trim();
+  if (pinned) return [pinned];
+
+  const primary = configuredModel(process.env.OPENAI_MODEL, DEFAULT_OPENAI_MODEL);
+  const secondary = configuredModel(process.env.OPENAI_FALLBACK_MODEL, DEFAULT_OPENAI_FALLBACK_MODEL);
+  return [...new Set([primary, secondary])];
+}
+
+/**
+ * Provider and model chain for text generation.
+ * When OpenAI is primary: gpt-6.3-astra, gpt-6.2-sol, then Gemini, then Groq.
+ */
+export function resolveBriefingTargets(options?: {
+  provider?: LlmProvider;
+  model?: string;
+}): BriefingTarget[] {
+  const provider = resolveLlmProvider(options?.provider);
+  const pinnedModel = options?.model?.trim();
+  const modelIsPinned = Boolean(pinnedModel) && !isGroqLlamaModel(pinnedModel ?? "");
+  const allowFallback = !options?.provider && !modelIsPinned;
+  const providers = getProviderPlan(provider, allowFallback);
+
+  if (provider === "openai" && !hasProviderKey("openai") && providers.length > 0) {
+    console.warn("[llm] OPENAI_API_KEY is not set; using the next configured provider.");
+  }
+
+  return providers.map((targetProvider) => {
+    if (targetProvider === "openai") {
+      const explicit = targetProvider === provider && modelIsPinned ? pinnedModel : undefined;
+      return { provider: targetProvider, models: openaiModelsToTry(explicit) };
+    }
+
+    if (targetProvider === "groq") {
+      const explicit = targetProvider === provider && modelIsPinned ? pinnedModel : undefined;
+      return { provider: targetProvider, models: groqModelsToTry(explicit) };
+    }
+
+    const explicit = targetProvider === provider && modelIsPinned ? pinnedModel : undefined;
+    return { provider: "gemini", models: geminiModelsToTry(explicit) };
+  });
+}
+
+type JsonSchema = Record<string, unknown>;
+
+/** Convert a Gemini response schema into a JSON Schema object for OpenAI structured outputs. */
+export function geminiSchemaToJsonSchema(schema: Schema): JsonSchema {
+  const rawType = String(schema.type ?? "OBJECT").toLowerCase();
+  const json: JsonSchema = {
+    type: rawType === "type_unspecified" ? "object" : rawType,
+  };
+
+  if (schema.description) json.description = schema.description;
+  if (schema.enum?.length) json.enum = schema.enum;
+
+  if (schema.properties) {
+    json.properties = Object.fromEntries(
+      Object.entries(schema.properties).map(([key, value]) => [key, geminiSchemaToJsonSchema(value)]),
+    );
+    json.additionalProperties = false;
+  }
+
+  if (schema.required?.length) json.required = schema.required;
+  if (schema.items) json.items = geminiSchemaToJsonSchema(schema.items);
+  return json;
+}
+
+function jsonSchemaIsStrict(schema: JsonSchema): boolean {
+  if (schema.type === "object" && schema.properties && typeof schema.properties === "object") {
+    const keys = Object.keys(schema.properties as Record<string, unknown>);
+    const required = Array.isArray(schema.required) ? schema.required.map(String) : [];
+    if (keys.some((key) => !required.includes(key))) return false;
+    return Object.values(schema.properties as Record<string, JsonSchema>).every(jsonSchemaIsStrict);
+  }
+
+  if (schema.type === "array" && schema.items && typeof schema.items === "object") {
+    return jsonSchemaIsStrict(schema.items as JsonSchema);
+  }
+
+  return true;
+}
+
+export type OpenAiResponseLike = {
+  output_text?: string | null;
+  incomplete_details?: { reason?: string | null } | null;
+  output?: Array<{
+    type?: string;
+    content?: Array<{ type?: string; text?: string | null }>;
+  }>;
+};
+
+/** Final assistant text from a Responses API payload. */
+export function openAiResponseText(response: OpenAiResponseLike): string {
+  const direct = typeof response.output_text === "string" ? response.output_text.trim() : "";
+  if (direct) return direct;
+
+  const chunks: string[] = [];
+  for (const item of response.output ?? []) {
+    if (item.type && item.type !== "message") continue;
+    for (const part of item.content ?? []) {
+      if ((part.type === "output_text" || part.type === "text" || !part.type) && part.text) {
+        chunks.push(part.text);
+      }
+    }
+  }
+  return chunks.join("").trim();
+}
+
+/**
+ * Responses API body. gpt-6.3-astra is served from POST /v1/responses, and
+ * json_schema structured outputs are the supported way to enforce responseSchema.
+ */
+export function buildOpenAiResponsesBody(options: GenerateTextOptions, model: string) {
+  const schema = options.responseSchema ? geminiSchemaToJsonSchema(options.responseSchema) : undefined;
+
+  return {
+    model,
+    input: options.prompt,
+    store: false as const,
+    ...(options.systemInstruction ? { instructions: options.systemInstruction } : {}),
+    ...(options.maxTokens !== undefined ? { max_output_tokens: options.maxTokens } : {}),
+    ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
+    ...(schema
+      ? {
+          text: {
+            format: {
+              type: "json_schema" as const,
+              name: "structured_response",
+              schema,
+              strict: jsonSchemaIsStrict(schema),
+            },
+          },
+        }
+      : {}),
+  };
 }
 
 export function isModelNotFoundError(error: unknown): boolean {
@@ -164,6 +336,8 @@ function isFallbackEligibleError(error: unknown): boolean {
     : String(error).toLowerCase();
 
   return (
+    message.includes("401") ||
+    message.includes("403") ||
     message.includes("429") ||
     message.includes("529") ||
     message.includes("503") ||
@@ -172,7 +346,10 @@ function isFallbackEligibleError(error: unknown): boolean {
     message.includes("tokens per day") ||
     message.includes("overloaded") ||
     message.includes("timeout") ||
-    message.includes("unavailable")
+    message.includes("unavailable") ||
+    message.includes("invalid_api_key") ||
+    message.includes("incorrect api key") ||
+    message.includes("max_output_tokens")
   );
 }
 
@@ -206,46 +383,102 @@ export function isLlmUnavailableError(error: unknown): boolean {
 
 async function generateWithGemini(
   options: GenerateTextOptions,
-  model: string,
-): Promise<string> {
+  models: string[],
+): Promise<{ text: string; model: string }> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY is not set; cannot use the Gemini provider.");
   }
 
   const ai = new GoogleGenAI({ apiKey });
-  const response = await ai.models.generateContent({
-    model,
-    contents: options.prompt,
-    config: {
-      ...(options.systemInstruction
-        ? { systemInstruction: options.systemInstruction }
-        : {}),
-      ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
-      ...(options.maxTokens !== undefined ? { maxOutputTokens: options.maxTokens } : {}),
-      ...(options.responseSchema
-        ? {
-            responseMimeType: "application/json",
-            responseSchema: options.responseSchema,
-          }
-        : {}),
-    },
-  });
+  let lastError: unknown;
 
-  const text = response.text;
-  const fallbackText = response.candidates?.[0]?.content?.parts
-    ?.map((part) => "text" in part ? part.text : "")
-    .filter(Boolean)
-    .join("");
+  for (let index = 0; index < models.length; index += 1) {
+    const model = models[index];
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: options.prompt,
+        config: {
+          ...(options.systemInstruction
+            ? { systemInstruction: options.systemInstruction }
+            : {}),
+          ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
+          ...(options.maxTokens !== undefined ? { maxOutputTokens: options.maxTokens } : {}),
+          ...(options.responseSchema
+            ? {
+                responseMimeType: "application/json",
+                responseSchema: options.responseSchema,
+              }
+            : {}),
+        },
+      });
 
-  if (!text && !fallbackText) {
-    throw new Error("Gemini response did not contain text content.");
+      const text = response.text;
+      const fallbackText = response.candidates?.[0]?.content?.parts
+        ?.map((part) => "text" in part ? part.text : "")
+        .filter(Boolean)
+        .join("");
+
+      if (!text && !fallbackText) {
+        throw new Error("Gemini response did not contain text content.");
+      }
+      return { text: text ?? fallbackText ?? "", model };
+    } catch (error) {
+      lastError = error;
+      const nextModel = models[index + 1];
+      if (nextModel && isFallbackEligibleError(error)) {
+        console.warn(`[llm] Gemini model ${model} failed; trying ${nextModel}.`);
+        continue;
+      }
+      throw error;
+    }
   }
-  return text ?? fallbackText ?? "";
+
+  throw lastError instanceof Error ? lastError : new Error("Gemini request failed.");
+}
+
+async function generateWithOpenAI(
+  options: GenerateTextOptions,
+  models: string[],
+): Promise<{ text: string; model: string }> {
+  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  if (!apiKey) {
+    throw new Error("OPENAI_API_KEY is not set; cannot use the OpenAI provider.");
+  }
+
+  const client = new OpenAI({ apiKey });
+  let lastError: unknown;
+
+  for (let index = 0; index < models.length; index += 1) {
+    const model = models[index];
+    try {
+      const response = await client.responses.create(buildOpenAiResponsesBody(options, model));
+      if (response.incomplete_details?.reason === "max_output_tokens") {
+        throw new Error(`OpenAI response incomplete: max_output_tokens (${model})`);
+      }
+      const content = openAiResponseText(response);
+      if (!content) {
+        throw new Error("OpenAI response did not contain text content.");
+      }
+      return { text: content, model };
+    } catch (error) {
+      lastError = error;
+      const nextModel = models[index + 1];
+      if (nextModel && isFallbackEligibleError(error)) {
+        console.warn(`[llm] OpenAI model ${model} failed; trying ${nextModel}.`);
+        continue;
+      }
+      throw error;
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error("OpenAI request failed.");
 }
 
 async function generateWithGroq(
   options: GenerateTextOptions,
+  models = groqModelsToTry(options.model),
 ): Promise<{ text: string; model: string }> {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
@@ -263,7 +496,6 @@ async function generateWithGroq(
   }
   messages.push({ role: "user", content: options.prompt });
 
-  const models = groqModelsToTry(options.model);
   const maxTokens = options.maxTokens ?? 1024;
   let lastError: unknown;
 
@@ -306,30 +538,40 @@ async function generateWithGroq(
 export async function generateText(
   options: GenerateTextOptions,
 ): Promise<GenerateTextResult> {
-  const provider = resolveLlmProvider(options.provider);
-  const pinnedModel = options.model?.trim();
-  const modelIsPinned = Boolean(pinnedModel) && !isGroqLlamaModel(pinnedModel ?? "");
-  const providerPlan = getProviderPlan(provider, !options.provider && !modelIsPinned);
+  const targets = resolveBriefingTargets({
+    provider: options.provider,
+    model: options.model,
+  });
   const errors: string[] = [];
 
-  for (const targetProvider of providerPlan) {
+  if (targets.length === 0) {
+    throw new Error(
+      "No LLM provider configured. Set OPENAI_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY (or LLM_PROVIDER=openai|gemini|groq).",
+    );
+  }
+
+  for (const target of targets) {
     try {
-      if (targetProvider === "gemini") {
-        const model = (modelIsPinned ? pinnedModel : undefined) ?? DEFAULT_GEMINI_MODEL;
-        const text = await generateWithGemini(options, model);
-        return { text, provider: targetProvider, model };
+      if (target.provider === "gemini") {
+        const result = await generateWithGemini(options, target.models);
+        return { text: result.text, provider: "gemini", model: result.model };
       }
 
-      const result = await generateWithGroq(options);
-      return { text: result.text, provider: targetProvider, model: result.model };
+      if (target.provider === "openai") {
+        const result = await generateWithOpenAI(options, target.models);
+        return { text: result.text, provider: "openai", model: result.model };
+      }
+
+      const result = await generateWithGroq(options, target.models);
+      return { text: result.text, provider: "groq", model: result.model };
     } catch (error) {
-      errors.push(`${targetProvider}: ${error instanceof Error ? error.message : String(error)}`);
+      errors.push(`${target.provider}: ${error instanceof Error ? error.message : String(error)}`);
 
       if (!isFallbackEligibleError(error)) {
         throw error;
       }
 
-      console.warn(`[llm] provider ${targetProvider} failed with a retryable error; trying fallback provider if available.`);
+      console.warn(`[llm] provider ${target.provider} failed with a retryable error; trying fallback provider if available.`);
     }
   }
 

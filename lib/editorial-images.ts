@@ -1,4 +1,9 @@
-import { findLocalArticleCoverUrl, isGenericSvgCover, isRasterArticleCover } from "@/lib/article-covers";
+import {
+  findLocalArticleCoverUrl,
+  isGenericSvgCover,
+  isRasterArticleCover,
+  resolvePublicRasterDiskPath,
+} from "@/lib/article-covers";
 
 type ImageResolveInput = {
   slug: string;
@@ -61,6 +66,15 @@ function pickByRules(
   return match?.imageUrl ?? fallbackImage;
 }
 
+/** A root-relative raster that is not in this deployment yet. Keyword art is used until the file lands. */
+function isMissingLocalRaster(imageUrl?: string | null): boolean {
+  if (!imageUrl?.startsWith("/images/") || !isRasterArticleCover(imageUrl)) {
+    return false;
+  }
+
+  return !resolvePublicRasterDiskPath(imageUrl);
+}
+
 export function isStockEditorialImage(imageUrl?: string | null) {
   if (!imageUrl) {
     return true;
@@ -102,6 +116,9 @@ export function resolveProjectImage(input: ImageResolveInput) {
 }
 
 export function resolveArticleImage(input: ImageResolveInput) {
+  const imageUrl = isMissingLocalRaster(input.imageUrl) ? null : input.imageUrl;
+  input = { ...input, imageUrl };
+
   // Generated raster covers always win over SVG / Unsplash placeholders.
   const localCover = findLocalArticleCoverUrl(input.slug);
   if (localCover) {
@@ -153,6 +170,9 @@ export function resolveArticleImage(input: ImageResolveInput) {
 }
 
 export function resolveNewsImage(input: ImageResolveInput) {
+  const imageUrl = isMissingLocalRaster(input.imageUrl) ? null : input.imageUrl;
+  input = { ...input, imageUrl };
+
   if (!isStockEditorialImage(input.imageUrl)) {
     return input.imageUrl ?? undefined;
   }
