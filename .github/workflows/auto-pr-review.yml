@@ -1,7 +1,11 @@
 name: Auto PR Review
 
+# pull_request, not pull_request_target. GitHub blocks pull_request_target on
+# public repositories unless an Actions event policy allows it, and that block
+# fails the run at startup with zero jobs. Every pull request here comes from
+# this repository, where pull_request still receives Actions secrets.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize]
     branches:
       - main
@@ -15,129 +19,56 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
-    if: github.event.pull_request.user.type != 'Bot'
+    # Fork pull requests do not receive secrets, and their GITHUB_TOKEN cannot
+    # comment. Skip them, and bot authors, instead of failing the check.
+    if: >-
+      github.event.pull_request.user.type != 'Bot' &&
+      github.event.pull_request.head.repo.full_name == github.repository
 
     permissions:
       pull-requests: write
       contents: read
 
     steps:
-      - name: Checkout base branch
+      - name: Checkout pull request
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
           fetch-depth: 1
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
       - name: Get PR diff
-        id: diff
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          set -uo pipefail
-          gh pr diff ${{ github.event.pull_request.number }} > /tmp/pr-diff.txt 2>/dev/null || true
-          DIFF=$(head -c 8000 /tmp/pr-diff.txt)
-          EOF_MARKER=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
-          echo "diff<<${EOF_MARKER}" >> "$GITHUB_OUTPUT"
-          echo "${DIFF}" >> "$GITHUB_OUTPUT"
-          echo "${EOF_MARKER}" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          if ! gh pr diff "$PR_NUMBER" > "$RUNNER_TEMP/pr-diff.txt"; then
+            echo "[auto-review] gh pr diff failed; reviewing an empty diff" >&2
+            : > "$RUNNER_TEMP/pr-diff.txt"
+          fi
+          head -c 8000 "$RUNNER_TEMP/pr-diff.txt" > "$RUNNER_TEMP/pr-diff-trimmed.txt"
 
       - name: Review with LLM
-        id: review
         env:
-          KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          DIFF_CONTENT: ${{ steps.diff.outputs.diff }}
-        run: |
-          set -uo pipefail
-
-          PROMPT=$(cat <<EOF
-          Review this PR diff as a senior data engineer. Focus on: correctness, security, performance, TypeScript best practices. Be concise. Output format: list of findings with severity (critical/warning/info) and line references when possible.
-
-          If the diff looks clean, say so briefly.
-
-          DIFF:
-          ${DIFF_CONTENT}
-          EOF
-          )
-
-          REVIEW=""
-          PROVIDER_USED=""
-
-          # Call an OpenAI-compatible chat endpoint. On API error or empty
-          # content, return non-zero so the caller falls through to the next
-          # provider instead of giving up (a suspended/rate-limited account
-          # like Kimi out of balance must not block the whole review).
-          try_provider() {
-            local name="$1" url="$2" model="$3" key="$4" max_tokens="$5" temp="$6"
-            [ -z "$key" ] && return 1
-
-            local body resp content
-            body=$(jq -n \
-              --arg model "$model" \
-              --arg prompt "$PROMPT" \
-              --argjson max_tokens "$max_tokens" \
-              --argjson temp "$temp" \
-              '{model: $model, max_tokens: $max_tokens, temperature: $temp, messages: [{role: "system", content: "You are a senior code reviewer. Be direct and terse."}, {role: "user", content: $prompt}]}')
-
-            # GPT-OSS counts reasoning tokens against max_completion_tokens. Keep effort low so the review still fits.
-            if [[ "$model" == openai/gpt-oss* ]]; then
-              body=$(echo "$body" | jq '. + {max_completion_tokens: .max_tokens, reasoning_effort: "low", include_reasoning: false} | del(.max_tokens)')
-            fi
-
-            resp=$(curl -sS -X POST "$url" \
-              -H "Content-Type: application/json" \
-              -H "Authorization: Bearer ${key}" \
-              -d "$body")
-
-            if echo "$resp" | jq -e '.error' >/dev/null 2>&1; then
-              echo "[auto-review] ${name} failed: $(echo "$resp" | jq -r '.error.message // "unknown error"')" >&2
-              return 1
-            fi
-
-            content=$(echo "$resp" | jq -r '.choices[0].message.content // empty')
-            if [ -z "$content" ]; then
-              echo "[auto-review] ${name} returned no content" >&2
-              return 1
-            fi
-
-            REVIEW="$content"
-            PROVIDER_USED="$name"
-            return 0
-          }
-
-          try_provider "Kimi" "https://api.moonshot.ai/v1/chat/completions" "kimi-k2.5" "${KIMI_API_KEY:-}" 8192 1 \
-            || try_provider "Groq" "https://api.groq.com/openai/v1/chat/completions" "openai/gpt-oss-120b" "${GROQ_API_KEY:-}" 4096 0.2 \
-            || try_provider "Groq" "https://api.groq.com/openai/v1/chat/completions" "openai/gpt-oss-20b" "${GROQ_API_KEY:-}" 4096 0.2 \
-            || try_provider "Gemini" "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" "gemini-flash-latest" "${GEMINI_API_KEY:-}" 2048 0.4 \
-            || true
-
-          if [ -z "$REVIEW" ]; then
-            REVIEW="Auto PR review skipped: no LLM provider returned a review (check KIMI/GROQ/GEMINI keys and account billing)."
-            PROVIDER_USED="none"
-          fi
-
-          EOF_MARKER=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
-          echo "review<<${EOF_MARKER}" >> "$GITHUB_OUTPUT"
-          echo "${REVIEW}" >> "$GITHUB_OUTPUT"
-          echo "${EOF_MARKER}" >> "$GITHUB_OUTPUT"
-          echo "provider=${PROVIDER_USED}" >> "$GITHUB_OUTPUT"
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          DIFF_PATH: ${{ runner.temp }}/pr-diff-trimmed.txt
+          COMMENT_PATH: ${{ runner.temp }}/pr-review-comment.md
+        run: node --experimental-strip-types scripts/auto-pr-review.ts
 
       - name: Post review comment
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REVIEW_BODY: ${{ steps.review.outputs.review }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set -euo pipefail
-
-          COMMENT_BODY=$(cat <<EOF
-          **Automated Code Review**
-
-          ${REVIEW_BODY}
-
-          ---
-          _Automated review by the configured LLM provider. Not a substitute for human review._
-          EOF
-          )
-
-          gh pr comment ${{ github.event.pull_request.number }} --body "${COMMENT_BODY}"
+          gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/pr-review-comment.md"

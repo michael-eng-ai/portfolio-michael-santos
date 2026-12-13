@@ -239,16 +239,17 @@ LinkedIn API reply (max 3/run, 15-45s delay between)
 ### Auto PR Review (on PR open)
 
 **Workflow**: `.github/workflows/auto-pr-review.yml`
-**Trigger**: `pull_request_target` (for secrets access)
+**Trigger**: `pull_request` to `main` (opened, synchronize)
 
 ```
-gh pr diff -> Gemini / Groq reviews (correctness, security, performance)
+gh pr diff -> OpenAI, then Gemini 4, then Groq
           -> posts comment on PR
 ```
 
 Notes:
-- The workflow injects the diff through `env` and builds the Anthropic payload with `jq`, which prevents shell-quoting failures on multi-line patches.
-- Bot-authored PRs are skipped so automation branches do not create noisy review failures.
+- Same-repository pull requests receive Actions secrets. Fork pull requests and bot-authored pull requests are skipped.
+- Provider order is OpenAI (`gpt-6.3-astra`, `gpt-6.2-sol`), Gemini 4 (`gemini-4-neon`, `gemini-4-hydrogen`), then Groq (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`). An API error, empty response, or truncated response falls through to the next model.
+- The job reads the diff with `gh pr diff` and does not install or build the pull request.
 - Build health still comes from `CI` plus the Vercel preview check; the review workflow is advisory.
 ### Health Check (every 5 min)
 
