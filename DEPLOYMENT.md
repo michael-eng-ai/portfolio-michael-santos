@@ -270,13 +270,13 @@ ENABLE_TIMERS=1 ./ops/oci/deploy-to-vm.sh
 
 ### Auto PR Review
 
-`.github/workflows/auto-pr-review.yml` uses `pull_request_target` to access secrets. Claude Haiku reviews every PR diff and posts a comment. Safe because it only reads the diff via `gh pr diff`, never executes PR code.
+`.github/workflows/auto-pr-review.yml` runs on `pull_request` (opened and synchronize) targeting `main`. Public repositories block `pull_request_target` unless an Actions event policy allows it. Pull requests in this repo come from branches in the same repo, so `pull_request` still has access to `OPENAI_API_KEY`, `GEMINI_API_KEY`, and `GROQ_API_KEY`.
 
-Implementation notes:
-- The workflow now passes the diff into the shell through `env`, which avoids quoting failures when the patch contains single quotes, backticks, or YAML snippets.
-- The Anthropic request body is assembled with `jq --arg`, not string interpolation, so JSON stays valid for large or multi-line diffs.
-- Bot-authored PRs are skipped with `github.event.pull_request.user.type != 'Bot'` to avoid noisy failures on automation branches.
-- GitHub `CI` and the Vercel preview deployment remain the actual build gates. `Auto PR Review` is advisory and should be debugged separately if it fails.
+The job skips bot authors and fork pull requests (forks would not receive secrets, and the token cannot comment). It reads the diff with `gh pr diff`, runs `scripts/auto-pr-review.ts`, and posts the review as a pull request comment. It does not install dependencies or run the pull request build.
+
+Provider order is OpenAI (`gpt-6.3-astra`, then `gpt-6.2-sol` on `POST /v1/responses`), Gemini 4 (`gemini-4-neon`, then `gemini-4-hydrogen`), then Groq (`openai/gpt-oss-120b`, then `openai/gpt-oss-20b`). An API error, empty response, or truncated response falls through to the next model. If every model fails, the workflow posts a skipped notice that names the OPENAI, GEMINI, and GROQ secrets.
+
+GitHub `CI` and the Vercel preview deployment remain the build gates. `Auto PR Review` is advisory.
 ### Engagement Bots
 
 **X Reply Bot** (`scripts/reply-to-x-mentions.ts`):
