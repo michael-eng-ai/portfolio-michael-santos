@@ -16,6 +16,7 @@ import {
 import { getRequiredWriteDatabaseEnvKeys, listActiveNewsRows, upsertNewsRows } from "@/lib/database";
 import {
   generateText,
+  geminiModelsToTry,
   groqModelsToTry,
   isLlmUnavailableError,
   openaiModelsToTry,
@@ -96,8 +97,8 @@ Do not omit any field. Do not wrap the JSON in markdown.`;
 
 /**
  * Model chain for one briefing run.
- * OpenAI primary then OPENAI_FALLBACK_MODEL when that provider is selected,
- * then each Groq model, then Gemini. Groq stays first when it is the selected provider.
+ * When OpenAI is selected: Astra, Sol, then Gemini, then Groq.
+ * Groq stays first when it is the selected provider.
  */
 export function resolveBriefingTargets(preferred: LlmProvider = resolveLlmProvider()): BriefingModelTarget[] {
   const openaiTargets: BriefingModelTarget[] = process.env.OPENAI_API_KEY?.trim()
@@ -107,11 +108,11 @@ export function resolveBriefingTargets(preferred: LlmProvider = resolveLlmProvid
     ? groqModelsToTry().map((model) => ({ provider: "groq", model }))
     : [];
   const geminiTargets: BriefingModelTarget[] = process.env.GEMINI_API_KEY?.trim()
-    ? [{ provider: "gemini" }]
+    ? geminiModelsToTry().map((model) => ({ provider: "gemini", model }))
     : [];
 
   if (preferred === "openai") {
-    return [...openaiTargets, ...groqTargets, ...geminiTargets];
+    return [...openaiTargets, ...geminiTargets, ...groqTargets];
   }
   if (preferred === "gemini") {
     return [...geminiTargets, ...groqTargets, ...openaiTargets];

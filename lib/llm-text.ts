@@ -1,7 +1,10 @@
 import { GoogleGenAI, type Schema } from "@google/genai";
 import OpenAI from "openai";
 
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+/** Paid Tier 1 text model. gemini-2.5-* was retired on 1 Dec 2026. */
+export const DEFAULT_GEMINI_MODEL = "gemini-4-neon";
+/** Used when GEMINI_MODEL is unavailable or rate-limited. */
+export const DEFAULT_GEMINI_FALLBACK_MODEL = "gemini-4-hydrogen";
 /** Developer-tier Groq chat model. llama-3.3-70b-versatile is enterprise-only and 404s. */
 export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 /** Used when GROQ_MODEL returns 404. llama-* ids are never accepted here. */
@@ -26,7 +29,7 @@ export type GenerateTextOptions = {
   temperature?: number;
   /** Override automatic provider resolution. */
   provider?: LlmProvider;
-  /** Override the model. Defaults: gpt-6.3-astra | gemini-2.5-flash | openai/gpt-oss-120b */
+  /** Override the model. Defaults: gpt-6.3-astra | gemini-4-neon | openai/gpt-oss-120b */
   model?: string;
   /**
    * Optional schema enforcement.
@@ -87,7 +90,8 @@ function hasProviderKey(provider: LlmProvider): boolean {
 }
 
 function getProviderPlan(preferred: LlmProvider, allowFallback: boolean): LlmProvider[] {
-  const fallbackOrder: LlmProvider[] = ["openai", "groq", "gemini"];
+  // When OpenAI is primary, Gemini is the next provider and Groq is last.
+  const fallbackOrder: LlmProvider[] = ["openai", "gemini", "groq"];
   const providers = allowFallback
     ? [preferred, ...fallbackOrder.filter((provider) => provider !== preferred)]
     : [preferred];
@@ -98,6 +102,16 @@ function getProviderPlan(preferred: LlmProvider, allowFallback: boolean): LlmPro
 function configuredModel(envValue: string | undefined, fallback: string): string {
   const configured = envValue?.trim();
   return configured || fallback;
+}
+
+/** Gemini models to call, in order. GEMINI_MODEL overrides the primary. An explicit model is used alone. */
+export function geminiModelsToTry(explicitModel?: string): string[] {
+  const pinned = explicitModel?.trim();
+  if (pinned) return [pinned];
+
+  const primary = configuredModel(process.env.GEMINI_MODEL, DEFAULT_GEMINI_MODEL);
+  const secondary = configuredModel(process.env.GEMINI_FALLBACK_MODEL, DEFAULT_GEMINI_FALLBACK_MODEL);
+  return [...new Set([primary, secondary])];
 }
 
 /** OpenAI models to call, in order. An explicit options.model is used alone. */
@@ -111,8 +125,8 @@ export function openaiModelsToTry(explicitModel?: string): string[] {
 }
 
 /**
- * Provider and model chain for the daily briefing.
- * OpenAI tries its primary model, then OPENAI_FALLBACK_MODEL, before Groq and Gemini.
+ * Provider and model chain for text generation.
+ * When OpenAI is primary: gpt-6.3-astra, gpt-6.2-sol, then Gemini, then Groq.
  */
 export function resolveBriefingTargets(options?: {
   provider?: LlmProvider;
@@ -139,10 +153,8 @@ export function resolveBriefingTargets(options?: {
       return { provider: targetProvider, models: groqModelsToTry(explicit) };
     }
 
-    const geminiModel = targetProvider === provider && modelIsPinned && pinnedModel
-      ? pinnedModel
-      : DEFAULT_GEMINI_MODEL;
-    return { provider: "gemini", models: [geminiModel] };
+    const explicit = targetProvider === provider && modelIsPinned ? pinnedModel : undefined;
+    return { provider: "gemini", models: geminiModelsToTry(explicit) };
   });
 }
 
@@ -371,42 +383,59 @@ export function isLlmUnavailableError(error: unknown): boolean {
 
 async function generateWithGemini(
   options: GenerateTextOptions,
-  model: string,
-): Promise<string> {
+  models: string[],
+): Promise<{ text: string; model: string }> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY is not set; cannot use the Gemini provider.");
   }
 
   const ai = new GoogleGenAI({ apiKey });
-  const response = await ai.models.generateContent({
-    model,
-    contents: options.prompt,
-    config: {
-      ...(options.systemInstruction
-        ? { systemInstruction: options.systemInstruction }
-        : {}),
-      ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
-      ...(options.maxTokens !== undefined ? { maxOutputTokens: options.maxTokens } : {}),
-      ...(options.responseSchema
-        ? {
-            responseMimeType: "application/json",
-            responseSchema: options.responseSchema,
-          }
-        : {}),
-    },
-  });
+  let lastError: unknown;
 
-  const text = response.text;
-  const fallbackText = response.candidates?.[0]?.content?.parts
-    ?.map((part) => "text" in part ? part.text : "")
-    .filter(Boolean)
-    .join("");
+  for (let index = 0; index < models.length; index += 1) {
+    const model = models[index];
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: options.prompt,
+        config: {
+          ...(options.systemInstruction
+            ? { systemInstruction: options.systemInstruction }
+            : {}),
+          ...(options.temperature !== undefined ? { temperature: options.temperature } : {}),
+          ...(options.maxTokens !== undefined ? { maxOutputTokens: options.maxTokens } : {}),
+          ...(options.responseSchema
+            ? {
+                responseMimeType: "application/json",
+                responseSchema: options.responseSchema,
+              }
+            : {}),
+        },
+      });
 
-  if (!text && !fallbackText) {
-    throw new Error("Gemini response did not contain text content.");
+      const text = response.text;
+      const fallbackText = response.candidates?.[0]?.content?.parts
+        ?.map((part) => "text" in part ? part.text : "")
+        .filter(Boolean)
+        .join("");
+
+      if (!text && !fallbackText) {
+        throw new Error("Gemini response did not contain text content.");
+      }
+      return { text: text ?? fallbackText ?? "", model };
+    } catch (error) {
+      lastError = error;
+      const nextModel = models[index + 1];
+      if (nextModel && isFallbackEligibleError(error)) {
+        console.warn(`[llm] Gemini model ${model} failed; trying ${nextModel}.`);
+        continue;
+      }
+      throw error;
+    }
   }
-  return text ?? fallbackText ?? "";
+
+  throw lastError instanceof Error ? lastError : new Error("Gemini request failed.");
 }
 
 async function generateWithOpenAI(
@@ -524,9 +553,8 @@ export async function generateText(
   for (const target of targets) {
     try {
       if (target.provider === "gemini") {
-        const model = target.models[0] ?? DEFAULT_GEMINI_MODEL;
-        const text = await generateWithGemini(options, model);
-        return { text, provider: "gemini", model };
+        const result = await generateWithGemini(options, target.models);
+        return { text: result.text, provider: "gemini", model: result.model };
       }
 
       if (target.provider === "openai") {

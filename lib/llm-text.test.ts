@@ -22,6 +22,8 @@ vi.mock("@google/genai", () => {
 import type { Schema } from "@google/genai";
 
 import {
+  DEFAULT_GEMINI_FALLBACK_MODEL,
+  DEFAULT_GEMINI_MODEL,
   DEFAULT_GROQ_FALLBACK_MODEL,
   DEFAULT_GROQ_MODEL,
   DEFAULT_OPENAI_FALLBACK_MODEL,
@@ -177,7 +179,7 @@ describe("Groq model selection", () => {
     expect(result).toEqual({
       text: "from-gemini",
       provider: "gemini",
-      model: "gemini-2.5-flash",
+      model: "gemini-4-neon",
     });
     expect(createMock).toHaveBeenCalledTimes(2);
     expect(generateContentMock).toHaveBeenCalledTimes(1);
@@ -279,7 +281,7 @@ describe("Groq model selection", () => {
 
   it("falls back from a missing Gemini model to Groq", async () => {
     vi.stubEnv("LLM_PROVIDER", "gemini");
-    generateContentMock.mockRejectedValue(notFound("gemini-2.5-flash"));
+    generateContentMock.mockRejectedValue(notFound("gemini-4-neon"));
     createMock.mockResolvedValue(groqResponse("groq-ok"));
 
     const result = await generateText({ prompt: "write" });
@@ -326,8 +328,8 @@ describe("OpenAI provider", () => {
     expect(resolveLlmProvider()).toBe("openai");
     expect(resolveBriefingTargets()).toEqual([
       { provider: "openai", models: [DEFAULT_OPENAI_MODEL, DEFAULT_OPENAI_FALLBACK_MODEL] },
+      { provider: "gemini", models: [DEFAULT_GEMINI_MODEL, DEFAULT_GEMINI_FALLBACK_MODEL] },
       { provider: "groq", models: [DEFAULT_GROQ_MODEL, DEFAULT_GROQ_FALLBACK_MODEL] },
-      { provider: "gemini", models: ["gemini-2.5-flash"] },
     ]);
   });
 
@@ -408,14 +410,13 @@ describe("OpenAI provider", () => {
     expect(generateContentMock).not.toHaveBeenCalled();
   });
 
-  it("falls through OpenAI fallback, Groq, and Gemini", async () => {
+  it("uses Gemini before Groq after both OpenAI models fail", async () => {
     responsesCreateMock.mockImplementation(async (body: { model: string }) => {
       if (body.model === DEFAULT_OPENAI_MODEL) {
         throw notFound(body.model);
       }
       throw new Error("429 rate limit exceeded");
     });
-    createMock.mockRejectedValue(new Error("429 rate limit exceeded"));
     generateContentMock.mockResolvedValue({ text: "from-gemini" });
 
     const result = await generateText({ prompt: "write the briefing" });
@@ -423,14 +424,68 @@ describe("OpenAI provider", () => {
     expect(result).toEqual({
       text: "from-gemini",
       provider: "gemini",
-      model: "gemini-2.5-flash",
+      model: "gemini-4-neon",
     });
     expect(responsesCreateMock.mock.calls.map((call) => call[0].model)).toEqual([
       "gpt-6.3-astra",
       "gpt-6.2-sol",
     ]);
-    expect(createMock).toHaveBeenCalledTimes(1);
     expect(generateContentMock).toHaveBeenCalledTimes(1);
+    expect(createMock).not.toHaveBeenCalled();
+  });
+
+  it("tries gemini-4-hydrogen and then Groq when Gemini's primary model fails", async () => {
+    responsesCreateMock.mockRejectedValue(new Error("503 unavailable"));
+    generateContentMock.mockImplementation(async (request: { model: string }) => {
+      if (request.model === DEFAULT_GEMINI_MODEL) throw new Error("429 rate limit exceeded");
+      return { text: "from-hydrogen" };
+    });
+
+    const result = await generateText({ prompt: "write" });
+
+    expect(result).toEqual({
+      text: "from-hydrogen",
+      provider: "gemini",
+      model: "gemini-4-hydrogen",
+    });
+    expect(createMock).not.toHaveBeenCalled();
+  });
+
+  it("reaches Groq only after OpenAI and both Gemini models fail", async () => {
+    responsesCreateMock.mockRejectedValue(new Error("429 rate limit exceeded"));
+    generateContentMock.mockRejectedValue(new Error("429 rate limit exceeded"));
+    createMock.mockResolvedValue(groqResponse("from-groq"));
+
+    const result = await generateText({ prompt: "write" });
+
+    expect(result).toEqual({
+      text: "from-groq",
+      provider: "groq",
+      model: DEFAULT_GROQ_MODEL,
+    });
+    expect(generateContentMock.mock.calls.map((call) => call[0].model)).toEqual([
+      DEFAULT_GEMINI_MODEL,
+      DEFAULT_GEMINI_FALLBACK_MODEL,
+    ]);
+    expect(createMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("uses GEMINI_MODEL and keeps gemini-4-hydrogen as the fallback", async () => {
+    vi.stubEnv("GEMINI_MODEL", "gemini-custom");
+    responsesCreateMock.mockRejectedValue(new Error("503 unavailable"));
+    generateContentMock.mockImplementation(async (request: { model: string }) => {
+      if (request.model === "gemini-custom") throw notFound(request.model);
+      return { text: "from-hydrogen" };
+    });
+
+    const result = await generateText({ prompt: "write" });
+
+    expect(result).toEqual({
+      text: "from-hydrogen",
+      provider: "gemini",
+      model: DEFAULT_GEMINI_FALLBACK_MODEL,
+    });
+    expect(createMock).not.toHaveBeenCalled();
   });
 
   it("uses the OpenAI fallback model when the primary model is unavailable", async () => {
@@ -450,8 +505,9 @@ describe("OpenAI provider", () => {
     expect(createMock).not.toHaveBeenCalled();
   });
 
-  it("falls back to Groq when the OpenAI key is rejected", async () => {
+  it("tries Gemini before Groq when the OpenAI key is rejected", async () => {
     responsesCreateMock.mockRejectedValue(new Error("401 Incorrect API key provided"));
+    generateContentMock.mockRejectedValue(new Error("503 unavailable"));
     createMock.mockResolvedValue(groqResponse("from-groq"));
 
     const result = await generateText({ prompt: "write" });
@@ -462,7 +518,11 @@ describe("OpenAI provider", () => {
       model: "openai/gpt-oss-120b",
     });
     expect(responsesCreateMock).toHaveBeenCalledTimes(2);
-    expect(generateContentMock).not.toHaveBeenCalled();
+    expect(generateContentMock.mock.calls.map((call) => call[0].model)).toEqual([
+      DEFAULT_GEMINI_MODEL,
+      DEFAULT_GEMINI_FALLBACK_MODEL,
+    ]);
+    expect(createMock).toHaveBeenCalledTimes(1);
   });
 
   it("does not leave OpenAI on a non-retryable error", async () => {
