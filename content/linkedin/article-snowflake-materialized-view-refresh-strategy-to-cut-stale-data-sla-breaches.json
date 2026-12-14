@@ -1,0 +1,27 @@
+{
+  "slug": "article-snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches",
+  "status": "draft",
+  "generatedAt": "2026-12-14T11:36:12.736Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "hook": "Learn how a Snowflake materialized view refresh plan stopped costly SLA breaches and reduced compute spend – the primary keyword shows the concrete benefit.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Descubra como um plano de atualização de materialized view no Snowflake evitou violação de SLA e reduziu custos de computação – o keyword principal garante o benefício concreto.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}

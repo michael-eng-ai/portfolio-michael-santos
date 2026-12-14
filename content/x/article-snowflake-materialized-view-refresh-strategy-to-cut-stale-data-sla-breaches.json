@@ -1,0 +1,29 @@
+{
+  "slug": "article-snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches",
+  "status": "draft",
+  "generatedAt": "2026-12-14T11:36:13.546Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Learn how a Snowflake materialized view…\n\nhttps://michael.business/en/articles/snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Descubra como um plano de atualização d…\n\nhttps://michael.business/pt/articles/snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-cut-stale-data-sla-breaches&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/aws-databricks-lakehouse"
+      ]
+    }
+  }
+}
