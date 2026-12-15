@@ -1,0 +1,29 @@
+{
+  "slug": "article-snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach",
+  "status": "draft",
+  "generatedAt": "2026-12-15T11:35:07.756Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/azure-snowflake-pipeline"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "After a nightly refresh missed its SLA…\n\nhttps://michael.business/en/articles/snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/azure-snowflake-pipeline"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Depois que uma atualização noturna ultr…\n\nhttps://michael.business/pt/articles/snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/azure-snowflake-pipeline"
+      ]
+    }
+  }
+}

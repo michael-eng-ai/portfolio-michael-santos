@@ -1,0 +1,27 @@
+{
+  "slug": "article-snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach",
+  "status": "draft",
+  "generatedAt": "2026-12-15T11:35:06.959Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-aware-strategy-after-slo-breach&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/azure-snowflake-pipeline"
+  },
+  "locales": {
+    "en": {
+      "hook": "After a nightly refresh missed its SLA and spiked compute costs, learn how to redesign Snowflake materialized view refreshes for reliable latency and predictable spend.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Depois que uma atualização noturna ultrapassou o SLA e aumentou custos, descubra como redesenhar a atualização de materialized views no Snowflake para latência confiável e gastos previsíveis.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
