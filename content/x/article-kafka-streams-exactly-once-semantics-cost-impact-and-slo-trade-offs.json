@@ -1,0 +1,29 @@
+{
+  "slug": "article-kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs",
+  "sourceType": "article",
+  "sourceSlug": "kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs",
+  "status": "draft",
+  "generatedAt": "2026-12-16T11:34:15.470Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs?utm_source=x&utm_medium=social&utm_campaign=kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs&utm_content=en",
+    "pt": "https://michael.business/pt/articles/kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs?utm_source=x&utm_medium=social&utm_campaign=kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/streaming-kafka-fastapi"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Discover how exactly-once semantics in Kafka…\n\nhttps://michael.business/en/articles/kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs?utm_source=x&utm_medium=social&utm_campaign=kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/streaming-kafka-fastapi"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Descubra como a semântica exatamente‑uma‑vez…\n\nhttps://michael.business/pt/articles/kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs?utm_source=x&utm_medium=social&utm_campaign=kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/streaming-kafka-fastapi"
+      ]
+    }
+  }
+}
