@@ -1,0 +1,27 @@
+{
+  "slug": "article-kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs",
+  "sourceType": "article",
+  "sourceSlug": "kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs",
+  "status": "draft",
+  "generatedAt": "2026-12-16T11:34:14.748Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs?utm_source=linkedin&utm_medium=social&utm_campaign=kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs&utm_content=en",
+    "pt": "https://michael.business/pt/articles/kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs?utm_source=linkedin&utm_medium=social&utm_campaign=kafka-streams-exactly-once-semantics-cost-impact-and-slo-trade-offs&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/streaming-kafka-fastapi"
+  },
+  "locales": {
+    "en": {
+      "hook": "Discover how exactly-once semantics in Kafka Streams can double infrastructure costs while jeopardizing latency SLAs, and learn practical tuning to keep budgets in check.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Descubra como a semântica exatamente‑uma‑vez no Kafka Streams pode dobrar custos e ameaçar SLAs de latência, e aprenda ajustes práticos para controlar o orçamento.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
