@@ -1,0 +1,27 @@
+{
+  "slug": "article-snowflake-external-table-latency-spikes-after-schema-change-root-cause-and-fix",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-external-table-latency-spikes-after-schema-change-root-cause-and-fix",
+  "status": "draft",
+  "generatedAt": "2026-12-17T11:34:03.092Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-external-table-latency-spikes-after-schema-change-root-cause-and-fix.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-external-table-latency-spikes-after-schema-change-root-cause-and-fix?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-external-table-latency-spikes-after-schema-change-root-cause-and-fix&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-external-table-latency-spikes-after-schema-change-root-cause-and-fix?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-external-table-latency-spikes-after-schema-change-root-cause-and-fix&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/azure-snowflake-pipeline"
+  },
+  "locales": {
+    "en": {
+      "hook": "After a schema change caused a 30‑minute query latency spike in Snowflake external tables, we pinpointed the metadata cache bug and restored SLOs with a targeted fix.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Depois que uma mudança de esquema provocou atraso de 30 min nas tabelas externas do Snowflake, identificamos o bug de cache de metadados e restauramos os SLOs com correção direcionada.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
