@@ -1,0 +1,27 @@
+{
+  "slug": "article-snowflake-materialized-view-refresh-strategy-to-meet-sla",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-materialized-view-refresh-strategy-to-meet-sla",
+  "status": "draft",
+  "generatedAt": "2026-12-18T11:33:45.709Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-materialized-view-refresh-strategy-to-meet-sla.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-strategy-to-meet-sla?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-meet-sla&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-strategy-to-meet-sla?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-strategy-to-meet-sla&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/azure-snowflake-pipeline"
+  },
+  "locales": {
+    "en": {
+      "hook": "Learn how a Snowflake materialized view refresh caused an SLO breach and the steps we took to cut latency and cost while keeping data fresh.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Descubra como a atualização de visualizações materializadas no Snowflake violou um SLA e como reduzimos latência e custo mantendo os dados atualizados.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
