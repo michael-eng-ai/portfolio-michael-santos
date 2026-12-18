@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-16",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-16",
+  "status": "draft",
+  "generatedAt": "2026-12-18T11:06:53.114Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-16.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-16?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-16&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-16?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-16&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "AI can speed up pipeline reviews just as lakehouse data reaches more applications, models and billing systems.",
+      "body": "The engineering risk is that generated tests validate the implementation while missing a change in what downstream consumers are entitled to expect.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "A IA pode acelerar a revisão de pipelines justamente quando os dados do lakehouse passam a abastecer mais aplicações, modelos e sistemas de cobrança.",
+      "body": "O risco é que os testes gerados validem a implementação sem detectar uma mudança nas garantias oferecidas a quem consome os dados.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

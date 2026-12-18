@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-13",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-13",
+  "status": "draft",
+  "generatedAt": "2026-12-18T11:06:53.116Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-13.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-13?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-13&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-13?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-13&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "Infrastructure investment is expanding compute capacity while AI integrations put more downstream decisions in the path of upstream data failures.",
+      "body": "Data platforms need recovery contracts that distinguish a healthy connection from a complete, trustworthy dataset.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Os investimentos em infraestrutura ampliam a capacidade de processamento, enquanto a integração de IA expõe mais decisões a falhas nas fontes de dados.",
+      "body": "As plataformas precisam de contratos de recuperação que distingam o restabelecimento da conexão da entrega de dados completos e confiáveis.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}
