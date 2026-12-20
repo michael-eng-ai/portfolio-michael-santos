@@ -1,74 +1,136 @@
 name: Auto PR Review
 
-# pull_request, not pull_request_target. GitHub blocks pull_request_target on
-# public repositories unless an Actions event policy allows it, and that block
-# fails the run at startup with zero jobs. Every pull request here comes from
-# this repository, where pull_request still receives Actions secrets.
+# The privileged workflow is loaded from the default branch, never from the PR.
+# CI provides only GitHub event metadata. Do not restore its caches or artifacts.
 on:
-  pull_request:
-    types: [opened, synchronize]
-    branches:
-      - main
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
 
-concurrency:
-  group: pr-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+permissions: {}
 
 jobs:
   review:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.path == '.github/workflows/ci.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.pull_requests[0].number != null &&
+      github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
-    # Fork pull requests do not receive secrets, and their GITHUB_TOKEN cannot
-    # comment. Skip them, and bot authors, instead of failing the check.
-    if: >-
-      github.event.pull_request.user.type != 'Bot' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-
+    concurrency:
+      group: trusted-pr-review-${{ github.event.workflow_run.pull_requests[0].number }}
+      cancel-in-progress: false
     permissions:
-      pull-requests: write
       contents: read
+      pull-requests: write
 
     steps:
-      - name: Checkout pull request
-        uses: actions/checkout@v5
+      - name: Resolve current PR and immutable diff
+        id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          echo "ready=false" >> "$GITHUB_OUTPUT"
+          # Missing or ambiguous association is not grounds for guessing a PR.
+          association=$(jq -er '
+            .workflow_run.pull_requests |
+            select(length == 1) | .[0] |
+            select(.base.ref == "main") |
+            [.number, .head.sha] | @tsv
+          ' "$GITHUB_EVENT_PATH") || exit 0
+          IFS=$'\t' read -r number expected_head <<< "$association"
+          [[ "$number" =~ ^[1-9][0-9]*$ && "$expected_head" =~ ^[0-9a-f]{40}$ ]] || exit 0
+
+          pr=$(gh api "repos/$GH_REPO/pulls/$number")
+          if ! jq -e --arg repo "$GH_REPO" --arg head "$expected_head" '
+            .state == "open" and .draft == false and .user.type == "User" and
+            .base.ref == "main" and .base.repo.full_name == $repo and
+            .head.repo.full_name == $repo and .head.sha == $head
+          ' <<< "$pr" >/dev/null; then
+            exit 0
+          fi
+          base=$(jq -er '.base.sha' <<< "$pr")
+          [[ "$base" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          # Fetch text only, from the specific commits validated above.
+          # Failed downloads stop the workflow instead of producing an empty review.
+          (
+            ulimit -f 16384
+            gh api -H 'Accept: application/vnd.github.diff' \
+              "repos/$GH_REPO/compare/$base...${expected_head}" > "$RUNNER_TEMP/review-full.diff"
+          )
+          [[ -s "$RUNNER_TEMP/review-full.diff" ]] || exit 0
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          diff = (root / "review-full.diff").read_text(encoding="utf-8", errors="replace")
+          limit = 4000  # At most 8,000 UTF-16 units in the existing review script.
+          (root / "review.diff").write_text(diff[:limit], encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"truncated={str(len(diff) > limit).lower()}\n")
+          PY
+          {
+            echo "number=$number"
+            echo "head=$expected_head"
+            echo "base=$base"
+            echo "ready=true"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout trusted reviewer
+        if: steps.diff.outputs.ready == 'true'
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
           fetch-depth: 1
+          sparse-checkout: scripts/auto-pr-review.ts
+          sparse-checkout-cone-mode: false
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Setup Node.js without cache
+        if: steps.diff.outputs.ready == 'true'
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
         with:
           node-version: 22
+          package-manager-cache: false
 
-      - name: Get PR diff
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          set -euo pipefail
-          if ! gh pr diff "$PR_NUMBER" > "$RUNNER_TEMP/pr-diff.txt"; then
-            echo "[auto-review] gh pr diff failed; reviewing an empty diff" >&2
-            : > "$RUNNER_TEMP/pr-diff.txt"
-          fi
-          head -c 8000 "$RUNNER_TEMP/pr-diff.txt" > "$RUNNER_TEMP/pr-diff-trimmed.txt"
-
-      - name: Review with LLM
+      - name: Review diff with LLM
+        if: steps.diff.outputs.ready == 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          DIFF_PATH: ${{ runner.temp }}/pr-diff-trimmed.txt
-          COMMENT_PATH: ${{ runner.temp }}/pr-review-comment.md
+          DIFF_PATH: ${{ runner.temp }}/review.diff
+          COMMENT_PATH: ${{ runner.temp }}/review-comment.md
         run: node --experimental-strip-types scripts/auto-pr-review.ts
 
-      - name: Post review comment
+      - name: Post review only if the PR revision is still current
+        if: steps.diff.outputs.ready == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_NUMBER: ${{ steps.diff.outputs.number }}
+          EXPECTED_HEAD: ${{ steps.diff.outputs.head }}
+          EXPECTED_BASE: ${{ steps.diff.outputs.base }}
+          TRUNCATED: ${{ steps.diff.outputs.truncated }}
         run: |
           set -euo pipefail
-          gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/pr-review-comment.md"
+          pr=$(gh api "repos/$GH_REPO/pulls/$PR_NUMBER")
+          if ! jq -e --arg head "$EXPECTED_HEAD" --arg base "$EXPECTED_BASE" '
+            .state == "open" and .draft == false and .base.ref == "main" and
+            .head.sha == $head and .base.sha == $base
+          ' <<< "$pr" >/dev/null; then
+            exit 0
+          fi
+          {
+            printf 'Reviewed commit `%s`.\n\n' "$EXPECTED_HEAD"
+            if [[ "$TRUNCATED" == true ]]; then
+              printf '> Partial review: only the first 4,000 characters of the diff were included.\n\n'
+            fi
+            cat "$RUNNER_TEMP/review-comment.md"
+          } > "$RUNNER_TEMP/review-post.md"
+          gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/review-post.md"
