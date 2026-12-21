@@ -1,0 +1,30 @@
+{
+  "slug": "daily-trend-briefing-2026-12-21",
+  "publishedAt": "2026-12-21",
+  "featured": false,
+  "imageUrl": "/images/news/daily-trend-briefing-2026-12-21.png",
+  "category": {
+    "en": "Daily Trend Briefing",
+    "pt": "Briefing de Tendencias"
+  },
+  "tags": [
+    "data-platform",
+    "lakehouse",
+    "ai"
+  ],
+  "readingMinutes": 4,
+  "relatedProjectSlugs": [],
+  "relatedNewsSlugs": [],
+  "locales": {
+    "en": {
+      "title": "Daily Trend Briefing: Who Can Repair Production Data?",
+      "excerpt": "AI agents are taking on pipeline repairs just as lakehouse architectures give more engines access to shared tables. The critical design decision is which repairs an agent can publish and what evidence the platform must verify first.",
+      "body": "An agent that can rewrite a production table to clear a freshness alert has enough authority to turn a late delivery into a financial reporting incident. Give it permission to stage a repair. Keep the decision to publish behind a service that checks the proposed change against the table’s contract and the caller’s permissions.\n\nConsider a payments feed that starts emitting multiple status updates per transaction. A dbt incremental model fails because its merge now finds several source rows for one target key. An agent can make the job pass by keeping the most recently ingested row. If events arrive out of order, that rule can replace a settled payment with an earlier authorization. Uniqueness and freshness tests both pass. A reconciliation against the processor’s settlement totals would catch the discrepancy.\n\nThis is where the enterprise case for a lakehouse gets interesting. Apache Iceberg lets Spark stage changes on a branch while Trino continues to serve readers from the main snapshot. That makes it practical to evaluate a repair against production-scale data without publishing it. But a shared table format doesn’t guarantee that every writer observes the same access policy. If a Spark job can modify the production table directly through the catalog, the approval workflow in your orchestration tool is optional.\n\nThe autonomous pipeline pitch oversells how much judgment a model can recover from logs. The valuable automation is narrower: identify affected partitions, generate a candidate transformation, estimate the bytes it will scan and show which downstream models depend on the result. OpenLineage events can help establish that dependency graph, provided the team instruments every relevant job. Missing lineage should count against automatic approval.\n\nThis quarter, pick one high-volume pipeline and replay its last ten incidents in an isolated environment. Give the agent a scan budget and a staging identity. Require the publishing service to verify the base snapshot is still current, reconcile business totals and record the candidate snapshot, checks and approving identity. Route changes to business rules to the data owner.\n\nMeasure time to verified recovery, compute spend per repair and the share of incorrect candidates that passed every check. Stop building general-purpose repair agents until the production write interface can reject a plausible but financially wrong fix."
+    },
+    "pt": {
+      "title": "Quem pode corrigir dados em produção?",
+      "excerpt": "Agentes de IA começam a corrigir pipelines enquanto a arquitetura lakehouse amplia o acesso de diferentes motores às mesmas tabelas. A decisão central é definir quais correções um agente pode publicar e o que a plataforma precisa verificar antes de autorizá-las.",
+      "body": "Dar a um agente permissão para regravar uma tabela em produção só para eliminar um alerta de atraso é aceitar que ele possa interferir no fechamento financeiro. Eu deixaria o agente preparar a correção em uma área isolada. Para publicá-la, exigiria que um serviço verificasse o contrato da tabela e as permissões de quem solicitou a mudança.\n\nImagine que um processador de pagamentos passe a enviar várias atualizações de status por transação. O modelo incremental do dbt falha porque o merge encontra mais de um registro de origem para a mesma chave de destino. Uma saída aparentemente razoável é manter o último registro recebido. Só que, se os eventos chegarem fora de ordem, uma autorização antiga pode tomar o lugar de um pagamento já liquidado. A tabela volta a ficar em dia, sem chaves duplicadas. Para descobrir o erro, seria preciso conciliar os valores com o relatório de liquidação do processador.\n\nÉ nesse cenário que vejo uma vantagem concreta do lakehouse. Com o Apache Iceberg, o Spark pode gravar a correção em uma ramificação enquanto o Trino continua atendendo às consultas sobre a versão principal. A equipe consegue testar a mudança com o volume real de produção. Há, porém, um limite importante: se a credencial do Spark permite alterar a tabela principal diretamente pelo catálogo, qualquer aprovação exigida pelo orquestrador vira uma etapa opcional.\n\nA promessa de autonomia exagera o que um agente consegue deduzir dos logs sobre as regras do negócio. Já vale a pena automatizar a identificação das partições afetadas, a estimativa do volume de leitura e o levantamento dos modelos que consomem aqueles dados. Eventos do OpenLineage ajudam a mapear essas dependências. Se houver lacunas de instrumentação, a publicação automática deve ficar bloqueada.\n\nNeste trimestre, escolha um pipeline de alto volume e reproduza os últimos dez incidentes em ambiente isolado. Limite o volume de leitura do agente. Antes de publicar, o serviço deve confirmar que a versão de origem continua vigente, conciliar os totais e registrar quais verificações passaram e quem aprovou a mudança. Alterações nas regras de negócio exigem aval do responsável pelos dados.\n\nMeça o tempo até a recuperação validada, o custo computacional por correção e a proporção de propostas erradas que passaram em todos os testes. Antes de investir em um agente genérico, garanta que a interface de escrita consiga barrar uma correção plausível que distorça o resultado financeiro."
+    }
+  }
+}
