@@ -1,0 +1,29 @@
+{
+  "slug": "article-snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards",
+  "status": "draft",
+  "generatedAt": "2026-12-21T11:34:00.135Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/azure-snowflake-pipeline"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Discover how unchecked Snowflake materi…\n\nhttps://michael.business/en/articles/snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/azure-snowflake-pipeline"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Descubra como atualizações de materiali…\n\nhttps://michael.business/pt/articles/snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards?utm_source=x&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-analysis-for-finance-dashboards&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/azure-snowflake-pipeline"
+      ]
+    }
+  }
+}
