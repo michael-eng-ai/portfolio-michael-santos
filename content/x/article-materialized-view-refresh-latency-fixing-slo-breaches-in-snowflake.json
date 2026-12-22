@@ -1,0 +1,29 @@
+{
+  "slug": "article-materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake",
+  "sourceType": "article",
+  "sourceSlug": "materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake",
+  "status": "draft",
+  "generatedAt": "2026-12-22T11:33:44.648Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake?utm_source=x&utm_medium=social&utm_campaign=materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake&utm_content=en",
+    "pt": "https://michael.business/pt/articles/materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake?utm_source=x&utm_medium=social&utm_campaign=materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/kafka-debezium-dbt"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "When a Snowflake materialized view spikes late…\n\nhttps://michael.business/en/articles/materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake?utm_source=x&utm_medium=social&utm_campaign=materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/kafka-debezium-dbt"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Quando uma view materializada no Snowflake aum…\n\nhttps://michael.business/pt/articles/materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake?utm_source=x&utm_medium=social&utm_campaign=materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/kafka-debezium-dbt"
+      ]
+    }
+  }
+}
