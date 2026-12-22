@@ -1,0 +1,27 @@
+{
+  "slug": "article-materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake",
+  "sourceType": "article",
+  "sourceSlug": "materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake",
+  "status": "draft",
+  "generatedAt": "2026-12-22T11:33:43.763Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake?utm_source=linkedin&utm_medium=social&utm_campaign=materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake&utm_content=en",
+    "pt": "https://michael.business/pt/articles/materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake?utm_source=linkedin&utm_medium=social&utm_campaign=materialized-view-refresh-latency-fixing-slo-breaches-in-snowflake&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/kafka-debezium-dbt"
+  },
+  "locales": {
+    "en": {
+      "hook": "When a Snowflake materialized view spikes latency and misses SLA, learn the root cause and a proven fix to restore sub‑second refreshes.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Quando uma view materializada no Snowflake aumenta a latência e quebra SLA, descubra a causa raiz e a solução comprovada para restaurar atualizações em sub‑segundo.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
