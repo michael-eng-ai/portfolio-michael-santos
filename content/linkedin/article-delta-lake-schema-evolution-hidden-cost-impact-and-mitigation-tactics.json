@@ -1,0 +1,27 @@
+{
+  "slug": "article-delta-lake-schema-evolution-hidden-cost-impact-and-mitigation-tactics",
+  "sourceType": "article",
+  "sourceSlug": "delta-lake-schema-evolution-hidden-cost-impact-and-mitigation-tactics",
+  "status": "draft",
+  "generatedAt": "2026-12-23T11:33:57.733Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/delta-lake-schema-evolution-hidden-cost-impact-and-mitigation-tactics.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/delta-lake-schema-evolution-hidden-cost-impact-and-mitigation-tactics?utm_source=linkedin&utm_medium=social&utm_campaign=delta-lake-schema-evolution-hidden-cost-impact-and-mitigation-tactics&utm_content=en",
+    "pt": "https://michael.business/pt/articles/delta-lake-schema-evolution-hidden-cost-impact-and-mitigation-tactics?utm_source=linkedin&utm_medium=social&utm_campaign=delta-lake-schema-evolution-hidden-cost-impact-and-mitigation-tactics&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/aws-databricks-lakehouse"
+  },
+  "locales": {
+    "en": {
+      "hook": "A sudden schema change broke our SLA and drove storage costs up.",
+      "body": "Learn how Delta Lake schema evolution can spike expenses and how to control it with proven techniques.",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Uma mudança de esquema inesperada quebrou nosso SLA e aumentou custos.",
+      "body": "Descubra como a evolução de esquema no Delta Lake afeta despesas e como controlá‑la.",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
