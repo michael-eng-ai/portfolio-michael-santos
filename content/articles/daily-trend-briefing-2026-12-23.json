@@ -1,0 +1,30 @@
+{
+  "slug": "daily-trend-briefing-2026-12-23",
+  "publishedAt": "2026-12-23",
+  "featured": false,
+  "imageUrl": "/images/news/daily-trend-briefing-2026-12-23.png",
+  "category": {
+    "en": "Daily Trend Briefing",
+    "pt": "Briefing de Tendencias"
+  },
+  "tags": [
+    "data-platform",
+    "lakehouse",
+    "ai"
+  ],
+  "readingMinutes": 4,
+  "relatedProjectSlugs": [],
+  "relatedNewsSlugs": [],
+  "locales": {
+    "en": {
+      "title": "Daily Trend Briefing: Faster Pipelines, Weaker Access Guarantees",
+      "excerpt": "Spark is making temporal joins and archive ingestion easier just as AI agents are expanding the number of paths into enterprise data. Platform teams need to preserve two distinct guarantees across those paths: what was known at a given time and what a caller is authorized to see now.",
+      "body": "An agent answering a question about last quarter’s accounts needs last quarter’s facts and today’s access controls. If your retrieval service uses the same snapshot for both, it can expose records to someone whose access was revoked yesterday. That distinction belongs in the platform’s query contract, where every consumer can rely on it.\n\nSpark’s ASOF JOIN makes one part of that contract easier to implement. Consider matching a meter reading to the most recent tariff effective at the time of consumption. A backward temporal join expresses that relationship cleanly. Now suppose a correction arrives in June with an effective date in March. Rebuild the March dataset and you may get a different bill. To reproduce the original decision, you also need to know when the correction became available to the billing system. Keep both timestamps, define a tie-breaker for duplicate effective dates and retain the source version used for each run.\n\nThe same discipline applies at ingestion. Native ZIP reads can eliminate a staging job, but dropping that job can also remove the only place where a team recorded archive checksums and rejected unexpected files. Preserve those checks in the ingestion contract. A few minutes saved on extraction are a poor trade for a full backfill when a supplier quietly replaces an archive under the same name.\n\nThe overhyped part of enterprise AI is how much governance an orchestration layer can provide on its own. A RAG pipeline often copies chunks into a vector store queried under a shared service identity. A successful authorization check on the source table says little about what that index will return. Enforce caller-specific policy before retrieved content reaches the model, and record the policy decision, source version and chunk identifiers alongside each tool call. Keep raw document content out of routine traces to avoid creating another sensitive data store.\n\nThis quarter, harden the retrieval interface before adding another agent framework. Build a replay suite around two events: a retroactive source correction and a user losing access while the index is still stale. Measure historical answer reproducibility against pinned inputs, the time from revocation to the last unauthorized retrieval, and the p95 latency added by policy checks. Make the revocation test a release gate for every new retrieval backend."
+    },
+    "pt": {
+      "title": "Pipelines mais rápidos, garantias de acesso mais frágeis",
+      "excerpt": "O Spark simplifica as junções temporais e a ingestão de arquivos compactados enquanto agentes de IA multiplicam as formas de acesso aos dados corporativos. A plataforma precisa preservar duas garantias distintas em cada uma delas: o que se sabia em determinado momento e o que o usuário pode consultar agora.",
+      "body": "Para responder a uma pergunta sobre as contas do trimestre passado, um agente precisa consultar os dados daquele período e respeitar as permissões de hoje. Se a plataforma recuperar dados e permissões da mesma versão histórica, um funcionário que perdeu o acesso ontem poderá voltar a consultar registros restritos. Quem deve separar essas duas referências de tempo é a equipe responsável pela interface de consulta.\n\nO ASOF JOIN do Spark facilita parte do trabalho. No setor elétrico, por exemplo, dá para associar cada leitura de medidor à tarifa mais recente que já estava em vigor no momento do consumo. A dificuldade aparece quando a distribuidora envia em junho uma correção retroativa a março. Ao reprocessar o mês de março, a equipe pode chegar a um valor diferente do que saiu na fatura. Para explicar a cobrança original, é preciso registrar também quando o sistema de faturamento recebeu a correção. Vale ainda definir um critério de desempate para tarifas com o mesmo início de vigência e guardar a versão da fonte usada em cada execução.\n\nNa ingestão, a leitura direta de arquivos ZIP pode dispensar uma etapa intermediária. Antes de desativá-la, confira se é ali que o pipeline calcula o checksum do pacote e rejeita arquivos fora do contrato. Se o fornecedor substituir um pacote sem mudar o nome, a economia de alguns minutos na extração pode custar dias de reprocessamento.\n\nJá nos projetos de IA corporativa, vejo uma confiança excessiva na capacidade do orquestrador de governar o acesso aos dados. É comum que um pipeline de RAG copie trechos de documentos para um índice vetorial consultado com uma conta de serviço compartilhada. Revogar o acesso à tabela de origem não garante que esses trechos deixem de aparecer nas buscas. A camada de recuperação precisa aplicar as permissões do usuário antes de entregar o conteúdo ao modelo. Para investigar incidentes, registre a decisão de autorização, a versão da fonte e os identificadores dos trechos por chamada, sem copiar os documentos para os logs.\n\nNeste trimestre, priorize dois testes de regressão: a correção retroativa e a revogação de acesso com o índice ainda desatualizado. Meça a taxa de reprodução das respostas históricas com entradas fixas, o intervalo entre a revogação e a última consulta indevida e a latência adicional de autorização no percentil 95. Exija que todo novo mecanismo de busca passe no teste de revogação antes de entrar em produção."
+    }
+  }
+}
