@@ -17,11 +17,10 @@ export function companyNavItems(locale: Locale): NavItem[] {
   ];
 }
 
-/** Menu of Michael's personal area: /michael, /projects and /resume. */
+/** Menu of Michael's personal area: /michael and /projects. */
 export function profileNavItems(locale: Locale): NavItem[] {
   return [
     { href: localePath(locale, "/michael"), label: copy(locale, "Profile", "Perfil"), target: "profile" },
     { href: localePath(locale, "/projects"), label: copy(locale, "Projects", "Projetos"), target: "projects" },
-    { href: localePath(locale, "/resume"), label: copy(locale, "Resume", "Currículo"), target: "resume" },
   ];
 }

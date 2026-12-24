@@ -62,7 +62,7 @@ app/
     articles/               # Article listing + detail pages
     news/                   # News listing + detail pages
     newsletter/             # Newsletter subscription
-    resume/                 # Resume hub + printable HTML resume views
+    michael/                # Michael's profile
     contact/                # Contact page
   api/
     health/news/            # PostgreSQL news health check (503 on fallback)

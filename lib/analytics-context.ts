@@ -10,7 +10,6 @@ export type AnalyticsPageType =
   | "news_detail"
   | "newsletter"
   | "contact"
-  | "resume"
   | "radar"
   | "profile"
   | "other";
@@ -38,8 +37,6 @@ export function resolveAnalyticsContext(pathname: string) {
     pageType = "newsletter";
   } else if (section === "contact") {
     pageType = "contact";
-  } else if (section === "resume") {
-    pageType = "resume";
   } else if (section === "radar") {
     pageType = "radar";
   } else if (section === "michael") {

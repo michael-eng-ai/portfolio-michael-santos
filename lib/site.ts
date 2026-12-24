@@ -87,9 +87,9 @@ export function localePath(locale: Locale, path = "") {
 /**
  * Sections that belong to Michael's personal area. Their URLs did not move when
  * the company took over the home page, because LinkedIn posts, X posts, article
- * bodies and the résumé link to them.
+ * bodies link to them. The old /resume addresses redirect to LinkedIn in next.config.mjs.
  */
-export const profileSections = ["michael", "projects", "resume"] as const;
+export const profileSections = ["michael", "projects"] as const;
 
 export function isProfilePath(pathname: string) {
   const segments = pathname.split("/").filter(Boolean);

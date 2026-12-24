@@ -7,7 +7,7 @@ Track enough behavior to answer:
 - what brings people in
 - what makes them continue
 - what makes them subscribe
-- what content paths lead to contact or resume intent
+- what content paths lead to contact intent
 
 ## Event Catalog
 
@@ -134,11 +134,6 @@ Track enough behavior to answer:
   - `entry_name`
   - `state`
 
-### `resume_download`
-- Parameters:
-  - `locale`
-  - `file`
-
 ### `share_click`
 - Fires when a visitor uses detail-page share actions (LinkedIn, X, or copy link)
 - Parameters:
@@ -161,7 +156,7 @@ Track enough behavior to answer:
 - `content_view`
 - `content_card_click`
 - `external_link_click` on GitHub
-- `contact_click` or `resume_download`
+- `contact_click`
 
 ### Repeat-Worthy Asset Funnel
 - `content_view` on `radar`

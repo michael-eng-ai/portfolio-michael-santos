@@ -243,7 +243,7 @@ Se preferir zero manutenção de DNS no futuro, uma alternativa é manter o dom�
 - `michael.business/sitemap.xml` is submitted in Search Console
 - Project pages render localized content correctly
 - Article and news pages open correctly on refresh and direct access
-- Resume download works
+- Old `/resume` addresses redirect to LinkedIn
 - Newsletter subscription returns success with a configured PostgreSQL `DATABASE_URL`
 - Contact links open LinkedIn, GitHub, and email correctly
 - RSS feed is available at `/feed.xml`
