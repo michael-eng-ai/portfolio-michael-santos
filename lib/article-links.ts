@@ -10,6 +10,9 @@ const PROJECT_ALIASES: Record<string, string> = {
   "streaming-radar-api": "streaming-kafka-fastapi",
 };
 
+/** Accounts that are not Michael's, written in a few articles before his own projects' names. */
+const WRONG_GITHUB_ACCOUNT = /https:\/\/github\.com\/(?:michael-business\/|michaelbusiness\/|michael\/business-)([a-z0-9-]+)(?=[)\s])/g;
+
 const CODE = /(```[\s\S]*?```|`[^`\n]*`)/g;
 const SITE_LINK = new RegExp(
   `\\]\\((?:${siteConfig.url.replace(/\./g, "\\.")})?/(articles|news|projects)(?:/([a-z0-9-]+))?/?([?#][^)\\s]*)?(?=[)\\s])`,
@@ -42,11 +45,15 @@ export function localizeArticleLinks(body: string, locale: Locale, known: KnownS
     .map((part, index) =>
       index % 2 === 1
         ? part
-        : part.replace(
-            SITE_LINK,
-            (_match, section: string, slug: string | undefined, suffix = "") =>
-              `](${localePath(locale, targetPath(section, slug, known))}${suffix}`,
-          ),
+        : part
+            .replace(
+              SITE_LINK,
+              (_match, section: string, slug: string | undefined, suffix = "") =>
+                `](${localePath(locale, targetPath(section, slug, known))}${suffix}`,
+            )
+            .replace(WRONG_GITHUB_ACCOUNT, (match, repository: string) =>
+              known.projects.has(repository) ? `${siteConfig.githubUrl}/${repository}` : match,
+            ),
     )
     .join("");
 }
