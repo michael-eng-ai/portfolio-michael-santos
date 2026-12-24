@@ -8,7 +8,7 @@ import {
   resumeDocumentLocales,
 } from "@/lib/resume";
 import { buildPageMetadata } from "@/lib/seo";
-import { Locale, copy, isLocale } from "@/lib/site";
+import { Locale, copy, isLocale, siteConfig } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -36,6 +36,7 @@ export async function generateMetadata({
       "Escolha entre versões HTML imprimíveis e downloads em markdown do currículo em inglês ou português.",
     ),
     path: "/resume",
+    imageUrl: siteConfig.profileSocialImage,
     keywords: ["resume", "CV", "Senior Data Engineer resume"],
   });
 }

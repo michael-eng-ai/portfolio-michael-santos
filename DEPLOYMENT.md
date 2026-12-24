@@ -252,7 +252,7 @@ Se preferir zero manutenção de DNS no futuro, uma alternativa é manter o dom�
 
 ## OCI VM Worker
 
-The OCI VM (`137.131.210.212`) runs all background automation. Deploy with:
+The OCI VM runs all background automation. The script connects to `analytics.michael.business`; set `OCI_HOST` to use another address. Deploy with:
 
 ```bash
 ENABLE_TIMERS=1 ./ops/oci/deploy-to-vm.sh
@@ -396,7 +396,7 @@ The `.gitignore` blocks all sensitive patterns:
 - **Nameservers**: `ns49.domaincontrol.com`, `ns50.domaincontrol.com`
 - **Records**:
   - `@` A `76.76.21.21` (Vercel)
-  - `analytics` A `137.131.210.212` (OCI VM dashboard)
+  - `analytics` A record for the OCI VM dashboard (the address is in the Oracle console)
   - CNAME records for Vercel as needed
 
 ---

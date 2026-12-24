@@ -45,8 +45,8 @@ export async function generateMetadata({
   const seoDesc = editorial?.[seoDescKey];
 
   const title = seoTitle
-    ? `${seoTitle} | Michael Santos`
-    : `${item.locales[locale].title} | Michael Santos`;
+    ? `${seoTitle} | Datasanti Insights`
+    : `${item.locales[locale].title} | Datasanti Insights`;
   const description = seoDesc || item.locales[locale].summary;
 
   const meta = await buildPageMetadata({

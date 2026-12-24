@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { isGenericSvgCover, isRasterArticleCover } from "@/lib/article-covers";
+import { companyConfig } from "@/lib/company";
 import { toMetaDescription, toSocialTitle } from "@/lib/editorial";
 import { restorePortugueseDiacritics } from "@/lib/portuguese-text";
 import { Locale, localeMetadata, localePath, locales, siteConfig } from "@/lib/site";
@@ -35,6 +36,8 @@ type BuildPageMetadataInput = {
 };
 
 type StructuredDataRecord = Record<string, unknown>;
+
+const organizationId = `${siteConfig.url}/#organization`;
 
 function ensureLeadingSlash(path = "") {
   if (!path) {
@@ -106,13 +109,13 @@ export function buildPageMetadata({
     },
     authors: [{ name: siteConfig.name, url: siteConfig.linkedinUrl }],
     creator: siteConfig.name,
-    publisher: siteConfig.name,
+    publisher: companyConfig.name,
     openGraph: {
       type,
       url,
       title: socialTitle,
       description: socialDescription,
-      siteName: siteConfig.name,
+      siteName: companyConfig.name,
       locale: localeMetadata[locale].openGraph,
       alternateLocale: locales
         .filter((value) => value !== locale)
@@ -138,13 +141,14 @@ export function buildPersonJsonLd(): StructuredDataRecord {
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.name,
-    url: siteConfig.url,
+    url: localizedUrl("en", "/michael"),
     jobTitle: siteConfig.role,
     email: siteConfig.email,
     homeLocation: {
       "@type": "Place",
       name: siteConfig.location,
     },
+    worksFor: { "@id": organizationId },
     sameAs: [siteConfig.linkedinUrl, siteConfig.githubUrl, siteConfig.xUrl],
     knowsAbout: siteConfig.keywords,
   };
@@ -154,15 +158,11 @@ export function buildWebsiteJsonLd(locale: Locale): StructuredDataRecord {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: siteConfig.title,
-    description: siteConfig.description,
+    name: companyConfig.name,
+    description: companyConfig.description,
     url: localizedUrl(locale),
     inLanguage: localeMetadata[locale].bcp47,
-    publisher: {
-      "@type": "Person",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
+    publisher: { "@id": organizationId },
   };
 }
 
@@ -170,16 +170,24 @@ export function buildOrganizationJsonLd(): StructuredDataRecord {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: siteConfig.name,
+    "@id": organizationId,
+    name: companyConfig.name,
+    legalName: companyConfig.legalName,
+    taxID: companyConfig.taxId,
     url: siteConfig.url,
-    logo: absoluteUrl(siteConfig.defaultSocialImage),
-    email: siteConfig.email,
+    logo: absoluteUrl("/icon"),
+    email: companyConfig.email,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: companyConfig.city,
+      addressRegion: companyConfig.region,
+      addressCountry: companyConfig.countryCode,
+    },
     founder: {
       "@type": "Person",
       name: siteConfig.name,
-      url: siteConfig.url,
+      url: localizedUrl("en", "/michael"),
     },
-    sameAs: [siteConfig.linkedinUrl, siteConfig.githubUrl, siteConfig.xUrl],
   };
 }
 
@@ -258,8 +266,9 @@ export function buildArticleJsonLd({
       url: siteConfig.url,
     },
     publisher: {
-      "@type": "Person",
-      name: siteConfig.name,
+      "@type": "Organization",
+      "@id": organizationId,
+      name: companyConfig.name,
       url: siteConfig.url,
     },
     keywords,

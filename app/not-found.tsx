@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import "@/app/globals.css";
-import { siteConfig } from "@/lib/site";
+import { companyConfig } from "@/lib/company";
 
 const title = "Page not found";
 const description = "The requested content does not exist or is no longer available.";
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     description,
     // `./` resolves to the requested path, not https://michael.business.
     url: "./",
-    siteName: siteConfig.name,
+    siteName: companyConfig.name,
     type: "website",
     // Own `images` so the root opengraph-image profile card is not attached.
     images: [],

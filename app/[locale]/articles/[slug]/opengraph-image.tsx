@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 
 import { findLocalArticleCoverPath, isRasterArticleCover } from "@/lib/article-covers";
 import { getArticleBySlug } from "@/lib/content";
-import { siteConfig } from "@/lib/site";
+import { companyConfig } from "@/lib/company";
 import type { Locale } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
@@ -39,7 +39,7 @@ export default async function OgImage({
 }) {
   const { locale, slug } = await params;
   const article = await getArticleBySlug(slug);
-  const title = article?.locales[locale as Locale]?.title ?? siteConfig.title;
+  const title = article?.locales[locale as Locale]?.title ?? companyConfig.title;
   const diskPath = resolveCoverDiskPath(slug, article?.imageUrl);
 
   if (diskPath) {
@@ -135,7 +135,7 @@ export default async function OgImage({
           }}
         >
           <div style={{ display: "flex", fontSize: 28, color: "#dce8fb" }}>
-            {siteConfig.name}
+            {companyConfig.name}
           </div>
           <div style={{ display: "flex", fontSize: 26, color: "#90b6ff" }}>
             {article?.publishedAt ?? ""}

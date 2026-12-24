@@ -45,7 +45,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     locale,
-    title: `${article.locales[locale].title} | Michael Barbosa Santos`,
+    title: `${article.locales[locale].title} | Datasanti Insights`,
     description: article.locales[locale].excerpt,
     path: `/articles/${article.slug}`,
     imageUrl: article.imageUrl,

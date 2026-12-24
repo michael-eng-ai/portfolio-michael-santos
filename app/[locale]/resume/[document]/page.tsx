@@ -17,7 +17,7 @@ import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
-import { copy, isLocale, Locale, localePath } from "@/lib/site";
+import { copy, isLocale, Locale, localePath, siteConfig } from "@/lib/site";
 
 export async function generateStaticParams() {
   return resumeDocumentLocales.flatMap((document) => (
@@ -55,6 +55,7 @@ export async function generateMetadata({
       "Versão HTML imprimível do currículo com leitura mais limpa para recrutadores e clientes.",
     ),
     path: `/resume/${document}`,
+    imageUrl: siteConfig.profileSocialImage,
     keywords: ["resume", "CV", "data engineer", document],
   });
 }

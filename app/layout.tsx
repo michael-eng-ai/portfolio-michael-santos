@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
 
+import { companyConfig } from "@/lib/company";
 import { absoluteUrl } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: siteConfig.title,
-  description: siteConfig.description,
-  applicationName: siteConfig.title,
+  title: companyConfig.title,
+  description: companyConfig.description,
+  applicationName: companyConfig.name,
   manifest: "/manifest.webmanifest",
   referrer: "origin-when-cross-origin",
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.name, url: siteConfig.linkedinUrl }],
   creator: siteConfig.name,
-  publisher: siteConfig.name,
+  publisher: companyConfig.name,
   verification: process.env.GOOGLE_SITE_VERIFICATION
     ? {
         google: process.env.GOOGLE_SITE_VERIFICATION,
@@ -32,17 +33,17 @@ export const metadata: Metadata = {
     apple: "/icon",
   },
   openGraph: {
-    title: siteConfig.title,
-    description: siteConfig.description,
+    title: companyConfig.title,
+    description: companyConfig.description,
     url: siteConfig.url,
-    siteName: siteConfig.name,
+    siteName: companyConfig.name,
     type: "website",
     images: [
       {
         url: absoluteUrl(siteConfig.defaultSocialImage),
         width: 1200,
         height: 630,
-        alt: siteConfig.title,
+        alt: companyConfig.title,
       },
     ],
   },
@@ -50,8 +51,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: siteConfig.twitterHandle,
     creator: siteConfig.twitterHandle,
-    title: siteConfig.title,
-    description: siteConfig.description,
+    title: companyConfig.title,
+    description: companyConfig.description,
     images: [absoluteUrl(siteConfig.defaultSocialImage)],
   },
 };

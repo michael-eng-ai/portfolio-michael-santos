@@ -7,7 +7,8 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 import { trackEvent } from "@/lib/analytics";
-import { Locale, copy, localePath } from "@/lib/site";
+import { companyNavItems, profileNavItems } from "@/lib/navigation";
+import { Locale, copy, isProfilePath, localePath, siteConfig } from "@/lib/site";
 
 type MobileNavProps = {
   locale: Locale;
@@ -29,15 +30,18 @@ export function MobileNav({ locale }: MobileNavProps) {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  const navItems = [
-    { href: localePath(locale, "/projects"), label: copy(locale, "Success Stories", "Casos"), target: "projects" },
-    { href: localePath(locale, "/articles"), label: copy(locale, "Insights", "Insights"), target: "articles" },
-    { href: localePath(locale, "/news"), label: copy(locale, "News", "Noticias"), target: "news" },
-    { href: localePath(locale, "/radar"), label: copy(locale, "Radar", "Radar"), target: "radar" },
-    { href: localePath(locale, "/newsletter"), label: copy(locale, "Newsletter", "Newsletter"), target: "newsletter" },
-    { href: localePath(locale, "/resume"), label: copy(locale, "Resume", "Currículo"), target: "resume" },
-    { href: localePath(locale, "/contact"), label: copy(locale, "Contact", "Contato"), target: "contact" },
-  ];
+  const inProfile = isProfilePath(pathname);
+  const navItems = inProfile
+    ? [
+        ...profileNavItems(locale),
+        { href: localePath(locale), label: copy(locale, "Datasanti website", "Site da Datasanti"), target: "home" },
+      ]
+    : [
+        ...companyNavItems(locale),
+        { href: localePath(locale, "/newsletter"), label: "Newsletter", target: "newsletter" },
+        { href: localePath(locale, "/contact"), label: copy(locale, "Contact", "Contato"), target: "contact" },
+        { href: localePath(locale, "/michael"), label: siteConfig.name, target: "profile" },
+      ];
 
   const panel = open ? (
     <div className="fixed inset-x-0 bottom-0 top-[80px] z-50 overflow-y-auto bg-white lg:hidden">
@@ -48,13 +52,15 @@ export function MobileNav({ locale }: MobileNavProps) {
             <Link
               key={item.href}
               href={item.href}
-              onClick={() =>
+              onClick={() => {
                 trackEvent("navigation_click", {
                   location: "mobile_nav",
                   target: item.target,
                   locale,
-                })
-              }
+                });
+                // Links to a section of the current page do not change the pathname.
+                setOpen(false);
+              }}
               className={`rounded-2xl px-5 py-4 text-lg font-medium transition ${
                 isActive
                   ? "bg-gray-100 text-gray-900"

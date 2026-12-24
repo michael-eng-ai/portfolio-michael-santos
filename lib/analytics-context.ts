@@ -12,6 +12,7 @@ export type AnalyticsPageType =
   | "contact"
   | "resume"
   | "radar"
+  | "profile"
   | "other";
 
 export function resolveAnalyticsContext(pathname: string) {
@@ -41,6 +42,8 @@ export function resolveAnalyticsContext(pathname: string) {
     pageType = "resume";
   } else if (section === "radar") {
     pageType = "radar";
+  } else if (section === "michael") {
+    pageType = "profile";
   }
 
   return {

@@ -16,45 +16,26 @@ Make the site easier to enter, easier to explore, and easier to revisit.
 
 ## Implemented Structure
 
-### Header
-- Home
-- Success Stories
-- Insights
-- News
-- Tech Radar
-- Contact
-- Primary CTA: Newsletter
+michael.business has two areas under one domain:
 
-### Footer
-- Business Cases
-- Insights
-- News
-- Tech Radar
-- Resume
-- Newsletter
-- Contact
+- **Company (Datasanti Insights):** `/`, `/articles`, `/news`, `/radar`, `/newsletter`, `/contact`
+- **Michael's personal area:** `/michael`, `/projects`, `/resume`
+
+`isProfilePath` in `lib/site.ts` decides which header is shown. Company facts (legal name, CNPJ, e-mail) live in `lib/company.ts`. Menus live in `lib/navigation.ts`.
+
+### URLs that must not move
+
+LinkedIn and X posts, article bodies and the résumé link to `/articles/*`, `/news/*`, `/projects/*` and `/resume`. The automation builds those links from `siteConfig.url` and `localePath`. If a section ever moves, add a permanent redirect. `lib/site-sections.test.ts` checks that every section used in a post still exists.
 
 ## Home Page Content Order
 
-1. Hero with business-facing promise and proof counters
-2. Credibility strip
-3. Guided entry-path section by visitor intent
-4. Fresh market signals
-5. Featured business cases
-6. Tech Radar promotion
-7. Long-form insights
-8. Newsletter CTA
-
-## Guided Entry Paths
-
-The home page now includes a dedicated entry-path block that helps visitors choose where to start based on intent:
-
-- market signals for freshness and repeat visits
-- long-form insights for decision framing
-- case studies for proof
-- newsletter for recurring value
-
-This reduces random browsing and increases the chance that first-time visitors enter the right content layer quickly.
+1. Hero with what the company does
+2. Services
+3. Own AI projects, each with its current stage
+4. How we work with AI
+5. The company, with legal details
+6. Latest articles
+7. Newsletter
 
 ## Detail Page Continuity
 

@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 
-import { siteConfig } from "@/lib/site";
+import { companyConfig } from "@/lib/company";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: siteConfig.title,
-    short_name: "Michael Santos",
-    description: siteConfig.description,
+    name: companyConfig.name,
+    short_name: companyConfig.shortName,
+    description: companyConfig.description,
     start_url: "/en",
     display: "standalone",
     background_color: "#0c1827",

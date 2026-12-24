@@ -42,12 +42,12 @@ export default function LocaleNotFound() {
             Insights
           </TrackedLink>
           <TrackedLink
-            href={localePath(resolved, "/resume")}
+            href={localePath(resolved, "/michael")}
             eventName="navigation_click"
-            eventParams={{ location: "not_found", target: "resume", locale: resolved }}
+            eventParams={{ location: "not_found", target: "profile", locale: resolved }}
             className="brand-button-secondary rounded-full px-6 py-3 text-sm font-bold"
           >
-            {copy(resolved, "Resume", "Currículo")}
+            Michael Santos
           </TrackedLink>
         </div>
       </div>

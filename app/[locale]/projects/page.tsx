@@ -8,7 +8,7 @@ import {
   buildItemListJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
-import { Locale, copy, localePath, isLocale } from "@/lib/site";
+import { Locale, copy, localePath, isLocale, siteConfig } from "@/lib/site";
 
 export async function generateMetadata({
   params,
@@ -36,6 +36,7 @@ export async function generateMetadata({
       "Casos de execução que mostram como a estratégia vira entrega técnica e impacto de negócio mensurável.",
     ),
     path: "/projects",
+    imageUrl: siteConfig.profileSocialImage,
     keywords: ["data engineering projects", "AI case studies", "technical portfolio"],
   });
 }
