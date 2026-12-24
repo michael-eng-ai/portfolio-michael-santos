@@ -1,0 +1,30 @@
+{
+  "slug": "daily-trend-briefing-2026-12-24",
+  "publishedAt": "2026-12-24",
+  "featured": false,
+  "imageUrl": "/images/news/daily-trend-briefing-2026-12-24.png",
+  "category": {
+    "en": "Daily Trend Briefing",
+    "pt": "Briefing de Tendencias"
+  },
+  "tags": [
+    "data-platform",
+    "lakehouse",
+    "ai"
+  ],
+  "readingMinutes": 4,
+  "relatedProjectSlugs": [],
+  "relatedNewsSlugs": [],
+  "locales": {
+    "en": {
+      "title": "Daily Trend Briefing: Agents Need Narrower Write Access",
+      "excerpt": "As AI agents move from finding datasets to repairing pipelines, catalog quality and write permissions become production reliability concerns. The platform needs to distinguish data an agent can discover from data it can safely change.",
+      "body": "The most consequential decision in an agentic data platform is whether the component that diagnoses a pipeline failure can also authorize a production write. Give it the same Airflow credentials an on-call engineer uses to launch a backfill, and a plausible explanation for missing rows can become a warehouse bill and a second incident. I’d let the agent investigate broadly within the caller’s permissions and give it exactly one way to request a change.\n\nConsider a gap in a stream of robotics telemetry. A catalog search turns up two feeds with nearly identical schemas. One records every observation; the other samples successful runs for model training. Both pass the same dbt uniqueness and null checks. An agent that substitutes the second feed can restore dashboard freshness while quietly removing the failures engineers need to study. Better embeddings won’t recover a sampling policy nobody recorded.\n\nThat’s where I’d spend the first part of this quarter. For datasets that automated workflows can select, publish the collection policy, event-time semantics, expected arrival lag and owner alongside the schema. Tie those declarations to a versioned contract. Capture actual input and output datasets through OpenLineage, then compare observed dependencies with the declared ones. A semantic search result is a candidate; the contract determines whether the feed qualifies for the job.\n\nThe hype is in autonomous repair. The useful engineering work is a narrow execution interface. Running a model on a laptop may keep prompts off a hosted inference service, but it does nothing to limit the authority of a warehouse token. Have the agent submit a typed repair request containing the target table, partition range, expected input snapshot and maximum bytes to scan. A separate executor should check the caller’s privileges, reject stale snapshots and enforce the scan budget through the warehouse. Require review for schema changes and historical rewrites outside a predefined window.\n\nStart with one recurring incident class: late partitions. Replay a quarter of incidents against isolated tables, including cases where the right response was to wait for the source. Measure unnecessary backfills, bytes scanned per recovery and time to verified completeness. Stop building general-purpose SQL tools for production agents until the repair interface can reject a well-formed request against the wrong feed."
+    },
+    "pt": {
+      "title": "Briefing diário de tendências: agentes precisam de permissões de escrita mais restritas",
+      "excerpt": "À medida que agentes de IA passam da busca por dados ao reparo de pipelines, a qualidade do catálogo e as permissões de escrita ganham peso na confiabilidade da produção. A plataforma precisa distinguir os dados que um agente pode encontrar daqueles que ele pode alterar com segurança.",
+      "body": "Quem diagnostica uma falha no pipeline não deveria ter, por padrão, autorização para reescrever uma tabela de produção. Se o agente puder disparar um reprocessamento com a conta de serviço do Airflow usada pela equipe de plantão, basta uma hipótese convincente sobre a ausência de registros para gerar uma conta alta no warehouse e um segundo incidente. Eu daria ao agente liberdade para investigar dentro das permissões de quem fez a solicitação, mas um único caminho para pedir alterações.\n\nPense numa lacuna na telemetria de uma frota de robôs. O catálogo devolve duas fontes com esquemas quase idênticos. Uma registra todas as observações. A outra reúne uma amostra de execuções bem-sucedidas para treinar modelos. Ambas passam nos testes de unicidade e de valores nulos do dbt. Ao trocar a primeira pela segunda, o agente atualiza o painel e, de quebra, elimina da análise justamente as falhas que a engenharia queria investigar. Nenhum ajuste nos embeddings vai revelar uma regra de amostragem que ninguém documentou.\n\nMinha prioridade neste trimestre seria registrar, para cada fonte disponível à automação, como os dados foram coletados, o que representa o horário do evento, qual é o atraso esperado e quem responde pela publicação. Essas definições devem acompanhar o esquema em um contrato versionado. Com o OpenLineage, dá para comparar as entradas e saídas observadas em cada execução com as dependências declaradas. A busca semântica sugere fontes candidatas. O contrato estabelece quais servem para cada uso.\n\nA promessa de reparo autônomo está superestimada. O que merece investimento é a interface de execução. Rodar o modelo no notebook pode evitar o envio de prompts a terceiros, mas não reduz os privilégios do token do warehouse. O agente deve informar, em uma solicitação estruturada, a tabela de destino, o intervalo de partições, o snapshot de entrada esperado e o teto de bytes a ler. Cabe a um executor separado validar as permissões, recusar snapshots desatualizados e aplicar o limite de leitura no warehouse.\n\nComece pelas partições atrasadas. Reproduza os incidentes do último trimestre em tabelas isoladas, inclusive os casos em que bastava esperar pela fonte. Meça os reprocessamentos desnecessários, os bytes lidos por recuperação e o tempo até confirmar que os dados estão completos. Adie a liberação de SQL arbitrário em produção até que a interface consiga barrar uma solicitação válida que aponte para a fonte errada."
+    }
+  }
+}
