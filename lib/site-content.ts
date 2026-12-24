@@ -1,4 +1,5 @@
 import { restoreArticleAccents } from "@/lib/article-accents";
+import { translateArticleBody } from "@/lib/article-translations";
 import {
   type Article,
   type NewsReference,
@@ -6,18 +7,22 @@ import {
   getNewsReferenceBySlug as loadNewsReferenceBySlug,
   getNewsReferences as loadNewsReferences,
 } from "@/lib/content";
+import { withOriginalText } from "@/lib/news-original";
 import { restorePortugueseDiacritics } from "@/lib/portuguese-text";
 
 /**
  * What the site pages show. Same data as `@/lib/content`, with the Portuguese
- * accents restored. The content scripts and the social publishers keep reading
+ * accents restored, the one untranslated article in English and the published
+ * headlines in place of template sentences. The content scripts and the social publishers keep reading
  * `@/lib/content`, so nothing they post or compare changes here.
  */
 function restoreCategory<T extends { pt: string }>(category: T): T {
   return { ...category, pt: restorePortugueseDiacritics(category.pt) };
 }
 
-function forSite(article: Article): Article {
+function forSite(source: Article): Article {
+  const article = translateArticleBody(source);
+
   return {
     ...article,
     category: restoreCategory(article.category),
@@ -28,7 +33,8 @@ function forSite(article: Article): Article {
   };
 }
 
-function newsForSite(item: NewsReference): NewsReference {
+function newsForSite(source: NewsReference): NewsReference {
+  const item = withOriginalText(source);
   const { pt } = item.locales;
 
   return {

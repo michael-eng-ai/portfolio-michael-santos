@@ -6,6 +6,7 @@ import { TrackedLink } from "@/components/tracked-link";
 import { formatDisplayDate } from "@/lib/date";
 import { NewsReference } from "@/lib/content";
 import { clampText, editorialLimits, sourceInitials } from "@/lib/editorial";
+import { isUntranslated } from "@/lib/news-original";
 import { Locale, copy, localePath } from "@/lib/site";
 import { getTagLabel } from "@/lib/tags";
 
@@ -46,6 +47,7 @@ export function NewsCard({
       <div className={showImage ? "p-8 md:p-10" : undefined}>
         <time className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">
           {sourceInitials(item.sourceName)} — {formatDisplayDate(item.publishedAt, locale)}
+          {isUntranslated(item, locale) ? " — Em inglês" : ""}
         </time>
         <h3 className="mb-4 mt-4 text-xl font-bold uppercase leading-tight tracking-tight text-gray-900 transition-colors group-hover:text-[var(--primary)] md:text-2xl">
           {clampText(content.title, editorialLimits.cardTitleMax)}

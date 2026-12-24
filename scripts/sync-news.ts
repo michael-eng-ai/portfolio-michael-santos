@@ -11,7 +11,7 @@ import {
   upsertNewsRows,
   type NewsRowRecord,
 } from "@/lib/database";
-import { toMetaDescription, truncateAtWord } from "@/lib/editorial";
+import { toMetaDescription } from "@/lib/editorial";
 import { newsSchema, type NewsReference } from "@/lib/content";
 import {
   buildStableNewsSlug,
@@ -113,33 +113,10 @@ function buildEnglishSummary(source: FeedSource, excerpt: string) {
   );
 }
 
-const ptTitleVerbs = [
-  "avança em",
-  "traz nova perspectiva sobre",
-  "reforça evolução em",
-  "amplia visão sobre",
-  "publica atualização sobre",
-  "destaca mudança em",
-  "aponta tendência em",
-  "apresenta novidade em",
-];
-
-function buildPortugueseTitle(source: FeedSource, itemIndex: number) {
-  const verb = ptTitleVerbs[itemIndex % ptTitleVerbs.length];
-  return truncateAtWord(`${source.sourceName} ${verb} ${source.topic.pt}`, 100);
-}
-
-const ptSummaryFrames = [
-  (s: FeedSource) => `Esta publicação da ${s.sourceName} trata de ${s.topic.pt}.`,
-  (s: FeedSource) =>
-    `${s.sourceName} conecta ${s.topic.pt} a decisões de negócio e à velocidade de entrega.`,
-  (s: FeedSource) => `Atualização da ${s.sourceName} sobre ${s.topic.pt}.`,
-  (s: FeedSource) => `${s.sourceName} mostra como ${s.topic.pt} muda a prioridade dos times de dados.`,
-];
-
-function buildPortugueseSummary(source: FeedSource, itemIndex: number) {
-  const frame = ptSummaryFrames[itemIndex % ptSummaryFrames.length];
-  return toMetaDescription(frame(source));
+function buildPortugueseFallbackSummary(source: FeedSource) {
+  return toMetaDescription(
+    `Publicação de ${source.sourceName} sobre ${source.topic.pt}. Leia o texto completo na fonte original.`,
+  );
 }
 
 async function fetchFeed(source: FeedSource) {
@@ -259,9 +236,11 @@ async function main() {
               summary: buildEnglishSummary(source, excerpt),
               whyItMatters: source.whyItMatters.en,
             },
+            // The headline and excerpt as published. There is no translation step, and
+            // a sentence built from the source's name says nothing about the news.
             pt: {
-              title: buildPortugueseTitle(source, syncedCount),
-              summary: buildPortugueseSummary(source, syncedCount),
+              title,
+              summary: excerpt || buildPortugueseFallbackSummary(source),
               whyItMatters: source.whyItMatters.pt,
             },
           },

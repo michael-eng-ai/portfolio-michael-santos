@@ -13,6 +13,9 @@ const PROJECT_ALIASES: Record<string, string> = {
 /** Accounts that are not Michael's, written in a few articles before his own projects' names. */
 const WRONG_GITHUB_ACCOUNT = /https:\/\/github\.com\/(?:michael-business\/|michaelbusiness\/|michael\/business-)([a-z0-9-]+)(?=[)\s])/g;
 
+/** Placeholder address left in the references of one article, before his own projects' names. */
+const PLACEHOLDER_SITE = /\]\(https:\/\/portfolio\.example\.com\/([a-z0-9-]+)\)/g;
+
 const CODE = /(```[\s\S]*?```|`[^`\n]*`)/g;
 const SITE_LINK = new RegExp(
   `\\]\\((?:${siteConfig.url.replace(/\./g, "\\.")})?/(articles|news|projects)(?:/([a-z0-9-]+))?/?([?#][^)\\s]*)?(?=[)\\s])`,
@@ -50,6 +53,10 @@ export function localizeArticleLinks(body: string, locale: Locale, known: KnownS
               SITE_LINK,
               (_match, section: string, slug: string | undefined, suffix = "") =>
                 `](${localePath(locale, targetPath(section, slug, known))}${suffix}`,
+            )
+            .replace(
+              PLACEHOLDER_SITE,
+              (_match, slug: string) => `](${localePath(locale, targetPath("projects", slug, known))})`,
             )
             .replace(WRONG_GITHUB_ACCOUNT, (match, repository: string) =>
               known.projects.has(repository) ? `${siteConfig.githubUrl}/${repository}` : match,

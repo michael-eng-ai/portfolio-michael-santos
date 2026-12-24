@@ -3,7 +3,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { TrackedSurface } from "@/components/tracked-surface";
 import { TrackedLink } from "@/components/tracked-link";
-import { type Locale } from "@/lib/site";
+import { type Locale, copy } from "@/lib/site";
 
 export type RetentionLink = {
   href: string;
@@ -58,7 +58,7 @@ export function RetentionPanel({
         <div className="flex items-center gap-3 text-[var(--primary)]">
           <Sparkles aria-hidden="true" size={18} />
           <p className="text-xs font-bold uppercase tracking-[0.28em]">
-            Continue reading
+            {copy(locale, "Continue reading", "Continue lendo")}
           </p>
         </div>
         <h2 className="mt-4 text-2xl font-semibold text-gray-900">{title}</h2>
