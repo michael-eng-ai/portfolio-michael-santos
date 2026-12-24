@@ -20,6 +20,7 @@ import {
   sanitizeNewsReference,
   writeNewsSnapshot,
 } from "@/lib/news-utils";
+import { keepTranslation } from "@/lib/news-translation";
 import { chunkArray, fetchWithTimeout, toErrorMessage, withRetry } from "@/lib/runtime";
 
 function isValidAssetUrl(value: string) {
@@ -165,7 +166,7 @@ function toNewsRow(entry: NewsReference, existing?: NewsRowRecord) {
     category: normalizedEntry.category ?? null,
     tags: normalizedEntry.tags,
     related_project_slugs: normalizedEntry.relatedProjectSlugs,
-    locales: normalizedEntry.locales,
+    locales: keepTranslation(normalizedEntry, existing?.locales as NewsReference["locales"] | undefined),
     editorial_analysis: existing?.editorial_analysis ?? null,
     is_active: existing?.is_active ?? true,
     posted_to_x_at: existing?.posted_to_x_at ?? null,
@@ -236,8 +237,8 @@ async function main() {
               summary: buildEnglishSummary(source, excerpt),
               whyItMatters: source.whyItMatters.en,
             },
-            // The headline and excerpt as published. There is no translation step, and
-            // a sentence built from the source's name says nothing about the news.
+            // The headline and excerpt as published, until scripts/translate-news.ts
+            // translates them.
             pt: {
               title,
               summary: excerpt || buildPortugueseFallbackSummary(source),
