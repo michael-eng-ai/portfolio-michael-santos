@@ -12,7 +12,8 @@ import { TrackedLink } from "@/components/tracked-link";
 import { getTopicClusterRecommendations } from "@/lib/content-recommendations";
 import { formatDisplayDate } from "@/lib/date";
 import { clampText, editorialLimits, sourceInitials } from "@/lib/editorial";
-import { getArticles, getNewsReferenceBySlug, getNewsReferences, getProjects } from "@/lib/content";
+import { getProjects } from "@/lib/content";
+import { getArticles, getNewsReferenceBySlug, getNewsReferences } from "@/lib/site-content";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildPageMetadata, localizedUrl } from "@/lib/seo";
 import { Locale, copy, localePath } from "@/lib/site";
 import { getTagLabel } from "@/lib/tags";
@@ -93,12 +94,12 @@ export default async function NewsDetailPage({
   const primaryArticle = articles[0];
   const followOnStep: ContentJourneyStep = primaryProject
     ? {
-        eyebrow: copy(locale, "Implementation proof", "Prova de implementacao"),
+        eyebrow: copy(locale, "Implementation proof", "Prova de implementação"),
         title: primaryProject.locales[locale].title,
         description: copy(
           locale,
           "See the delivery pattern that turns this external shift into something operational and measurable.",
-          "Veja o padrao de entrega que transforma esta mudanca externa em algo operacional e mensuravel.",
+          "Veja o padrão de entrega que transforma esta mudança externa em algo operacional e mensurável.",
         ),
         targetType: "project",
         targetSlug: primaryProject.slug,
@@ -106,14 +107,14 @@ export default async function NewsDetailPage({
         ctaLabel: copy(locale, "Open the case study", "Abrir o caso"),
       }
     : {
-        eyebrow: copy(locale, "Strategic context", "Contexto estrategico"),
+        eyebrow: copy(locale, "Strategic context", "Contexto estratégico"),
         title: primaryArticle
           ? primaryArticle.locales[locale].title
-          : copy(locale, "Read the latest insights", "Ler os ultimos insights"),
+          : copy(locale, "Read the latest insights", "Ler os últimos insights"),
         description: copy(
           locale,
           "Step back from the headline and understand the larger pattern behind the signal you just read.",
-          "Saia do headline e entenda o padrao maior por tras do sinal que voce acabou de ler.",
+          "Saia do headline e entenda o padrão maior por trás do sinal que você acabou de ler.",
         ),
         targetType: "article",
         targetSlug: primaryArticle?.slug,
@@ -137,7 +138,7 @@ export default async function NewsDetailPage({
       description: copy(
         locale,
         "Use the radar to place this signal inside a broader technology thesis and find another reason to keep exploring.",
-        "Use o radar para posicionar este sinal dentro de uma tese tecnologica mais ampla e encontrar mais um motivo para continuar explorando.",
+        "Use o radar para posicionar este sinal dentro de uma tese tecnológica mais ampla e encontrar mais um motivo para continuar explorando.",
       ),
       targetType: "radar",
       href: localePath(locale, "/radar"),
@@ -151,7 +152,7 @@ export default async function NewsDetailPage({
       description: copy(
         locale,
         "See the concrete delivery pattern connected to this market shift.",
-        "Veja o padrao concreto de entrega conectado a esta mudanca de mercado.",
+        "Veja o padrão concreto de entrega conectado a esta mudança de mercado.",
       ),
       targetType: "project" as const,
       targetSlug: project.slug,
@@ -162,7 +163,7 @@ export default async function NewsDetailPage({
       description: copy(
         locale,
         "Step back from the headline and understand the larger business pattern.",
-        "Saia do headline e entenda o padrao maior de negocio.",
+        "Saia do headline e entenda o padrão maior de negócio.",
       ),
       targetType: "article" as const,
       targetSlug: article.slug,
@@ -173,7 +174,7 @@ export default async function NewsDetailPage({
       description: copy(
         locale,
         "Review where this technology fits in the broader stack and what deserves attention next.",
-        "Revise onde esta tecnologia se encaixa no stack mais amplo e o que merece atencao na sequencia.",
+        "Revise onde esta tecnologia se encaixa no stack mais amplo e o que merece atenção na sequência.",
       ),
       targetType: "radar" as const,
     },
@@ -213,12 +214,12 @@ export default async function NewsDetailPage({
         title={copy(
           locale,
           "Turn this signal into a deeper session",
-          "Transforme este sinal em uma sessao mais profunda",
+          "Transforme este sinal em uma sessão mais profunda",
         )}
         description={copy(
           locale,
           "Use the signal as the entry point, then move into proof or strategic context before opening a repeat-worthy asset designed to bring you back.",
-          "Use o sinal como porta de entrada, depois avance para prova ou contexto estrategico antes de abrir um ativo recorrente desenhado para trazer voce de volta.",
+          "Use o sinal como porta de entrada, depois avance para prova ou contexto estratégico antes de abrir um ativo recorrente desenhado para trazer você de volta.",
         )}
         location="news_journey"
         steps={journeySteps}
@@ -257,7 +258,7 @@ export default async function NewsDetailPage({
             {editorial && (
               <div className="mt-8 border-t border-gray-100 pt-8">
                 <h2 className="mb-4 text-lg font-bold text-gray-900">
-                  {copy(locale, "Editorial Analysis", "Analise Editorial")}
+                  {copy(locale, "Editorial Analysis", "Análise Editorial")}
                 </h2>
                 <div className="max-w-3xl space-y-4 text-base leading-8 text-gray-700">
                   {editorial.split("\n\n").map((paragraph, idx) => (
@@ -314,7 +315,7 @@ export default async function NewsDetailPage({
               {copy(
                 locale,
                 "External signals make it easier to explain why a topic matters now, which business pressure is rising, and where technical delivery becomes strategically relevant.",
-                "Sinais externos ajudam a explicar por que um tema importa agora, qual pressao de negocio esta crescendo e onde a entrega tecnica se torna estrategicamente relevante.",
+                "Sinais externos ajudam a explicar por que um tema importa agora, qual pressão de negócio está crescendo e onde a entrega técnica se torna estrategicamente relevante.",
               )}
             </p>
           </section>
@@ -329,12 +330,12 @@ export default async function NewsDetailPage({
         title={copy(
           locale,
           "Follow this signal into proof and strategy",
-          "Siga este sinal ate a prova e a estrategia",
+          "Siga este sinal até a prova e a estratégia",
         )}
         description={copy(
           locale,
           "Use the external trigger as the start of a deeper path, then keep exploring the same topic through implementation proof and a longer strategic frame.",
-          "Use o gatilho externo como inicio de um caminho mais profundo e continue explorando o mesmo tema por meio de prova de implementacao e de um enquadramento estrategico mais amplo.",
+          "Use o gatilho externo como início de um caminho mais profundo e continue explorando o mesmo tema por meio de prova de implementação e de um enquadramento estratégico mais amplo.",
         )}
         location="news_topic_cluster"
         recommendations={topicClusterRecommendations}
@@ -348,23 +349,23 @@ export default async function NewsDetailPage({
           title={copy(
             locale,
             "Turn this signal into a repeatable advantage",
-            "Transforme este sinal em uma vantagem repetivel",
+            "Transforme este sinal em uma vantagem repetível",
           )}
           description={copy(
             locale,
             "Use the next step below to move from market signal to implementation proof, then subscribe to keep a weekly pulse on what deserves attention.",
-            "Use o proximo passo abaixo para sair do sinal de mercado e chegar a prova de implementacao, depois assine para manter um pulso semanal do que merece atencao.",
+            "Use o próximo passo abaixo para sair do sinal de mercado e chegar à prova de implementação, depois assine para manter um pulso semanal do que merece atenção.",
           )}
           newsletterSource="news-detail-retention"
           newsletterTitle={copy(
             locale,
             "Get weekly signals with a business and execution lens.",
-            "Receba sinais semanais com lente de negocio e execucao.",
+            "Receba sinais semanais com lente de negócio e execução.",
           )}
           newsletterDescription={copy(
             locale,
             "The newsletter helps separate short-lived noise from the shifts worth studying, sharing, or acting on.",
-            "A newsletter ajuda a separar ruido passageiro das mudancas que valem estudo, compartilhamento ou acao.",
+            "A newsletter ajuda a separar ruído passageiro das mudanças que valem estudo, compartilhamento ou ação.",
           )}
           links={retentionLinks}
         />

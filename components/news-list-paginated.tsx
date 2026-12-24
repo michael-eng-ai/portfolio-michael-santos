@@ -93,7 +93,7 @@ export function NewsListPaginated({
 
       {pageItems.length === 0 && (
         <p className="py-12 text-center text-gray-500">
-          {copy(locale, "No news found for this category.", "Nenhuma noticia encontrada para esta categoria.")}
+          {copy(locale, "No news found for this category.", "Nenhuma notícia encontrada para esta categoria.")}
         </p>
       )}
 
@@ -152,7 +152,7 @@ export function NewsListPaginated({
             }}
             className="min-h-[44px] rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-600 transition hover:bg-gray-50 disabled:opacity-40"
           >
-            {copy(locale, "Next", "Proxima")}
+            {copy(locale, "Next", "Próxima")}
           </button>
         </nav>
       )}

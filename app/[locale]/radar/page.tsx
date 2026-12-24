@@ -65,11 +65,11 @@ export default async function RadarPage({
           {copy(
             locale,
             "An opinionated snapshot of the data engineering ecosystem. Based on hands-on experience building production pipelines, lakehouses, and AI infrastructure.",
-            "Um retrato opinativo do ecossistema de engenharia de dados. Baseado em experiencia pratica construindo pipelines de producao, lakehouses e infraestrutura de IA.",
+            "Um retrato opinativo do ecossistema de engenharia de dados. Baseado em experiência prática construindo pipelines de produção, lakehouses e infraestrutura de IA.",
           )}
         </p>
         <p className="mt-1 text-sm text-zinc-500">
-          {copy(locale, "Last updated: April 2026", "Ultima atualizacao: Abril 2026")}
+          {copy(locale, "Last updated: April 2026", "Última atualização: Abril 2026")}
         </p>
       </div>
 
@@ -79,7 +79,7 @@ export default async function RadarPage({
         <NewsletterForm
           locale={locale}
           source="radar-page"
-          eyebrow={copy(locale, "Radar updates", "Atualizacoes do Radar")}
+          eyebrow={copy(locale, "Radar updates", "Atualizações do Radar")}
           title={copy(
             locale,
             "Get notified when the stack shifts and the radar changes.",
@@ -88,7 +88,7 @@ export default async function RadarPage({
           description={copy(
             locale,
             "Use the newsletter to keep a lightweight pulse on what should be adopted, tested, or avoided next.",
-            "Use a newsletter para manter um pulso leve do que deve ser adotado, testado ou evitado na sequencia.",
+            "Use a newsletter para manter um pulso leve do que deve ser adotado, testado ou evitado na sequência.",
           )}
         />
       </div>

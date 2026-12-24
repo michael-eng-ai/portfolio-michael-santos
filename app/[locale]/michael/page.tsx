@@ -175,7 +175,7 @@ export default async function ProfilePage({
           </div>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
-              {copy(locale, "Pipelines in Production", "Pipelines em Producao")}
+              {copy(locale, "Pipelines in Production", "Pipelines em Produção")}
             </p>
             <p className="mt-2 text-sm font-bold leading-relaxed text-gray-900">
               {copy(locale, "Batch, CDC & Real-Time Streaming", "Batch, CDC & Streaming em Tempo Real")}
@@ -186,7 +186,7 @@ export default async function ProfilePage({
               {copy(locale, "Everything Open Source", "Tudo Open Source")}
             </p>
             <p className="mt-2 text-sm font-bold leading-relaxed text-gray-900">
-              {copy(locale, "Code, architecture & docs on GitHub", "Codigo, arquitetura & docs no GitHub")}
+              {copy(locale, "Code, architecture & docs on GitHub", "Código, arquitetura & docs no GitHub")}
             </p>
           </div>
         </div>
@@ -229,7 +229,7 @@ export default async function ProfilePage({
                   <div className={`monolith-shadow relative z-10 border-l-4 border-[var(--accent-mint)] bg-white p-8 sm:p-12 md:p-20 ${isReverse ? "md:order-1 md:-mr-12" : "md:order-2 md:-ml-12 md:-mt-12"}`}>
                     <div className="mb-6 flex items-center gap-3 text-[var(--accent-mint)]">
                       <span className="text-xs font-bold uppercase tracking-widest">
-                        {copy(locale, "Solution", "Solucao")}: {project.stack.slice(0, 2).join(" + ")}
+                        {copy(locale, "Solution", "Solução")}: {project.stack.slice(0, 2).join(" + ")}
                       </span>
                     </div>
                     <h4 className="mb-6 text-3xl font-extrabold tracking-tighter text-gray-900 md:text-4xl">

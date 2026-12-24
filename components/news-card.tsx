@@ -67,7 +67,7 @@ export function NewsCard({
             eventParams={{ content_type: "news", slug: item.slug, location, locale }}
             className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-gray-900 transition hover:text-[var(--primary)]"
           >
-            {copy(locale, "Read Analysis", "Ler Analise")}
+            {copy(locale, "Read Analysis", "Ler Análise")}
             <ArrowRight size={14} aria-hidden="true" className="text-[var(--primary)] transition-transform group-hover:translate-x-1" />
           </TrackedLink>
           <TrackedExternalLink

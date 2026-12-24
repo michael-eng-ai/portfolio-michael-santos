@@ -112,8 +112,8 @@ export function ContentJourney({
               <div className="mt-6 flex items-center justify-between gap-4 border-t border-gray-100 pt-4">
                 <span className="text-xs font-bold uppercase tracking-[0.24em] text-gray-500">
                   {step.current
-                    ? copy(locale, "You are here", "Voce esta aqui")
-                    : (step.ctaLabel ?? copy(locale, "Open next step", "Abrir proximo passo"))}
+                    ? copy(locale, "You are here", "Você está aqui")
+                    : (step.ctaLabel ?? copy(locale, "Open next step", "Abrir próximo passo"))}
                 </span>
                 <ArrowRight aria-hidden="true"
                   size={16}

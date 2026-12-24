@@ -59,7 +59,7 @@ export function NewsletterForm({
         copy(
           locale,
           "You are subscribed. Check your inbox for the welcome message.",
-          "Inscricao concluida. Verifique sua caixa de entrada para a mensagem de boas-vindas.",
+          "Inscrição concluída. Verifique sua caixa de entrada para a mensagem de boas-vindas.",
         ),
       );
       setEmail("");
@@ -108,7 +108,7 @@ export function NewsletterForm({
             {title ?? copy(
               locale,
               "Receive curated intelligence on growth, efficiency, and digital strategy.",
-              "Receba inteligencia curada sobre crescimento, eficiencia e estrategia digital.",
+              "Receba inteligência curada sobre crescimento, eficiência e estratégia digital.",
             )}
           </h3>
           {description ? (
@@ -140,7 +140,7 @@ export function NewsletterForm({
           {disclaimer ?? copy(
             locale,
             "One email per week. No spam. Only high-signal content for decision-makers.",
-            "Um email por semana. Sem spam. Apenas conteudo de alto sinal para tomadores de decisao.",
+            "Um email por semana. Sem spam. Apenas conteúdo de alto sinal para tomadores de decisão.",
           )}
         </p>
 

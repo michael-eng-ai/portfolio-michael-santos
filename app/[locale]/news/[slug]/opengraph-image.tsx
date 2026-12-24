@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { ImageResponse } from "next/og";
 
 import { resolvePublicRasterDiskPath } from "@/lib/article-covers";
-import { getNewsReferenceBySlug } from "@/lib/content";
+import { getNewsReferenceBySlug } from "@/lib/site-content";
 import { companyConfig } from "@/lib/company";
 import type { Locale } from "@/lib/site";
 

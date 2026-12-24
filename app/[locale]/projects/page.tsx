@@ -97,14 +97,14 @@ export default async function ProjectsPage({
             {copy(
               locale,
               "Execution cases built to show value, scale, and operational credibility",
-              "Casos de execucao construidos para mostrar valor, escala e credibilidade operacional",
+              "Casos de execução construídos para mostrar valor, escala e credibilidade operacional",
             )}
           </p>
           <p className="mt-6 text-lg font-light leading-relaxed text-gray-500">
             {copy(
               locale,
               "Each case shows how strategic intent becomes technical delivery, helping decision-makers see both the opportunity and the proof behind execution.",
-              "Cada caso mostra como a intencao estrategica vira entrega tecnica, ajudando tomadores de decisao a enxergar a oportunidade e a prova por tras da execucao.",
+              "Cada caso mostra como a intenção estratégica vira entrega técnica, ajudando tomadores de decisão a enxergar a oportunidade e a prova por trás da execução.",
             )}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
@@ -114,7 +114,7 @@ export default async function ProjectsPage({
               eventParams={{ location: "projects_index", target: "newsletter", locale }}
               className="inline-flex items-center justify-center rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-bold text-white transition hover:opacity-90"
             >
-              {copy(locale, "Get the next case signal", "Receber o proximo sinal de caso")}
+              {copy(locale, "Get the next case signal", "Receber o próximo sinal de caso")}
             </TrackedLink>
             <TrackedLink
               href={localePath(locale, "/contact")}

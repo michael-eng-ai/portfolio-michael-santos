@@ -36,20 +36,20 @@
       "title": "Modern Data Stack na GCP",
       "subtitle": "Analytics engineering orientado a data warehouse no BigQuery",
       "summary": "Um workflow cloud-native de analytics que provisiona BigQuery e storage com Terraform, ingere dados de mercado com Python e testa modelos de warehouse com dbt e GitHub Actions.",
-      "businessProblem": "Trabalho de warehouse frequentemente vira SQL sem documentacao e setup manual de cloud. Isso atrasa onboarding, enfraquece a confianca nos numeros e faz cada mudanca de modelo parecer mais arriscada do que deveria.",
+      "businessProblem": "Trabalho de warehouse frequentemente vira SQL sem documentação e setup manual de cloud. Isso atrasa onboarding, enfraquece a confiança nos números e faz cada mudança de modelo parecer mais arriscada do que deveria.",
       "technicalSolution": [
         "Provisionamento de storage GCP e recursos BigQuery com Terraform",
-        "Extracao e carga de dados de mercado com Python para cloud storage e camadas analiticas",
+        "Extração e carga de dados de mercado com Python para cloud storage e camadas analíticas",
         "Modelagem de staging e marts em dbt com testes sobre premissas importantes",
-        "Uso de GitHub Actions para reforcar validacao repetivel antes de avancar mudancas"
+        "Uso de GitHub Actions para reforçar validação repetível antes de avançar mudanças"
       ],
-      "architectureSummary": "Infraestrutura, ingestao, modelagem e validacao sao partes de um unico workflow. O Terraform cria a base, o Python cuida do extract and load, o dbt estrutura e testa os modelos e a CI fecha o ciclo.",
+      "architectureSummary": "Infraestrutura, ingestão, modelagem e validação são partes de um único workflow. O Terraform cria a base, o Python cuida do extract and load, o dbt estrutura e testa os modelos e a CI fecha o ciclo.",
       "impact": [
-        "Torna analytics engineering tangivel do extract and load ate marts testados em BigQuery",
-        "Mostra o tradeoff entre credenciais locais simples para velocidade de demo e padroes de identidade mais fortes para producao",
-        "Conecta infraestrutura, ingestao, modelagem e CI/CD em um unico caso pronto para entrevistas e conversas com clientes"
+        "Torna analytics engineering tangível do extract and load até marts testados em BigQuery",
+        "Mostra o tradeoff entre credenciais locais simples para velocidade de demo e padrões de identidade mais fortes para produção",
+        "Conecta infraestrutura, ingestão, modelagem e CI/CD em um único caso pronto para entrevistas e conversas com clientes"
       ],
-      "body": "## O que este caso prova\n\nEste repo trata analytics engineering como entrega, nao como SQL espalhado. E possivel seguir o caminho dos recursos cloud gerenciados por Terraform ate a extracao em Python, dos dados carregados para modelos staging e mart em dbt e dai para uma validacao repetivel no GitHub Actions.\n\n## Por que isso importa\n\nO ganho de negocio e confianca com velocidade. Quando recursos de warehouse, logica de ingestao e testes dbt vivem no mesmo fluxo, mudar fica mais seguro. Isso reduz o custo de transformacoes nao documentadas e deixa o contrato com times consumidores mais claro.\n\n## Tradeoffs que valem ser expostos\n\nO caminho de demo mantem credenciais e execucao simples o suficiente para rodar localmente. Isso e util em um projeto de portfolio, mas o upgrade de producao e evidente: workload identity, cobertura maior de freshness, separacao de ambientes e observabilidade mais profunda. O importante e que o repo ja mostra onde cada uma dessas preocupacoes entra.\n\n## Takeaway pratico\n\nSe o objetivo e provar que voce opera para alem de SQL isolado, este caso funciona porque junta setup de plataforma, ingestao, modelagem dbt e CI em uma historia concreta de warehouse."
+      "body": "## O que este caso prova\n\nEste repo trata analytics engineering como entrega, não como SQL espalhado. É possível seguir o caminho dos recursos cloud gerenciados por Terraform até a extração em Python, dos dados carregados para modelos staging e mart em dbt e daí para uma validação repetível no GitHub Actions.\n\n## Por que isso importa\n\nO ganho de negócio é confiança com velocidade. Quando recursos de warehouse, lógica de ingestão e testes dbt vivem no mesmo fluxo, mudar fica mais seguro. Isso reduz o custo de transformações não documentadas e deixa o contrato com times consumidores mais claro.\n\n## Tradeoffs que valem ser expostos\n\nO caminho de demo mantém credenciais e execução simples o suficiente para rodar localmente. Isso é útil em um projeto de portfólio, mas o upgrade de produção é evidente: workload identity, cobertura maior de freshness, separação de ambientes e observabilidade mais profunda. O importante é que o repo já mostra onde cada uma dessas preocupações entra.\n\n## Takeaway prático\n\nSe o objetivo é provar que você opera para além de SQL isolado, este caso funciona porque junta setup de plataforma, ingestão, modelagem dbt e CI em uma história concreta de warehouse."
     }
   }
 }

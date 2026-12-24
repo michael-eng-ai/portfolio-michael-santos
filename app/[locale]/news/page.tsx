@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { NewsListPaginated } from "@/components/news-list-paginated";
 import { StructuredData } from "@/components/structured-data";
 import { TrackedLink } from "@/components/tracked-link";
-import { getNewsReferences } from "@/lib/content";
+import { getNewsReferences } from "@/lib/site-content";
 import {
   buildBreadcrumbJsonLd,
   buildItemListJsonLd,
@@ -98,14 +98,14 @@ export default async function NewsPage({
             {copy(
               locale,
               "The signals behind the next wave of digital advantage",
-              "Os sinais por tras da proxima onda de vantagem digital",
+              "Os sinais por trás da próxima onda de vantagem digital",
             )}
           </p>
           <p className="mt-6 text-lg font-light leading-relaxed text-gray-500">
             {copy(
               locale,
               "Curated references help separate short-lived noise from the shifts that influence investment, operating models, and competitive positioning.",
-              "Referencias curadas ajudam a separar ruido passageiro das mudancas que influenciam investimento, modelos operacionais e posicionamento competitivo.",
+              "Referências curadas ajudam a separar ruído passageiro das mudanças que influenciam investimento, modelos operacionais e posicionamento competitivo.",
             )}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
