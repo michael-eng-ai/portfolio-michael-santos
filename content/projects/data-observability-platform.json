@@ -35,23 +35,23 @@
     },
     "pt": {
       "title": "Plataforma de Observabilidade de Dados",
-      "subtitle": "Monitoramento end-to-end de pipelines com deteccao de anomalias, rastreamento de linhagem e alertas de SLA",
-      "summary": "Uma plataforma open-source de observabilidade que monitora freshness, anomalias de volume, mudancas de schema e saude de pipelines em toda a stack de dados, com dashboard Streamlit para visibilidade em tempo real.",
-      "businessProblem": "Times de dados operam no escuro. Sabem quando um job de pipeline falha, mas nao sabem quando dados chegam atrasados, volumes driftam silenciosamente, ou uma mudanca de schema upstream quebra um modelo downstream tres dias depois. Quando alguem percebe, o dano ja chegou aos relatorios de negocio.",
+      "subtitle": "Monitoramento end-to-end de pipelines com detecção de anomalias, rastreamento de linhagem e alertas de SLA",
+      "summary": "Uma plataforma open-source de observabilidade que monitora freshness, anomalias de volume, mudanças de schema e saúde de pipelines em toda a stack de dados, com dashboard Streamlit para visibilidade em tempo real.",
+      "businessProblem": "Times de dados operam no escuro. Sabem quando um job de pipeline falha, mas não sabem quando dados chegam atrasados, volumes driftam silenciosamente, ou uma mudança de schema upstream quebra um modelo downstream três dias depois. Quando alguém percebe, o dano já chegou aos relatórios de negócio.",
       "technicalSolution": [
-        "Coletar metadados de pipeline de runs de DAGs Airflow, execucoes de modelos dbt e estatisticas de banco em um store centralizado de observabilidade",
-        "Detectar anomalias em freshness, volume de linhas, taxas de null e schema drift usando baselines estatisticos",
-        "Rastrear linhagem end-to-end da ingestao de fonte ate transformacao e consumo final em dashboard",
-        "Alertar sobre violacoes de SLA com informacao contextual que ajuda engenheiros a diagnosticar causa raiz em minutos ao inves de horas"
+        "Coletar metadados de pipeline de runs de DAGs Airflow, execuções de modelos dbt e estatísticas de banco em um store centralizado de observabilidade",
+        "Detectar anomalias em freshness, volume de linhas, taxas de null e schema drift usando baselines estatísticos",
+        "Rastrear linhagem end-to-end da ingestão de fonte até transformação e consumo final em dashboard",
+        "Alertar sobre violações de SLA com informação contextual que ajuda engenheiros a diagnosticar causa raiz em minutos ao invés de horas"
       ],
-      "architectureSummary": "Cada estagio do pipeline emite metadados para um store de observabilidade em PostgreSQL. Um servico Python roda deteccao de anomalias em baselines de freshness e volume. Testes dbt adicionam sinais de qualidade na camada de transformacao. Streamlit fornece um dashboard unificado onde engenheiros podem ver saude do pipeline, rastrear linhagem e investigar anomalias sem alternar entre UI do Airflow, docs do dbt e queries de banco.",
+      "architectureSummary": "Cada estágio do pipeline emite metadados para um store de observabilidade em PostgreSQL. Um serviço Python roda detecção de anomalias em baselines de freshness e volume. Testes dbt adicionam sinais de qualidade na camada de transformação. Streamlit fornece um dashboard unificado onde engenheiros podem ver saúde do pipeline, rastrear linhagem e investigar anomalias sem alternar entre UI do Airflow, docs do dbt e queries de banco.",
       "impact": [
-        "Da aos times de dados visibilidade sobre falhas silenciosas que monitoramento tradicional de jobs nao captura",
-        "Reduz tempo medio de diagnostico de horas de busca em logs para minutos de inspecao no dashboard",
-        "Prova que observabilidade de dados pode ser construida com ferramentas open-source ao inves de plataformas vendor caras",
-        "Cria um painel unico de saude de pipeline que stakeholders conseguem entender sem contexto de engenharia"
+        "Dá aos times de dados visibilidade sobre falhas silenciosas que monitoramento tradicional de jobs não captura",
+        "Reduz tempo médio de diagnóstico de horas de busca em logs para minutos de inspeção no dashboard",
+        "Prova que observabilidade de dados pode ser construída com ferramentas open-source ao invés de plataformas vendor caras",
+        "Cria um painel único de saúde de pipeline que stakeholders conseguem entender sem contexto de engenharia"
       ],
-      "body": "## O que este caso prova\n\nObservabilidade de dados nao e um produto de vendor. E uma disciplina que pode ser construida incrementalmente a partir de metadados que seus pipelines ja produzem. O valor nao esta no dashboard em si, mas no habito de medir saude de pipeline da mesma forma que SREs medem saude de aplicacao.\n\n## Por que isso importa\n\nO gap entre sucesso do job e corretude dos dados e onde a confianca morre. Um pipeline pode ter sucesso tecnico enquanto entrega dados defasados, distribuicoes deslocadas ou joins quebrados que times downstream nao vao pegar por dias. Observabilidade fecha esse gap tornando falhas invisiveis em visiveis.\n\n## Tradeoffs que valem ser expostos\n\nEsta plataforma troca a UI polida e alertas gerenciados de ferramentas comerciais por controle total sobre logica de deteccao e zero custo de vendor. O tradeoff funciona bem para times com cultura forte de engenharia. Times que precisam de alertas gerenciados e analise automatica de causa raiz podem se beneficiar de uma plataforma vendor em cima desta fundacao.\n\n## Takeaway pratico\n\nSe voce gasta mais de uma hora por semana investigando incidentes de dados reativamente, esta plataforma se paga imediatamente mudando voce de apagar incendios reativos para monitoramento proativo."
+      "body": "## O que este caso prova\n\nObservabilidade de dados não é um produto de vendor. É uma disciplina que pode ser construída incrementalmente a partir de metadados que seus pipelines já produzem. O valor não está no dashboard em si, mas no hábito de medir saúde de pipeline da mesma forma que SREs medem saúde de aplicação.\n\n## Por que isso importa\n\nO gap entre sucesso do job e corretude dos dados é onde a confiança morre. Um pipeline pode ter sucesso técnico enquanto entrega dados defasados, distribuições deslocadas ou joins quebrados que times downstream não vão pegar por dias. Observabilidade fecha esse gap tornando falhas invisíveis em visíveis.\n\n## Tradeoffs que valem ser expostos\n\nEsta plataforma troca a UI polida e alertas gerenciados de ferramentas comerciais por controle total sobre lógica de detecção e zero custo de vendor. O tradeoff funciona bem para times com cultura forte de engenharia. Times que precisam de alertas gerenciados e análise automática de causa raiz podem se beneficiar de uma plataforma vendor em cima desta fundação.\n\n## Takeaway prático\n\nSe você gasta mais de uma hora por semana investigando incidentes de dados reativamente, esta plataforma se paga imediatamente mudando você de apagar incêndios reativos para monitoramento proativo."
     }
   }
 }

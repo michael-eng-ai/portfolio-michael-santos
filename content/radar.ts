@@ -19,7 +19,7 @@ export const radarRings: Record<RadarRing, { label: { en: string; pt: string }; 
 export const radarQuadrants: Record<RadarQuadrant, { label: { en: string; pt: string } }> = {
   "data-processing": { label: { en: "Data Processing", pt: "Processamento de Dados" } },
   "storage-query": { label: { en: "Storage & Query", pt: "Armazenamento & Consulta" } },
-  "orchestration-ops": { label: { en: "Orchestration & Ops", pt: "Orquestracao & Ops" } },
+  "orchestration-ops": { label: { en: "Orchestration & Ops", pt: "Orquestração & Ops" } },
   "ai-ml": { label: { en: "AI & ML", pt: "IA & ML" } },
 };
 
@@ -31,7 +31,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "De facto standard for large-scale batch and streaming processing. Mature ecosystem with Delta Lake integration.",
-      pt: "Padrao de fato para processamento batch e streaming em larga escala. Ecossistema maduro com integracao Delta Lake.",
+      pt: "Padrão de fato para processamento batch e streaming em larga escala. Ecossistema maduro com integração Delta Lake.",
     },
     moved: "none",
   },
@@ -41,7 +41,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "SQL-first transformation layer with testing, docs, and lineage. Essential for the modern data stack.",
-      pt: "Camada de transformacao SQL-first com testes, docs e linhagem. Essencial para a stack moderna de dados.",
+      pt: "Camada de transformação SQL-first com testes, docs e linhagem. Essencial para a stack moderna de dados.",
     },
     moved: "none",
   },
@@ -51,7 +51,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "trial",
     description: {
       en: "Rust-based DataFrame library. 5-10x faster than pandas for single-node workloads. Growing adoption.",
-      pt: "Biblioteca DataFrame baseada em Rust. 5-10x mais rapido que pandas para workloads single-node.",
+      pt: "Biblioteca DataFrame baseada em Rust. 5-10x mais rápido que pandas para workloads single-node.",
     },
     moved: "up",
   },
@@ -61,7 +61,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "assess",
     description: {
       en: "True streaming-first engine. Superior to Spark Streaming for low-latency use cases but higher operational complexity.",
-      pt: "Engine streaming-first real. Superior ao Spark Streaming para baixa latencia, mas maior complexidade operacional.",
+      pt: "Engine streaming-first real. Superior ao Spark Streaming para baixa latência, mas maior complexidade operacional.",
     },
     moved: "none",
   },
@@ -81,7 +81,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "trial",
     description: {
       en: "Embedded OLAP engine. Excellent for local analytics, CI testing, and replacing pandas for medium datasets.",
-      pt: "Engine OLAP embeddado. Excelente para analytics local, testes CI e substituir pandas em datasets medios.",
+      pt: "Engine OLAP embeddado. Excelente para analytics local, testes CI e substituir pandas em datasets médios.",
     },
     moved: "up",
   },
@@ -93,7 +93,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "Unified lakehouse with governance. Delta Lake + Unity Catalog is the strongest open-format play.",
-      pt: "Lakehouse unificado com governanca. Delta Lake + Unity Catalog e a jogada open-format mais forte.",
+      pt: "Lakehouse unificado com governança. Delta Lake + Unity Catalog é a jogada open-format mais forte.",
     },
     moved: "none",
   },
@@ -113,7 +113,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "trial",
     description: {
       en: "Serverless DW with strong ML integration. Great for GCP-native stacks. Pricing model needs attention.",
-      pt: "DW serverless com forte integracao ML. Otimo para stacks GCP-native. Modelo de pricing precisa atencao.",
+      pt: "DW serverless com forte integração ML. Ótimo para stacks GCP-native. Modelo de pricing precisa atenção.",
     },
     moved: "none",
   },
@@ -133,7 +133,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "The reliable workhorse. From OLTP to analytics extensions (pg_analytics). First choice for application databases.",
-      pt: "O cavalo de batalha confiavel. De OLTP a extensoes analytics (pg_analytics). Primeira escolha para bancos de aplicacao.",
+      pt: "O cavalo de batalha confiável. De OLTP a extensões analytics (pg_analytics). Primeira escolha para bancos de aplicação.",
     },
     moved: "none",
   },
@@ -143,7 +143,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "trial",
     description: {
       en: "Postgres-as-a-service with auth, realtime, and edge functions. Great DX for full-stack data apps.",
-      pt: "Postgres-as-a-service com auth, realtime e edge functions. Otimo DX para apps full-stack de dados.",
+      pt: "Postgres-as-a-service com auth, realtime e edge functions. Ótimo DX para apps full-stack de dados.",
     },
     moved: "none",
   },
@@ -155,7 +155,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "Industry standard orchestrator. Complex but battle-tested. Astronomer makes it manageable.",
-      pt: "Orquestrador padrao da industria. Complexo mas testado em batalha. Astronomer torna gerenciavel.",
+      pt: "Orquestrador padrão da indústria. Complexo mas testado em batalha. Astronomer torna gerenciável.",
     },
     moved: "none",
   },
@@ -165,7 +165,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "Infrastructure as Code standard. Multi-cloud support is unmatched. OpenTofu as open-source fork.",
-      pt: "Padrao de Infrastructure as Code. Suporte multi-cloud inigualavel. OpenTofu como fork open-source.",
+      pt: "Padrão de Infrastructure as Code. Suporte multi-cloud inigualável. OpenTofu como fork open-source.",
     },
     moved: "none",
   },
@@ -175,7 +175,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "CI/CD tightly integrated with code. Simple for most pipelines. Matrix builds are powerful.",
-      pt: "CI/CD integrado ao codigo. Simples para a maioria dos pipelines. Matrix builds sao poderosos.",
+      pt: "CI/CD integrado ao código. Simples para a maioria dos pipelines. Matrix builds são poderosos.",
     },
     moved: "none",
   },
@@ -195,7 +195,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "Non-negotiable for reproducible environments. Multi-stage builds, never run as root.",
-      pt: "Inegociavel para ambientes reproduziveis. Multi-stage builds, nunca rodar como root.",
+      pt: "Inegociável para ambientes reproduzíveis. Multi-stage builds, nunca rodar como root.",
     },
     moved: "none",
   },
@@ -217,7 +217,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "Leading LLM for code, analysis, and structured output. Best tool-use capabilities in the market.",
-      pt: "LLM lider para codigo, analise e output estruturado. Melhores capacidades de tool-use do mercado.",
+      pt: "LLM líder para código, análise e output estruturado. Melhores capacidades de tool-use do mercado.",
     },
     moved: "up",
   },
@@ -227,7 +227,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "trial",
     description: {
       en: "Framework for LLM applications. LangGraph adds agent orchestration. Maturing but still evolving fast.",
-      pt: "Framework para aplicacoes LLM. LangGraph adiciona orquestracao de agentes. Amadurecendo mas evoluindo rapido.",
+      pt: "Framework para aplicações LLM. LangGraph adiciona orquestração de agentes. Amadurecendo mas evoluindo rápido.",
     },
     moved: "none",
   },
@@ -237,7 +237,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "Pattern for grounding LLMs with enterprise data. Vector search + embeddings + structured retrieval.",
-      pt: "Padrao para fundamentar LLMs com dados corporativos. Vector search + embeddings + retrieval estruturado.",
+      pt: "Padrão para fundamentar LLMs com dados corporativos. Vector search + embeddings + retrieval estruturado.",
     },
     moved: "none",
   },
@@ -247,7 +247,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "adopt",
     description: {
       en: "MLOps platform for experiment tracking, model registry, and deployment. Native Databricks integration.",
-      pt: "Plataforma MLOps para tracking de experimentos, registry de modelos e deploy. Integracao nativa Databricks.",
+      pt: "Plataforma MLOps para tracking de experimentos, registry de modelos e deploy. Integração nativa Databricks.",
     },
     moved: "none",
   },
@@ -257,7 +257,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "assess",
     description: {
       en: "Autonomous AI agents with tool use. Promising but needs guardrails. Claude Code, MCP, and Agent SDK lead.",
-      pt: "Agentes IA autonomos com uso de ferramentas. Promissor mas precisa de guardrails. Claude Code, MCP e Agent SDK lideram.",
+      pt: "Agentes IA autônomos com uso de ferramentas. Promissor mas precisa de guardrails. Claude Code, MCP e Agent SDK lideram.",
     },
     moved: "up",
   },
@@ -267,7 +267,7 @@ export const radarEntries: RadarEntry[] = [
     ring: "trial",
     description: {
       en: "Fastest path from Python script to data app. Perfect for internal dashboards and ML demos.",
-      pt: "Caminho mais rapido de script Python para data app. Perfeito para dashboards internos e demos de ML.",
+      pt: "Caminho mais rápido de script Python para data app. Perfeito para dashboards internos e demos de ML.",
     },
     moved: "none",
   },

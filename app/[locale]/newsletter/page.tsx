@@ -57,20 +57,20 @@ export default async function NewsletterPage({
             {copy(
               locale,
               "Stay ahead of the curve on digital strategy, AI, and modern platforms.",
-              "Fique a frente sobre estrategia digital, IA e plataformas modernas.",
+              "Fique à frente sobre estratégia digital, IA e plataformas modernas.",
             )}
           </h1>
           <p className="mt-4 text-base text-gray-600 sm:text-lg">
             {copy(
               locale,
               "Subscribers get curated executive intelligence: the market shifts worth watching, the cases worth studying, and the patterns worth adopting.",
-              "Assinantes recebem inteligencia executiva curada: as mudancas de mercado que importam, os casos que valem a pena estudar e os padroes que vale a pena adotar.",
+              "Assinantes recebem inteligência executiva curada: as mudanças de mercado que importam, os casos que valem a pena estudar e os padrões que vale a pena adotar.",
             )}
           </p>
           <ul className="mt-8 space-y-3 text-gray-600">
             <li>- {copy(locale, "Curated signals on where digital investment is moving", "Sinais curados sobre para onde caminha o investimento digital")}</li>
-            <li>- {copy(locale, "Executive-ready analysis on growth and efficiency levers", "Analises prontas para lideranca sobre alavancas de crescimento e eficiencia")}</li>
-            <li>- {copy(locale, "Proven execution cases that connect strategy to results", "Casos de execucao comprovados que conectam estrategia a resultados")}</li>
+            <li>- {copy(locale, "Executive-ready analysis on growth and efficiency levers", "Análises prontas para liderança sobre alavancas de crescimento e eficiência")}</li>
+            <li>- {copy(locale, "Proven execution cases that connect strategy to results", "Casos de execução comprovados que conectam estratégia a resultados")}</li>
           </ul>
         </section>
 

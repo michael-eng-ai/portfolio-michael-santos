@@ -72,14 +72,14 @@ function getRecommendationDescription(
 
 function getTypeLabel(locale: Locale, type: TopicClusterRecommendation["type"]) {
   if (type === "project") {
-    return copy(locale, "Implementation proof", "Prova de implementacao");
+    return copy(locale, "Implementation proof", "Prova de implementação");
   }
 
   if (type === "news") {
     return copy(locale, "Market signal", "Sinal de mercado");
   }
 
-  return copy(locale, "Strategic insight", "Insight estrategico");
+  return copy(locale, "Strategic insight", "Insight estratégico");
 }
 
 function getReasonLabel(
@@ -87,18 +87,18 @@ function getReasonLabel(
   recommendation: TopicClusterRecommendation,
 ) {
   if (recommendation.matchKind === "direct_and_tags") {
-    return copy(locale, "Direct match", "Conexao direta");
+    return copy(locale, "Direct match", "Conexão direta");
   }
 
   if (recommendation.matchKind === "direct") {
-    return copy(locale, "Already connected", "Ja conectado");
+    return copy(locale, "Already connected", "Já conectado");
   }
 
   if (recommendation.matchKind === "tags") {
     return copy(locale, "Shared theme", "Tema compartilhado");
   }
 
-  return copy(locale, "Good next move", "Bom proximo passo");
+  return copy(locale, "Good next move", "Bom próximo passo");
 }
 
 export function TopicCluster({

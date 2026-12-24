@@ -34,22 +34,22 @@
     },
     "pt": {
       "title": "Streaming Radar API",
-      "subtitle": "Caminho orientado a eventos do Kafka ate APIs de baixa latencia",
-      "summary": "Um caminho de serving orientado a eventos em que Kafka carrega eventos de mercado, Redis segura o estado atual e FastAPI expoe endpoints de baixa latencia para consumo vivo.",
-      "businessProblem": "Alguns sistemas perdem valor no momento em que os dados chegam depois da decisao do usuario. O desafio nao e apenas consumir eventos rapido; e separar ingestao, estado e entrega por API para que o sistema continue explicavel sob pressao.",
+      "subtitle": "Caminho orientado a eventos do Kafka até APIs de baixa latência",
+      "summary": "Um caminho de serving orientado a eventos em que Kafka carrega eventos de mercado, Redis segura o estado atual e FastAPI expõe endpoints de baixa latência para consumo vivo.",
+      "businessProblem": "Alguns sistemas perdem valor no momento em que os dados chegam depois da decisão do usuário. O desafio não é apenas consumir eventos rápido; é separar ingestão, estado e entrega por API para que o sistema continue explicável sob pressão.",
       "technicalSolution": [
-        "Uso de Kafka e Zookeeper como backbone de streaming para servicos producer e consumer",
-        "Processamento dos eventos por servicos Python que mantem o caminho do evento explicito",
-        "Armazenamento do estado de baixa latencia em Redis em vez de recomputar a cada requisicao",
-        "Exposicao do ticker mais recente e do historico via FastAPI e Swagger local"
+        "Uso de Kafka e Zookeeper como backbone de streaming para serviços producer e consumer",
+        "Processamento dos eventos por serviços Python que mantêm o caminho do evento explícito",
+        "Armazenamento do estado de baixa latência em Redis em vez de recomputar a cada requisição",
+        "Exposição do ticker mais recente e do histórico via FastAPI e Swagger local"
       ],
-      "architectureSummary": "Producer -> Kafka -> consumer -> Redis -> FastAPI. A arquitetura e propositalmente compacta para manter o padrao de serving em baixa latencia visivel, testavel e facil de explicar.",
+      "architectureSummary": "Producer -> Kafka -> consumer -> Redis -> FastAPI. A arquitetura é propositalmente compacta para manter o padrão de serving em baixa latência visível, testável e fácil de explicar.",
       "impact": [
-        "Sustenta uma narrativa de negocio sobre decisoes no tempo certo em vez de streaming por si so",
-        "Mostra como ingestao de eventos, gerenciamento de estado e serving por API podem ser desacoplados em um projeto compacto",
-        "Gera prova reutilizavel para conversas sobre baixa latencia, monitoramento e capacidade de resposta operacional"
+        "Sustenta uma narrativa de negócio sobre decisões no tempo certo em vez de streaming por si só",
+        "Mostra como ingestão de eventos, gerenciamento de estado e serving por API podem ser desacoplados em um projeto compacto",
+        "Gera prova reutilizável para conversas sobre baixa latência, monitoramento e capacidade de resposta operacional"
       ],
-      "body": "## O que este caso prova\n\nEste projeto mostra uma arquitetura pratica de serving para dados vivos. O Kafka carrega o stream de eventos, os servicos Python mantem as etapas de processamento visiveis, o Redis guarda o estado mais recente para busca rapida e o FastAPI transforma esse estado em uma interface que uma aplicacao poderia consumir imediatamente.\n\n## Por que a separacao importa\n\nUm erro comum em sistemas de tempo real e misturar ingestao, transformacao e serving em um unico servico opaco. Este repo faz o contrario. Cada papel fica pequeno e observavel, o que torna a promessa de baixa latencia muito mais crivel.\n\n## Tradeoffs que valem destacar\n\nO sistema e intencionalmente compacto e local-first. Isso reduz a curva de aprendizado, mas em producao seria necessario reforcar durabilidade, estrategia de replay, autenticacao, rate limiting e monitoramento de lag. O objetivo do caso de portfolio e tornar a arquitetura discutivel, nao fingir que a demo ja e uma plataforma gerenciada.\n\n## Takeaway pratico\n\nSe o negocio precisa de dados enquanto eles ainda importam, este caso ajuda a explicar como streaming vira uma API util em vez de apenas uma fila que ninguem fora da engenharia consegue aproveitar."
+      "body": "## O que este caso prova\n\nEste projeto mostra uma arquitetura prática de serving para dados vivos. O Kafka carrega o stream de eventos, os serviços Python mantêm as etapas de processamento visíveis, o Redis guarda o estado mais recente para busca rápida e o FastAPI transforma esse estado em uma interface que uma aplicação poderia consumir imediatamente.\n\n## Por que a separação importa\n\nUm erro comum em sistemas de tempo real é misturar ingestão, transformação e serving em um único serviço opaco. Este repo faz o contrário. Cada papel fica pequeno e observável, o que torna a promessa de baixa latência muito mais crível.\n\n## Tradeoffs que valem destacar\n\nO sistema é intencionalmente compacto e local-first. Isso reduz a curva de aprendizado, mas em produção seria necessário reforçar durabilidade, estratégia de replay, autenticação, rate limiting e monitoramento de lag. O objetivo do caso de portfólio é tornar a arquitetura discutível, não fingir que a demo já é uma plataforma gerenciada.\n\n## Takeaway prático\n\nSe o negócio precisa de dados enquanto eles ainda importam, este caso ajuda a explicar como streaming vira uma API útil em vez de apenas uma fila que ninguém fora da engenharia consegue aproveitar."
     }
   }
 }

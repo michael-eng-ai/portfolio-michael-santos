@@ -16,7 +16,7 @@ import { NewsletterForm } from "@/components/newsletter-form";
 import { TrackedExternalLink } from "@/components/tracked-external-link";
 import { TrackedLink } from "@/components/tracked-link";
 import { companyConfig, companyLocation } from "@/lib/company";
-import { getArticles } from "@/lib/content";
+import { getArticles } from "@/lib/site-content";
 import { formatDisplayDate } from "@/lib/date";
 import { clampText, editorialLimits } from "@/lib/editorial";
 import { buildPageMetadata } from "@/lib/seo";

@@ -4,7 +4,7 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 
 import { findLocalArticleCoverPath, isRasterArticleCover } from "@/lib/article-covers";
-import { getArticleBySlug } from "@/lib/content";
+import { getArticleBySlug } from "@/lib/site-content";
 import { companyConfig } from "@/lib/company";
 import type { Locale } from "@/lib/site";
 

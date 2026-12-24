@@ -14,13 +14,8 @@ import { TopicCluster } from "@/components/topic-cluster";
 import { TrackedLink } from "@/components/tracked-link";
 import { getTopicClusterRecommendations } from "@/lib/content-recommendations";
 import { clampText, editorialLimits } from "@/lib/editorial";
-import {
-  getArticleBySlug,
-  getArticles,
-  getLinkedinDrafts,
-  getNewsReferences,
-  getProjects,
-} from "@/lib/content";
+import { getLinkedinDrafts, getProjects } from "@/lib/content";
+import { getArticleBySlug, getArticles, getNewsReferences } from "@/lib/site-content";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildPageMetadata, localizedUrl } from "@/lib/seo";
 import { Locale, copy, localePath } from "@/lib/site";
 
@@ -97,20 +92,20 @@ export default async function ArticleDetailPage({
       current: true,
     },
     {
-      eyebrow: copy(locale, "Implementation proof", "Prova de implementacao"),
+      eyebrow: copy(locale, "Implementation proof", "Prova de implementação"),
       title: primaryProject
         ? primaryProject.locales[locale].title
-        : copy(locale, "Browse the business cases", "Ver os casos de negocio"),
+        : copy(locale, "Browse the business cases", "Ver os casos de negócio"),
       description: primaryProject
         ? copy(
             locale,
             "Use the matching case study to move from strategic framing into architecture and delivery tradeoffs.",
-            "Use o caso correspondente para sair do enquadramento estrategico e entrar em arquitetura e tradeoffs de entrega.",
+            "Use o caso correspondente para sair do enquadramento estratégico e entrar em arquitetura e tradeoffs de entrega.",
           )
         : copy(
             locale,
             "Move from strategic framing into concrete architecture and execution patterns.",
-            "Saia do enquadramento estrategico e avance para arquitetura concreta e padroes de execucao.",
+            "Saia do enquadramento estratégico e avance para arquitetura concreta e padrões de execução.",
           ),
       targetType: "project",
       targetSlug: primaryProject?.slug,
@@ -129,7 +124,7 @@ export default async function ArticleDetailPage({
       description: copy(
         locale,
         "Stay connected to the next market shift and the next delivery pattern without needing to hunt for them manually.",
-        "Fique conectado a proxima mudanca de mercado e ao proximo padrao de entrega sem precisar procurar tudo manualmente.",
+        "Fique conectado à próxima mudança de mercado e ao próximo padrão de entrega sem precisar procurar tudo manualmente.",
       ),
       targetType: "newsletter",
       href: localePath(locale, "/newsletter"),
@@ -143,7 +138,7 @@ export default async function ArticleDetailPage({
       description: copy(
         locale,
         "See the implementation proof and business tradeoffs behind this analysis.",
-        "Veja a prova de implementacao e os tradeoffs de negocio por tras desta analise.",
+        "Veja a prova de implementação e os tradeoffs de negócio por trás desta análise.",
       ),
       targetType: "project" as const,
       targetSlug: project.slug,
@@ -154,7 +149,7 @@ export default async function ArticleDetailPage({
       description: copy(
         locale,
         "Connect the long-form view to the external market signal that makes it urgent now.",
-        "Conecte a visao aprofundada ao sinal externo de mercado que torna isso urgente agora.",
+        "Conecte a visão aprofundada ao sinal externo de mercado que torna isso urgente agora.",
       ),
       targetType: "news" as const,
       targetSlug: item.slug,
@@ -169,7 +164,7 @@ export default async function ArticleDetailPage({
         description: copy(
           locale,
           "Jump from strategic framing to concrete delivery patterns.",
-          "Saia do enquadramento estrategico para padroes concretos de entrega.",
+          "Saia do enquadramento estratégico para padrões concretos de entrega.",
         ),
         targetType: "project",
       },
@@ -179,7 +174,7 @@ export default async function ArticleDetailPage({
         description: copy(
           locale,
           "See which external signals reinforce the argument you just read.",
-          "Veja quais sinais externos reforcam o argumento que voce acabou de ler.",
+          "Veja quais sinais externos reforçam o argumento que você acabou de ler.",
         ),
         targetType: "news",
       },
@@ -276,7 +271,7 @@ export default async function ArticleDetailPage({
                 description={copy(
                   locale,
                   "Next insight in the feed — keep the session moving.",
-                  "Proximo insight do feed — mantenha a sessao em movimento.",
+                  "Próximo insight do feed — mantenha a sessão em movimento.",
                 )}
                 targetType="article"
                 targetSlug={nextArticle.slug}
@@ -298,7 +293,7 @@ export default async function ArticleDetailPage({
         <aside className="space-y-6">
           <section className="section-card rounded-2xl p-5 sm:p-6">
             <h2 className="text-xl font-semibold text-gray-900">
-              {copy(locale, "Related business cases", "Casos de negocio relacionados")}
+              {copy(locale, "Related business cases", "Casos de negócio relacionados")}
             </h2>
             <div className="mt-4 space-y-3 text-sm">
               {relatedProjects.map((project) => (
@@ -351,7 +346,7 @@ export default async function ArticleDetailPage({
                   {copy(
                     locale,
                     "This analysis is strongest when paired with current market signals and a concrete case study.",
-                    "Esta analise fica mais forte quando combinada com sinais atuais de mercado e um caso concreto.",
+                    "Esta análise fica mais forte quando combinada com sinais atuais de mercado e um caso concreto.",
                   )}
                 </p>
               )}
@@ -369,7 +364,7 @@ export default async function ArticleDetailPage({
           title={copy(
             locale,
             "Use this insight in three moves",
-            "Use este insight em tres movimentos",
+            "Use este insight em três movimentos",
           )}
           description={copy(
             locale,
@@ -394,7 +389,7 @@ export default async function ArticleDetailPage({
         description={copy(
           locale,
           "Stay on the same topic while changing format: move from strategic framing into implementation proof or a fresh market signal that keeps the session moving.",
-          "Permaneça no mesmo tema mudando apenas o formato: saia do enquadramento estrategico e avance para prova de implementacao ou para um sinal fresco de mercado que mantenha a sessao em movimento.",
+          "Permaneça no mesmo tema mudando apenas o formato: saia do enquadramento estratégico e avance para prova de implementação ou para um sinal fresco de mercado que mantenha a sessão em movimento.",
         )}
         location="article_topic_cluster"
         recommendations={topicClusterRecommendations}
@@ -408,23 +403,23 @@ export default async function ArticleDetailPage({
           title={copy(
             locale,
             "Turn this idea into an execution path",
-            "Transforme esta ideia em um caminho de execucao",
+            "Transforme esta ideia em um caminho de execução",
           )}
           description={copy(
             locale,
             "Use the next step below to move from strategy to proof, then subscribe to keep receiving the signals behind future decisions.",
-            "Use o proximo passo abaixo para sair da estrategia e chegar a prova, depois assine para continuar recebendo os sinais por tras de futuras decisoes.",
+            "Use o próximo passo abaixo para sair da estratégia e chegar à prova, depois assine para continuar recebendo os sinais por trás de futuras decisões.",
           )}
           newsletterSource="article-detail-retention"
           newsletterTitle={copy(
             locale,
             "Receive the next strategic signal before the market catches up.",
-            "Receba o proximo sinal estrategico antes do mercado assimilar.",
+            "Receba o próximo sinal estratégico antes do mercado assimilar.",
           )}
           newsletterDescription={copy(
             locale,
             "Each weekly note connects one market shift, one execution pattern, and one practical proof you can study.",
-            "Cada nota semanal conecta uma mudanca de mercado, um padrao de execucao e uma prova pratica que vale estudar.",
+            "Cada nota semanal conecta uma mudança de mercado, um padrão de execução e uma prova prática que vale estudar.",
           )}
           links={retentionLinks}
         />

@@ -14,7 +14,8 @@ import { TrackedExternalLink } from "@/components/tracked-external-link";
 import { TrackedLink } from "@/components/tracked-link";
 import { getTopicClusterRecommendations } from "@/lib/content-recommendations";
 import { clampText, editorialLimits } from "@/lib/editorial";
-import { getArticles, getGithubRepoSnapshots, getGithubSnapshotForProject, getNewsReferences, getProjectBySlug, getProjects } from "@/lib/content";
+import { getGithubRepoSnapshots, getGithubSnapshotForProject, getProjectBySlug, getProjects } from "@/lib/content";
+import { getArticles, getNewsReferences } from "@/lib/site-content";
 import { buildBreadcrumbJsonLd, buildPageMetadata, buildProjectJsonLd, localizedUrl } from "@/lib/seo";
 import { Locale, copy, localePath } from "@/lib/site";
 
@@ -81,14 +82,14 @@ export default async function ProjectDetailPage({
       current: true,
     },
     {
-      eyebrow: copy(locale, "Strategic framing", "Enquadramento estrategico"),
+      eyebrow: copy(locale, "Strategic framing", "Enquadramento estratégico"),
       title: primaryArticle
         ? primaryArticle.locales[locale].title
-        : copy(locale, "Read the latest insights", "Ler os ultimos insights"),
+        : copy(locale, "Read the latest insights", "Ler os últimos insights"),
       description: copy(
         locale,
         "Translate this implementation proof into executive language, tradeoffs, and a clearer decision story.",
-        "Traduza esta prova de implementacao em linguagem executiva, tradeoffs e uma historia de decisao mais clara.",
+        "Traduza esta prova de implementação em linguagem executiva, tradeoffs e uma história de decisão mais clara.",
       ),
       targetType: "article",
       targetSlug: primaryArticle?.slug,
@@ -122,7 +123,7 @@ export default async function ProjectDetailPage({
       description: copy(
         locale,
         "Read the business framing that explains why this implementation matters.",
-        "Leia o enquadramento de negocio que explica por que esta implementacao importa.",
+        "Leia o enquadramento de negócio que explica por que esta implementação importa.",
       ),
       targetType: "article" as const,
       targetSlug: article.slug,
@@ -133,7 +134,7 @@ export default async function ProjectDetailPage({
       description: copy(
         locale,
         "See the external signal that reinforces the urgency behind this architecture.",
-        "Veja o sinal externo que reforca a urgencia por tras desta arquitetura.",
+        "Veja o sinal externo que reforça a urgência por trás desta arquitetura.",
       ),
       targetType: "news" as const,
       targetSlug: item.slug,
@@ -144,11 +145,11 @@ export default async function ProjectDetailPage({
     retentionLinks.push(
       {
         href: localePath(locale, "/articles"),
-        label: copy(locale, "Read the strategy notes", "Ler as analises estrategicas"),
+        label: copy(locale, "Read the strategy notes", "Ler as análises estratégicas"),
         description: copy(
           locale,
           "Connect implementation proof to executive language and decision pressure.",
-          "Conecte a prova de implementacao a linguagem executiva e pressao de decisao.",
+          "Conecte a prova de implementação à linguagem executiva e pressão de decisão.",
         ),
         targetType: "article",
       },
@@ -200,12 +201,12 @@ export default async function ProjectDetailPage({
         title={copy(
           locale,
           "Get more value from this case in three moves",
-          "Extraia mais valor deste caso em tres movimentos",
+          "Extraia mais valor deste caso em três movimentos",
         )}
         description={copy(
           locale,
           "Use the case as proof, pair it with strategic framing, then reconnect it to live market movement so the page becomes part of a larger narrative.",
-          "Use o caso como prova, combine-o com enquadramento estrategico e depois reconecte-o ao movimento vivo do mercado para que a pagina vire parte de uma narrativa maior.",
+          "Use o caso como prova, combine-o com enquadramento estratégico e depois reconecte-o ao movimento vivo do mercado para que a página vire parte de uma narrativa maior.",
         )}
         location="project_journey"
         steps={journeySteps}
@@ -213,7 +214,7 @@ export default async function ProjectDetailPage({
       <div className="mx-auto max-w-7xl mb-8 overflow-hidden rounded-2xl sm:mb-10">
         <EditorialCover
           variant="case"
-          eyebrow={copy(locale, "Business case", "Caso de negocio")}
+          eyebrow={copy(locale, "Business case", "Caso de negócio")}
           title={clampText(content.title, editorialLimits.heroTitleMax)}
           supportingText={clampText(content.subtitle, editorialLimits.heroSummaryMax)}
           meta={project.stack.slice(0, 4).join(" • ")}
@@ -253,7 +254,7 @@ export default async function ProjectDetailPage({
 
           <section className="section-card rounded-2xl p-6 sm:p-8">
             <h2 className="text-2xl font-semibold text-gray-900">
-              {copy(locale, "Execution story", "Historia de execucao")}
+              {copy(locale, "Execution story", "História de execução")}
             </h2>
             <p className="mt-4 text-gray-600">{content.architectureSummary}</p>
             <div className="mt-6">
@@ -265,7 +266,7 @@ export default async function ProjectDetailPage({
         <aside className="space-y-6">
           <section className="section-card rounded-2xl p-5 sm:p-6">
             <h2 className="text-xl font-semibold text-gray-900">
-              {copy(locale, "Technical implementation", "Implementacao tecnica")}
+              {copy(locale, "Technical implementation", "Implementação técnica")}
             </h2>
             <TrackedExternalLink
               href={project.github.url}
@@ -301,14 +302,14 @@ export default async function ProjectDetailPage({
                 {copy(
                   locale,
                   "This block can be enriched with live repository metadata when GitHub sync is configured.",
-                  "Este bloco pode ser enriquecido com metadados vivos do repositorio quando a sincronizacao com GitHub estiver configurada.",
+                  "Este bloco pode ser enriquecido com metadados vivos do repositório quando a sincronização com GitHub estiver configurada.",
                 )}
               </p>
             )}
           </section>
 
           <section className="section-card rounded-2xl p-5 sm:p-6">
-            <h2 className="text-xl font-semibold text-gray-900">{copy(locale, "Business impact", "Impacto no negocio")}</h2>
+            <h2 className="text-xl font-semibold text-gray-900">{copy(locale, "Business impact", "Impacto no negócio")}</h2>
             <ul className="mt-4 space-y-3 text-sm text-gray-600">
               {content.impact.map((item) => (
                 <li key={item}>- {item}</li>
@@ -370,12 +371,12 @@ export default async function ProjectDetailPage({
         title={copy(
           locale,
           "Keep this case alive across strategy and market context",
-          "Mantenha este caso vivo entre estrategia e contexto de mercado",
+          "Mantenha este caso vivo entre estratégia e contexto de mercado",
         )}
         description={copy(
           locale,
           "Use the same theme in a new format so technical proof turns into a larger narrative with strategic context and current market movement.",
-          "Use o mesmo tema em um novo formato para que a prova tecnica vire uma narrativa maior com contexto estrategico e movimento atual de mercado.",
+          "Use o mesmo tema em um novo formato para que a prova técnica vire uma narrativa maior com contexto estratégico e movimento atual de mercado.",
         )}
         location="project_topic_cluster"
         recommendations={topicClusterRecommendations}
@@ -395,7 +396,7 @@ export default async function ProjectDetailPage({
           description={copy(
             locale,
             "If this delivery pattern maps to a problem you are solving, start a conversation with a concrete context link.",
-            "Se este padrao de entrega mapeia um problema que voce esta resolvendo, inicie uma conversa com um link de contexto concreto.",
+            "Se este padrão de entrega mapeia um problema que você está resolvendo, inicie uma conversa com um link de contexto concreto.",
           )}
           targetType="contact"
         />
@@ -414,18 +415,18 @@ export default async function ProjectDetailPage({
           description={copy(
             locale,
             "Use strategy notes and market signals to turn this technical proof into a stronger narrative for hiring, consulting, or stakeholder conversations.",
-            "Use analises estrategicas e sinais de mercado para transformar esta prova tecnica em uma narrativa mais forte para contratacao, consultoria ou conversas com stakeholders.",
+            "Use análises estratégicas e sinais de mercado para transformar esta prova técnica em uma narrativa mais forte para contratação, consultoria ou conversas com stakeholders.",
           )}
           newsletterSource="project-detail-retention"
           newsletterTitle={copy(
             locale,
             "Receive weekly notes that connect execution proof to business pressure.",
-            "Receba notas semanais que conectam prova de execucao a pressao de negocio.",
+            "Receba notas semanais que conectam prova de execução à pressão de negócio.",
           )}
           newsletterDescription={copy(
             locale,
             "The newsletter packages one market shift, one delivery pattern, and one actionable insight you can reuse.",
-            "A newsletter empacota uma mudanca de mercado, um padrao de entrega e um insight acionavel que voce pode reaproveitar.",
+            "A newsletter empacota uma mudança de mercado, um padrão de entrega e um insight acionável que você pode reaproveitar.",
           )}
           links={retentionLinks}
         />

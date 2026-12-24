@@ -34,22 +34,22 @@
     },
     "pt": {
       "title": "Lakehouse com AWS e Databricks",
-      "subtitle": "Separacao entre storage e compute para camadas analiticas governadas",
+      "subtitle": "Separação entre storage e compute para camadas analíticas governadas",
       "summary": "Um caso de lakehouse que provisiona storage AWS com Terraform, pousa eventos simulados em S3 e processa camadas silver e gold em Databricks com PySpark.",
-      "businessProblem": "Muitos times querem escala de lakehouse, mas comecam por scripts frageis e ownership pouco claro do storage. O custo escondido e acoplar storage, compute e governanca de um jeito em que cada novo caso de uso parece uma reescrita de plataforma.",
+      "businessProblem": "Muitos times querem escala de lakehouse, mas começam por scripts frágeis e ownership pouco claro do storage. O custo escondido é acoplar storage, compute e governança de um jeito em que cada novo caso de uso parece uma reescrita de plataforma.",
       "technicalSolution": [
         "Provisionamento de buckets S3 e acessos IAM com Terraform em uma estrutura infrastructure-first",
-        "Geracao e pouso de eventos brutos em S3 com divisao clara entre camadas raw e processed",
+        "Geração e pouso de eventos brutos em S3 com divisão clara entre camadas raw e processed",
         "Processamento das camadas silver e gold em notebooks Databricks usando PySpark e Delta Lake",
-        "Manutencao do fluxo medallion de forma explicita para conectar infraestrutura, ingestao e analytics"
+        "Manutenção do fluxo medallion de forma explícita para conectar infraestrutura, ingestão e analytics"
       ],
-      "architectureSummary": "O Terraform prepara a base na AWS, a simulacao de eventos pousa os dados no S3 e os notebooks do Databricks promovem esses dados por silver e gold. O desenho mostra separacao entre storage e compute sem perder clareza operacional.",
+      "architectureSummary": "O Terraform prepara a base na AWS, a simulação de eventos pousa os dados no S3 e os notebooks do Databricks promovem esses dados por silver e gold. O desenho mostra separação entre storage e compute sem perder clareza operacional.",
       "impact": [
-        "Mostra como separacao entre storage e compute vira modelo operacional concreto em vez de slogan de modernizacao",
-        "Demonstra processamento medallion com Terraform e PySpark executaveis, nao apenas slides",
-        "Cria uma historia de modernizacao de plataforma sustentada por artefatos que recrutadores, clientes e liderancas conseguem inspecionar"
+        "Mostra como separação entre storage e compute vira modelo operacional concreto em vez de slogan de modernização",
+        "Demonstra processamento medallion com Terraform e PySpark executáveis, não apenas slides",
+        "Cria uma história de modernização de plataforma sustentada por artefatos que recrutadores, clientes e lideranças conseguem inspecionar"
       ],
-      "body": "## O que este caso prova\n\nEste repositorio conecta partes que normalmente sao discutidas em separado. Infraestrutura nao aparece isolada do analytics: o Terraform define a base AWS, o S3 recebe os arquivos brutos e os notebooks Databricks transformam esses arquivos em outputs Delta silver e gold que um time consumidor poderia reutilizar.\n\n## Por que a arquitetura e crivel\n\nO caso mantem o caminho medallion inspecionavel. Voce consegue apontar para a estrategia de buckets raw, para o simulador de eventos, para o notebook de limpeza silver e para o notebook de agregacao gold. Isso deixa a historia de plataforma concreta em vez de aspiracional.\n\n## Tradeoffs que precisam ficar claros\n\nO repo usa eventos simulados e execucao por notebook porque o objetivo e portabilidade e clareza. Em producao, a proxima camada seria definicao de jobs, segredos mais fortes, assercoes de qualidade e separacao de ambientes. O ponto importante e que a divisao entre storage, compute e camadas governadas ja esta visivel.\n\n## Takeaway pratico\n\nEm conversas de modernizacao, este caso ajuda a explicar que lakehouse nao e apenas Spark mais cloud. E um caminho repetivel do pouso bruto do evento ate agregados de negocio reutilizaveis com ownership em cada etapa."
+      "body": "## O que este caso prova\n\nEste repositório conecta partes que normalmente são discutidas em separado. Infraestrutura não aparece isolada do analytics: o Terraform define a base AWS, o S3 recebe os arquivos brutos e os notebooks Databricks transformam esses arquivos em outputs Delta silver e gold que um time consumidor poderia reutilizar.\n\n## Por que a arquitetura é crível\n\nO caso mantém o caminho medallion inspecionável. Você consegue apontar para a estratégia de buckets raw, para o simulador de eventos, para o notebook de limpeza silver e para o notebook de agregação gold. Isso deixa a história de plataforma concreta em vez de aspiracional.\n\n## Tradeoffs que precisam ficar claros\n\nO repo usa eventos simulados e execução por notebook porque o objetivo é portabilidade e clareza. Em produção, a próxima camada seria definição de jobs, segredos mais fortes, asserções de qualidade e separação de ambientes. O ponto importante é que a divisão entre storage, compute e camadas governadas já está visível.\n\n## Takeaway prático\n\nEm conversas de modernização, este caso ajuda a explicar que lakehouse não é apenas Spark mais cloud. É um caminho repetível do pouso bruto do evento até agregados de negócio reutilizáveis com ownership em cada etapa."
     }
   }
 }

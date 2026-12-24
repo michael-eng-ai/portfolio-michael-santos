@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { ArticlesExplorer } from "@/components/articles-explorer";
 import { StructuredData } from "@/components/structured-data";
 import { TrackedLink } from "@/components/tracked-link";
-import { getArticles } from "@/lib/content";
+import { getArticles } from "@/lib/site-content";
 import {
   buildBreadcrumbJsonLd,
   buildItemListJsonLd,
@@ -92,20 +92,20 @@ export default async function ArticlesPage({
       <div className="mx-auto max-w-7xl">
         <div className="mb-16 border-l-[6px] border-[var(--primary)] pl-10">
           <h1 className="text-4xl font-extrabold uppercase tracking-tight text-gray-900 md:text-5xl">
-            {copy(locale, "The Intelligence Feed", "Feed de Inteligencia")}
+            {copy(locale, "The Intelligence Feed", "Feed de Inteligência")}
           </h1>
           <p className="mt-3 text-xs font-bold uppercase tracking-[0.3em] text-gray-500">
             {copy(
               locale,
               "Executive intelligence on growth, digital leverage, and modern platforms",
-              "Inteligencia executiva sobre crescimento, alavancagem digital e plataformas modernas",
+              "Inteligência executiva sobre crescimento, alavancagem digital e plataformas modernas",
             )}
           </p>
           <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-gray-500">
             {copy(
               locale,
               "These insights translate technology shifts into strategic language for leaders focused on expansion, efficiency, and stronger decisions.",
-              "Esses insights traduzem mudancas de tecnologia em linguagem estrategica para liderancas focadas em expansao, eficiencia e decisoes melhores.",
+              "Esses insights traduzem mudanças de tecnologia em linguagem estratégica para lideranças focadas em expansão, eficiência e decisões melhores.",
             )}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
@@ -123,7 +123,7 @@ export default async function ArticlesPage({
               eventParams={{ location: "articles_index", target: "projects", locale }}
               className="inline-flex items-center justify-center rounded-full border border-gray-300 px-6 py-3 text-sm font-bold text-gray-900 transition hover:border-gray-400 hover:bg-gray-50"
             >
-              {copy(locale, "See implementation proof", "Ver prova de implementacao")}
+              {copy(locale, "See implementation proof", "Ver prova de implementação")}
             </TrackedLink>
           </div>
         </div>

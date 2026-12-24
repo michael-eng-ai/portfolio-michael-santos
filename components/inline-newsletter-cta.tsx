@@ -15,12 +15,12 @@ export function InlineNewsletterCta({ locale, source }: InlineNewsletterCtaProps
         title={copy(
           locale,
           "Want the next signal before it hits your backlog?",
-          "Quer o proximo sinal antes de ele virar backlog?",
+          "Quer o próximo sinal antes de ele virar backlog?",
         )}
         description={copy(
           locale,
           "One short weekly note: market pressure, delivery pattern, and a proof link you can reuse.",
-          "Uma nota semanal curta: pressao de mercado, padrao de entrega e um link de prova que voce pode reutilizar.",
+          "Uma nota semanal curta: pressão de mercado, padrão de entrega e um link de prova que você pode reutilizar.",
         )}
       />
     </div>

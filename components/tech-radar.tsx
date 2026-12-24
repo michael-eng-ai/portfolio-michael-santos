@@ -231,7 +231,7 @@ export function TechRadar({ locale }: { locale: Locale }) {
               />
               <span className="font-medium">{radarRings[ring].label[locale]}</span>
               <span className="text-zinc-500">
-                {ring === "adopt" && (locale === "pt" ? "- Usar em producao" : "- Use in production")}
+                {ring === "adopt" && (locale === "pt" ? "- Usar em produção" : "- Use in production")}
                 {ring === "trial" && (locale === "pt" ? "- Testar em projetos" : "- Try in projects")}
                 {ring === "assess" && (locale === "pt" ? "- Pesquisar e avaliar" : "- Research and evaluate")}
                 {ring === "hold" && (locale === "pt" ? "- Evitar para novos" : "- Avoid for new projects")}
@@ -240,8 +240,8 @@ export function TechRadar({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className="mt-2 flex gap-4 text-xs text-zinc-500">
-          <span>{"\u2191"} {locale === "pt" ? "Subiu desde ultima atualizacao" : "Moved up since last update"}</span>
-          <span>{"\u2193"} {locale === "pt" ? "Desceu desde ultima atualizacao" : "Moved down since last update"}</span>
+          <span>{"\u2191"} {locale === "pt" ? "Subiu desde última atualização" : "Moved up since last update"}</span>
+          <span>{"\u2193"} {locale === "pt" ? "Desceu desde última atualização" : "Moved down since last update"}</span>
         </div>
       </div>
     </div>
