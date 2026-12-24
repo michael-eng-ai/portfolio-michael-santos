@@ -281,31 +281,33 @@ export default async function NewsDetailPage({
         </article>
 
         <aside className="space-y-6">
-          <section className="section-card rounded-2xl p-5 sm:p-6">
-            <h2 className="text-xl font-semibold text-gray-900">
-              {copy(locale, "Connected business cases", "Casos conectados")}
-            </h2>
-            <div className="mt-4 space-y-3 text-sm">
-              {relatedProjects.map((project) => (
-                <TrackedLink
-                  key={project.slug}
-                  href={localePath(locale, `/projects/${project.slug}`)}
-                  eventName="related_content_click"
-                  eventParams={{
-                    source_type: "news",
-                    source_slug: item.slug,
-                    target_type: "project",
-                    target_slug: project.slug,
-                    locale,
-                    location: "news_sidebar",
-                  }}
-                  className="block text-[var(--primary)]"
-                >
-                  {project.locales[locale].title}
-                </TrackedLink>
-              ))}
-            </div>
-          </section>
+          {relatedProjects.length > 0 && (
+            <section className="section-card rounded-2xl p-5 sm:p-6">
+              <h2 className="text-xl font-semibold text-gray-900">
+                {copy(locale, "Connected business cases", "Casos conectados")}
+              </h2>
+              <div className="mt-4 space-y-3 text-sm">
+                {relatedProjects.map((project) => (
+                  <TrackedLink
+                    key={project.slug}
+                    href={localePath(locale, `/projects/${project.slug}`)}
+                    eventName="related_content_click"
+                    eventParams={{
+                      source_type: "news",
+                      source_slug: item.slug,
+                      target_type: "project",
+                      target_slug: project.slug,
+                      locale,
+                      location: "news_sidebar",
+                    }}
+                    className="block text-[var(--primary)]"
+                  >
+                    {project.locales[locale].title}
+                  </TrackedLink>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="section-card rounded-2xl p-5 sm:p-6">
             <h2 className="text-xl font-semibold text-gray-900">
