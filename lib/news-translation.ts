@@ -6,11 +6,17 @@ type NewsText = Pick<NewsReference, "slug" | "sourceName" | "locales">;
 export type NewsTranslation = { title: string; summary: string };
 
 /**
- * One run calls the model at most MAX_BATCHES times and never retries, so a
- * bad day costs no more than a full one.
+ * Spending limits. One run translates at most MAX_BATCHES batches, each with a
+ * short answer budget, and never repeats a batch. Four runs a day stay under
+ * US$1 a month even if every answer used the full budget on both models.
  */
-export const BATCH_SIZE = 10;
-export const MAX_BATCHES = 3;
+export const BATCH_SIZE = 6;
+export const MAX_BATCHES = 2;
+export const ANSWER_TOKENS = 900;
+
+/** The low-cost Gemini models. The second one takes over when the first is retired (May 7, 2027). */
+export const TRANSLATION_MODEL = "gemini-3.1-flash-lite";
+export const TRANSLATION_FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
 /** News still shown in English on the Portuguese pages. */
 export function needsTranslation(item: NewsText): boolean {

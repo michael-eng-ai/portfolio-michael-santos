@@ -5,8 +5,11 @@ import { getRequiredWriteDatabaseEnvKeys, listActiveNewsRows, updateNewsRowBySlu
 import { generateText } from "@/lib/llm-text";
 import { isDailyTrendBriefingSlug } from "@/lib/news-retention";
 import {
+  ANSWER_TOKENS,
   BATCH_SIZE,
   MAX_BATCHES,
+  TRANSLATION_FALLBACK_MODEL,
+  TRANSLATION_MODEL,
   buildTranslationPrompt,
   needsTranslation,
   parseTranslations,
@@ -33,11 +36,15 @@ const TRANSLATION_SCHEMA: Schema = {
 };
 
 async function main(): Promise<void> {
-  const missing = [...getRequiredWriteDatabaseEnvKeys(), "GROQ_API_KEY"].filter((key) => !process.env[key]);
+  const missing = [...getRequiredWriteDatabaseEnvKeys(), "GEMINI_API_KEY"].filter((key) => !process.env[key]);
   if (missing.length > 0) {
     console.warn(`Skipping news translation; missing env vars: ${missing.join(", ")}`);
     return;
   }
+
+  // This process only: the site default is a model that costs ten times more.
+  process.env.GEMINI_MODEL = TRANSLATION_MODEL;
+  process.env.GEMINI_FALLBACK_MODEL = TRANSLATION_FALLBACK_MODEL;
 
   const pending = (await listActiveNewsRows())
     .map((row) => ({
@@ -51,15 +58,15 @@ async function main(): Promise<void> {
   let translated = 0;
   for (const batch of chunkArray(pending, BATCH_SIZE)) {
     try {
-      // Pinned provider: without it, a Groq failure would fall back to a more expensive model.
-      const { text } = await generateText({
+      // Pinned provider: without it, a failure would move on to a more expensive one.
+      const { text, model } = await generateText({
         prompt: buildTranslationPrompt(batch),
-        maxTokens: 2200,
-        temperature: 0.2,
-        provider: "groq",
+        maxTokens: ANSWER_TOKENS,
+        provider: "gemini",
         responseSchema: TRANSLATION_SCHEMA,
       });
       const translations = parseTranslations(text, batch);
+      console.log(`${model}: ${translations.size}/${batch.length} translated`);
 
       for (const item of batch) {
         const translation = translations.get(item.slug);
