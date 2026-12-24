@@ -20,6 +20,7 @@ import {
   sanitizeNewsReference,
   writeNewsSnapshot,
 } from "@/lib/news-utils";
+import { NO_EXCERPT_ENDING } from "@/lib/news-original";
 import { keepTranslation } from "@/lib/news-translation";
 import { chunkArray, fetchWithTimeout, toErrorMessage, withRetry } from "@/lib/runtime";
 
@@ -116,7 +117,7 @@ function buildEnglishSummary(source: FeedSource, excerpt: string) {
 
 function buildPortugueseFallbackSummary(source: FeedSource) {
   return toMetaDescription(
-    `Publicação de ${source.sourceName} sobre ${source.topic.pt}. Leia o texto completo na fonte original.`,
+    `Publicação de ${source.sourceName} sobre ${source.topic.pt}. ${NO_EXCERPT_ENDING}`,
   );
 }
 

@@ -7,13 +7,13 @@ import {
   parseTranslations,
 } from "@/lib/news-translation";
 
-function news(slug: string, pt: string, en = `Title ${slug}`) {
+function news(slug: string, pt: string, en = `Title ${slug}`, ptSummary = pt === en ? `Summary ${slug}` : "Resumo") {
   return {
     slug,
     sourceName: "InfoQ",
     locales: {
       en: { title: en, summary: `Summary ${slug}`, whyItMatters: "W" },
-      pt: { title: pt, summary: "Resumo", whyItMatters: "P" },
+      pt: { title: pt, summary: ptSummary, whyItMatters: "P" },
     },
   };
 }
@@ -22,6 +22,9 @@ function run() {
   assert.ok(needsTranslation(news("a", "Title a")));
   assert.ok(needsTranslation(news("a", "InfoQ avança em arquitetura")));
   assert.ok(!needsTranslation(news("a", "Título a")));
+  // A headline that is the same in both languages is not sent again.
+  assert.ok(!needsTranslation(news("a", "Title a", "Title a", "Resumo traduzido")));
+  assert.ok(needsTranslation(news("a", "Title a", "Title a", "Publicação. Leia o texto completo na fonte original.")));
 
   const items = [news("a", "Title a"), news("b", "Title b")];
   const prompt = buildTranslationPrompt(items);

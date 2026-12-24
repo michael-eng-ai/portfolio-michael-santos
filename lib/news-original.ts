@@ -41,7 +41,17 @@ export function withOriginalText<T extends NewsText>(item: T): T {
   };
 }
 
-/** True when a Portuguese page shows this news in the language it was published in. */
-export function isUntranslated({ locales }: Pick<NewsReference, "locales">, locale: Locale) {
-  return locale === "pt" && locales.pt.title === locales.en.title;
+/** Ends the sentence that stands in for a feed item with no excerpt. */
+export const NO_EXCERPT_ENDING = "Leia o texto completo na fonte original.";
+
+/**
+ * True when a Portuguese page shows this news in the language it was published in.
+ * A headline made of names can be the same in both languages, so the summary decides.
+ */
+export function isUntranslated({ locales: { en, pt } }: Pick<NewsReference, "locales">, locale: Locale) {
+  return (
+    locale === "pt" &&
+    pt.title === en.title &&
+    (pt.summary === en.summary || pt.summary.endsWith(NO_EXCERPT_ENDING))
+  );
 }

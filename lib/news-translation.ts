@@ -1,5 +1,5 @@
 import type { NewsReference } from "@/lib/content";
-import { hasTemplateTitle } from "@/lib/news-original";
+import { hasTemplateTitle, isUntranslated } from "@/lib/news-original";
 
 type Locales = NewsReference["locales"];
 type NewsText = Pick<NewsReference, "slug" | "sourceName" | "locales">;
@@ -20,7 +20,7 @@ export const TRANSLATION_FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
 /** News still shown in English on the Portuguese pages. */
 export function needsTranslation(item: NewsText): boolean {
-  return item.locales.pt.title === item.locales.en.title || hasTemplateTitle(item);
+  return isUntranslated(item, "pt") || hasTemplateTitle(item);
 }
 
 export function buildTranslationPrompt(items: NewsText[]): string {
