@@ -37,12 +37,15 @@ export function EditorialCover({
 }: EditorialCoverProps) {
   const config = variantConfig[variant];
   const Icon = config.icon;
+  const illustration = imageUrl && !coverHasOwnText(imageUrl) ? imageUrl : undefined;
 
   return (
-    <div className={`editorial-cover ${config.className}`}>
-      {imageUrl && !coverHasOwnText(imageUrl) ? (
+    <div
+      className={`editorial-cover ${config.className}${illustration ? " editorial-cover--illustrated" : ""}`}
+    >
+      {illustration ? (
         <Image
-          src={imageUrl}
+          src={illustration}
           alt={title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
