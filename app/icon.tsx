@@ -26,7 +26,7 @@ export default function Icon() {
           letterSpacing: "-0.08em",
         }}
       >
-        MS
+        DI
       </div>
     ),
     size,

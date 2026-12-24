@@ -1,32 +1,39 @@
-import { Locale, copy, localePath, siteConfig } from "@/lib/site";
+"use client";
+
+import { usePathname } from "next/navigation";
+
 import { LocaleToggle } from "@/components/locale-toggle";
 import { MobileNav } from "@/components/mobile-nav";
 import { TrackedLink } from "@/components/tracked-link";
+import { companyConfig } from "@/lib/company";
+import { companyNavItems, profileNavItems } from "@/lib/navigation";
+import { Locale, copy, isProfilePath, localePath, siteConfig } from "@/lib/site";
 
 type HeaderProps = {
   locale: Locale;
 };
 
 export function Header({ locale }: HeaderProps) {
-  const navItems = [
-    { href: localePath(locale, "/projects"), label: copy(locale, "Success Stories", "Casos"), target: "projects" },
-    { href: localePath(locale, "/articles"), label: copy(locale, "Insights", "Insights"), target: "articles" },
-    { href: localePath(locale, "/news"), label: copy(locale, "News", "Noticias"), target: "news" },
-    { href: localePath(locale, "/radar"), label: copy(locale, "Radar", "Radar"), target: "radar" },
-    { href: localePath(locale, "/resume"), label: copy(locale, "Resume", "Currículo"), target: "resume" },
-    { href: localePath(locale, "/contact"), label: copy(locale, "Contact", "Contato"), target: "contact" },
-  ];
+  const inProfile = isProfilePath(usePathname());
+  const navItems = inProfile ? profileNavItems(locale) : companyNavItems(locale);
 
   return (
     <header className="fixed top-0 z-50 w-full border-b border-gray-200/50 bg-white/80 backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <TrackedLink
-          href={localePath(locale)}
+          href={localePath(locale, inProfile ? "/michael" : "/")}
           eventName="navigation_click"
-          eventParams={{ location: "header", target: "home", locale }}
-          className="text-xl font-black uppercase tracking-tighter text-gray-900"
+          eventParams={{ location: "header", target: inProfile ? "profile" : "home", locale }}
+          className="text-lg font-black uppercase tracking-tighter text-gray-900 sm:text-xl"
         >
-          {siteConfig.name}
+          {inProfile ? (
+            siteConfig.name
+          ) : (
+            <>
+              {companyConfig.shortName}
+              <span className="hidden text-[var(--primary)] sm:inline"> Insights</span>
+            </>
+          )}
         </TrackedLink>
 
         <nav className="hidden items-center gap-7 xl:gap-10 lg:flex">
@@ -45,14 +52,25 @@ export function Header({ locale }: HeaderProps) {
 
         <div className="flex items-center gap-4">
           <LocaleToggle locale={locale} />
-          <TrackedLink
-            href={localePath(locale, "/newsletter")}
-            eventName="navigation_click"
-            eventParams={{ location: "header", target: "newsletter", locale }}
-            className="brand-button-primary hidden px-6 py-2.5 text-sm font-bold tracking-tight sm:inline-flex"
-          >
-            {copy(locale, "Newsletter", "Newsletter")}
-          </TrackedLink>
+          {inProfile ? (
+            <TrackedLink
+              href={localePath(locale)}
+              eventName="navigation_click"
+              eventParams={{ location: "header", target: "home", locale }}
+              className="brand-button-secondary hidden px-5 py-2.5 text-sm font-bold tracking-tight sm:inline-flex"
+            >
+              {copy(locale, "Datasanti website", "Site da Datasanti")}
+            </TrackedLink>
+          ) : (
+            <TrackedLink
+              href={localePath(locale, "/contact")}
+              eventName="navigation_click"
+              eventParams={{ location: "header", target: "contact", locale }}
+              className="brand-button-primary hidden px-6 py-2.5 text-sm font-bold tracking-tight sm:inline-flex"
+            >
+              {copy(locale, "Contact us", "Fale conosco")}
+            </TrackedLink>
+          )}
           <MobileNav locale={locale} />
         </div>
       </div>

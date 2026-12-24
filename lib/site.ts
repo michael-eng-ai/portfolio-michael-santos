@@ -27,13 +27,14 @@ export const siteConfig = {
   description:
     "Turning raw data into real-time decisions. Data pipelines, lakehouse architectures, and AI infrastructure that drive business growth.",
   url: "https://michael.business",
-  location: "Fortaleza, Brazil",
+  location: "João Pessoa, Brazil",
   email: "eng.michaelbarbosa@hotmail.com",
   linkedinUrl: "https://www.linkedin.com/in/michael-bs/",
   githubUrl: "https://github.com/michael-eng-ai",
   xUrl: "https://x.com/michael_ai_4o",
   twitterHandle: "@michael_ai_4o",
   defaultSocialImage: "/opengraph-image",
+  profileSocialImage: "/profile-card.png",
   keywords: [
     "data engineering",
     "artificial intelligence",
@@ -74,7 +75,27 @@ export function copy(locale: Locale, en: string, pt: string) {
 
 export function localePath(locale: Locale, path = "") {
   const normalized = path.startsWith("/") ? path : `/${path}`;
+
+  // "/#services" is a section of the home page: /pt#services, not /pt/#services.
+  if (normalized.startsWith("/#")) {
+    return `/${locale}${normalized.slice(1)}`;
+  }
+
   return `/${locale}${normalized === "/" ? "" : normalized}`;
+}
+
+/**
+ * Sections that belong to Michael's personal area. Their URLs did not move when
+ * the company took over the home page, because LinkedIn posts, X posts, article
+ * bodies and the résumé link to them.
+ */
+export const profileSections = ["michael", "projects", "resume"] as const;
+
+export function isProfilePath(pathname: string) {
+  const segments = pathname.split("/").filter(Boolean);
+  const section = isLocale(segments[0] ?? "") ? segments[1] : segments[0];
+
+  return (profileSections as readonly string[]).includes(section ?? "");
 }
 
 export function resolveRequestLocale(input: {
