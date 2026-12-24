@@ -4,7 +4,7 @@ set -euo pipefail
 # OCI Worker Deploy Script
 # Usage: ENABLE_TIMERS=1 ./ops/oci/deploy-to-vm.sh
 
-OCI_HOST="${OCI_HOST:-137.131.210.212}"
+OCI_HOST="${OCI_HOST:-analytics.michael.business}"
 OCI_USER="${OCI_USER:-opc}"
 OCI_SSH_KEY="${OCI_SSH_KEY:-$HOME/.ssh/oci_michael_worker}"
 SSH_OPTS="-i $OCI_SSH_KEY -o StrictHostKeyChecking=no -o ConnectTimeout=10"
