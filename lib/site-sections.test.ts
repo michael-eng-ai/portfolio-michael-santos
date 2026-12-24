@@ -35,7 +35,7 @@ function run() {
   const sections = collectPostedSections();
   assert.ok(sections.has("articles"), "expected article links in the social drafts");
 
-  for (const section of [...sections, "news", "resume", "contact", "michael"]) {
+  for (const section of [...sections, "news", "contact", "michael"]) {
     assert.ok(
       existsSync(path.join("app/[locale]", section, "page.tsx")),
       `posts link to /${section}, but app/[locale]/${section}/page.tsx is missing`,
@@ -47,12 +47,20 @@ function run() {
   }
 
   for (const locale of locales) {
-    for (const personal of ["/michael", "/projects", "/projects/demo", "/resume", "/resume/pt"]) {
+    for (const personal of ["/michael", "/projects", "/projects/demo"]) {
       assert.equal(isProfilePath(localePath(locale, personal)), true, personal);
     }
     for (const company of ["", "/articles", "/articles/demo", "/news", "/radar", "/contact", "/newsletter"]) {
       assert.equal(isProfilePath(localePath(locale, company)), false, company);
     }
+  }
+
+  // The CV was removed. Its old addresses, PDF included, must lead to LinkedIn.
+  assert.equal(existsSync("public/resume"), false);
+  const nextConfig = readFileSync("next.config.mjs", "utf8");
+  assert.ok(nextConfig.includes(`LINKEDIN_PROFILE_URL = "${siteConfig.linkedinUrl}"`));
+  for (const source of ["/resume/:path*", "/:locale(en|pt)/resume/:path*"]) {
+    assert.match(nextConfig, new RegExp(`source: "${source.replace(/[/()|*]/g, "\\$&")}",\\s+destination: LINKEDIN_PROFILE_URL`));
   }
 
   console.log("site sections: ok");

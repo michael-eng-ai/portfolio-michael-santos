@@ -38,13 +38,3 @@ Make the most important projects and articles easier to remember, easier to shar
 Priority assets should use local brand visuals whenever possible.
 
 The goal is to look authored, not generic.
-
-## Resume Conversion Rule
-
-Resume traffic is high intent.
-
-Default the user to:
-
-- HTML view for better reading
-- print to PDF when needed
-- markdown only as backup source

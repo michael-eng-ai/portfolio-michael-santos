@@ -3,7 +3,7 @@ import { Locale, copy } from "@/lib/site";
 /**
  * Datasanti Insights is the organization behind michael.business.
  * `siteConfig` in lib/site.ts still describes Michael, who signs the articles
- * and owns the /michael, /projects and /resume pages.
+ * and owns the /michael and /projects pages.
  */
 export const companyConfig = {
   name: "Datasanti Insights",

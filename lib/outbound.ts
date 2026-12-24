@@ -5,7 +5,6 @@ export type LinkKind =
   | "github"
   | "x"
   | "email"
-  | "resume_file"
   | "internal_file"
   | "external_other"
   | "internal";
@@ -14,7 +13,7 @@ const SITE_HOSTS = new Set(["michael.business", "www.michael.business"]);
 
 /**
  * Describes where a link goes without leaking the full URL or query string,
- * so GA4 can group outbound/CV clicks by `link_kind` and `link_domain`.
+ * so GA4 can group outbound clicks by `link_kind` and `link_domain`.
  */
 export function describeLink(href: string, pathname: string) {
   const { locale, pageType } = resolveAnalyticsContext(pathname);
@@ -37,7 +36,7 @@ export function describeLink(href: string, pathname: string) {
 
   let kind: LinkKind;
   if (isInternal) {
-    kind = fileMatch ? (url.pathname.startsWith("/resume/") ? "resume_file" : "internal_file") : "internal";
+    kind = fileMatch ? "internal_file" : "internal";
   } else if (host.endsWith("linkedin.com")) {
     kind = "linkedin";
   } else if (host.endsWith("github.com")) {

@@ -33,7 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     buildEntry("/radar", new Date(), "weekly", 0.8)(locale),
     buildEntry("/newsletter", new Date(), "monthly", 0.7)(locale),
     buildEntry("/michael", new Date(), "monthly", 0.7)(locale),
-    buildEntry("/resume", new Date(), "monthly", 0.6)(locale),
     buildEntry("/contact", new Date(), "monthly", 0.6)(locale),
   ]);
 

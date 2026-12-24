@@ -94,8 +94,8 @@ export default async function ContactPage({
         <p className="mt-10 text-base leading-7 text-gray-600">
           {copy(
             locale,
-            `Looking for ${siteConfig.name}'s résumé or personal projects?`,
-            `Procura o currículo ou os projetos pessoais de ${siteConfig.name}?`,
+            `Looking for ${siteConfig.name}'s personal projects?`,
+            `Procura os projetos pessoais de ${siteConfig.name}?`,
           )}{" "}
           <TrackedLink
             href={localePath(locale, "/michael")}

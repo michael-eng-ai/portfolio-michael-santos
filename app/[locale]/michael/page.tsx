@@ -1,12 +1,11 @@
 import { notFound } from "next/navigation";
-import { ArrowRight, Download, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Linkedin, Mail } from "lucide-react";
 
 import { TrackedExternalLink } from "@/components/tracked-external-link";
 import { TrackedLink } from "@/components/tracked-link";
 import { clampText, editorialLimits } from "@/lib/editorial";
 import { getProjects } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo";
-import { getDefaultResumeDocument, getResumePdfPath } from "@/lib/resume";
 import { Locale, copy, isLocale, localePath, siteConfig } from "@/lib/site";
 
 export const revalidate = 600;
@@ -33,8 +32,8 @@ export async function generateMetadata({
     ),
     description: copy(
       locale,
-      "Senior data engineer working with lakehouse, batch, CDC and streaming on AWS, Azure and GCP. Résumé and open-source projects.",
-      "Engenheiro de dados sênior com lakehouse, batch, CDC e streaming na AWS, Azure e GCP. Currículo e projetos de código aberto.",
+      "Senior data engineer working with lakehouse, batch, CDC and streaming on AWS, Azure and GCP. Experience and open-source projects.",
+      "Engenheiro de dados sênior com lakehouse, batch, CDC e streaming na AWS, Azure e GCP. Experiência e projetos de código aberto.",
     ),
     path: "/michael",
     imageUrl: siteConfig.profileSocialImage,
@@ -63,7 +62,6 @@ export default async function ProfilePage({
   }
 
   const locale = rawLocale as Locale;
-  const resumePdfPath = getResumePdfPath(getDefaultResumeDocument(locale));
   const projects = await getProjects();
   const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
 
@@ -101,23 +99,12 @@ export default async function ProfilePage({
             </ul>
             <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
               <TrackedExternalLink
-                href={resumePdfPath}
-                target="_blank"
-                rel="noopener"
-                eventName="resume_view_click"
-                eventParams={{ location: "profile_hero", target: "pdf", cta_id: "profile_hero_resume", locale }}
-                className="brand-button-primary inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-bold sm:text-lg"
-              >
-                <Download aria-hidden="true" size={18} />
-                {copy(locale, "Résumé (PDF)", "Currículo (PDF)")}
-              </TrackedExternalLink>
-              <TrackedExternalLink
                 href={siteConfig.linkedinUrl}
                 target="_blank"
                 rel="noopener"
                 eventName="contact_click"
                 eventParams={{ channel: "linkedin", location: "profile_hero", cta_id: "profile_hero_linkedin", locale }}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-gray-300 bg-white px-8 py-4 text-base font-bold text-gray-900 transition hover:border-gray-400 hover:bg-gray-50 sm:text-lg"
+                className="brand-button-primary inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-bold sm:text-lg"
               >
                 <Linkedin aria-hidden="true" size={18} />
                 LinkedIn

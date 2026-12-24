@@ -19,13 +19,13 @@ Make the site easier to enter, easier to explore, and easier to revisit.
 michael.business has two areas under one domain:
 
 - **Company (Datasanti Insights):** `/`, `/articles`, `/news`, `/radar`, `/newsletter`, `/contact`
-- **Michael's personal area:** `/michael`, `/projects`, `/resume`
+- **Michael's personal area:** `/michael`, `/projects`
 
 `isProfilePath` in `lib/site.ts` decides which header is shown. Company facts (legal name, CNPJ, e-mail) live in `lib/company.ts`. Menus live in `lib/navigation.ts`.
 
 ### URLs that must not move
 
-LinkedIn and X posts, article bodies and the résumé link to `/articles/*`, `/news/*`, `/projects/*` and `/resume`. The automation builds those links from `siteConfig.url` and `localePath`. If a section ever moves, add a permanent redirect. `lib/site-sections.test.ts` checks that every section used in a post still exists.
+LinkedIn and X posts and article bodies link to `/articles/*`, `/news/*` and `/projects/*`. The CV left the site in December 2026: `/resume` and its files redirect to LinkedIn in `next.config.mjs`. The automation builds those links from `siteConfig.url` and `localePath`. If a section ever moves, add a permanent redirect. `lib/site-sections.test.ts` checks that every section used in a post still exists.
 
 ## Home Page Content Order
 

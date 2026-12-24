@@ -1,3 +1,5 @@
+const LINKEDIN_PROFILE_URL = "https://www.linkedin.com/in/michael-bs/";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -11,6 +13,18 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The CV left the site in December 2026; Michael's LinkedIn replaces it.
+      // Temporary redirects, so browsers do not keep them if a CV ever returns.
+      {
+        source: "/resume/:path*",
+        destination: LINKEDIN_PROFILE_URL,
+        permanent: false,
+      },
+      {
+        source: "/:locale(en|pt)/resume/:path*",
+        destination: LINKEDIN_PROFILE_URL,
+        permanent: false,
+      },
       // May 2026 TechCrunch item used buildStableNewsSlug (path seed + sha1).
       // It aged out of the active news window, so the old LinkedIn URL 404s.
       {
