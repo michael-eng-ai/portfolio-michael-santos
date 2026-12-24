@@ -58,3 +58,13 @@ export function isGenericSvgCover(imageUrl?: string | null): boolean {
 
   return imageUrl.toLowerCase().endsWith(".svg");
 }
+
+/**
+ * Drawn covers (.svg) and the fallback cards in public/images/articles/*.png
+ * carry their own English title. They are made for link previews: behind a page
+ * title, the two texts overlap. The illustrations (.jpg and the daily briefing
+ * images) have no text.
+ */
+export function coverHasOwnText(imageUrl: string): boolean {
+  return /\.svg(\?|$)/i.test(imageUrl) || /\/images\/articles\/[^/?]+\.png(\?|$)/i.test(imageUrl);
+}

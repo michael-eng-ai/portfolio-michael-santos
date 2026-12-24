@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { BriefcaseBusiness, Newspaper, Sparkles } from "lucide-react";
 
+import { coverHasOwnText } from "@/lib/article-covers";
+
 type EditorialCoverProps = {
   variant: "insight" | "news" | "case";
   eyebrow: string;
@@ -38,7 +40,7 @@ export function EditorialCover({
 
   return (
     <div className={`editorial-cover ${config.className}`}>
-      {imageUrl ? (
+      {imageUrl && !coverHasOwnText(imageUrl) ? (
         <Image
           src={imageUrl}
           alt={title}

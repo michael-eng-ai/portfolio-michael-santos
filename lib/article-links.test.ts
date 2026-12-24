@@ -21,6 +21,11 @@ function run() {
   assert.equal(pt("[x](/projects/unknown)"), "[x](/pt/projects)");
   assert.equal(pt("[x](/articles?tag=dbt)"), "[x](/pt/articles?tag=dbt)");
 
+  const github = "https://github.com/michael-eng-ai/p-1";
+  assert.equal(pt("[x](https://github.com/michael-business/p-1)"), `[x](${github})`);
+  assert.equal(pt("[x](https://github.com/michaelbusiness/p-1)"), `[x](${github})`);
+  assert.equal(pt("[x](https://github.com/michael/business-p-1)"), `[x](${github})`);
+
   // Already localized, external and code stay the same.
   for (const same of [
     "[x](/en/projects/p-1)",
@@ -38,6 +43,7 @@ function run() {
     for (const locale of ["en", "pt"] as const) {
       const shown = localizeArticleLinks(article.locales[locale].body, locale, known);
       assert.ok(!/\]\((?:https:\/\/michael\.business)?\/(?:articles|news|projects)\b/.test(shown), `${slug} (${locale})`);
+      assert.ok(!/github\.com\/(?:michael-business|michaelbusiness|michael)\//.test(shown), `${slug} (${locale})`);
       for (const [, section, target] of shown.matchAll(/\]\(\/(?:en|pt)\/(articles|projects)\/([a-z0-9-]+)/g)) {
         assert.ok(known[section as "articles" | "projects"].has(target), `${slug} (${locale}): ${target}`);
         links += 1;
