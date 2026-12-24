@@ -13,6 +13,7 @@ import { StructuredData } from "@/components/structured-data";
 import { TopicCluster } from "@/components/topic-cluster";
 import { TrackedLink } from "@/components/tracked-link";
 import { getTopicClusterRecommendations } from "@/lib/content-recommendations";
+import { localizeArticleLinks } from "@/lib/article-links";
 import { clampText, editorialLimits } from "@/lib/editorial";
 import { getLinkedinDrafts, getProjects } from "@/lib/content";
 import { getArticleBySlug, getArticles, getNewsReferences } from "@/lib/site-content";
@@ -249,7 +250,11 @@ export default async function ArticleDetailPage({
               ))}
             </div>
             {(() => {
-              const sections = content.body.split(/\n(?=## )/);
+              const body = localizeArticleLinks(content.body, locale, {
+                articles: new Set(articles.map((entry) => entry.slug)),
+                projects: new Set(projects.map((entry) => entry.slug)),
+              });
+              const sections = body.split(/\n(?=## )/);
               const midIndex = Math.max(1, Math.min(sections.length - 1, Math.ceil(sections.length / 2)));
               const before = sections.slice(0, midIndex).join("\n");
               const after = sections.slice(midIndex).join("\n");
