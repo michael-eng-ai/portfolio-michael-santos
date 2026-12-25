@@ -45,6 +45,18 @@ function run() {
   assert.equal(keepTranslation(synced, news("a", "InfoQ avança em arquitetura").locales).pt.title, "Title a");
   assert.equal(keepTranslation(synced, null).pt.title, "Title a");
 
+  // "Open-weight" is not open source: a stored mix-up is translated again, and a new one is refused.
+  const openWeight = "Claude boosted an open-weight AI agent";
+  const wrong = news("a", "Claude melhorou um agente de IA de código aberto", openWeight);
+  assert.ok(needsTranslation(wrong));
+  assert.equal(keepTranslation(news("a", openWeight, openWeight), wrong.locales).pt.title, openWeight);
+  assert.ok(!needsTranslation(news("a", "Claude melhorou um agente de IA de pesos abertos", openWeight)));
+  assert.ok(!needsTranslation(news("a", "Um agente de código aberto", "An open-source agent")));
+  assert.ok(!needsTranslation(news("a", "Pesos abertos ou código aberto?", "Open-weight or open source?")));
+  const answer = (title: string) => JSON.stringify({ items: [{ n: 1, title, summary: "Resumo" }] });
+  assert.equal(parseTranslations(answer("Um agente de código aberto"), [wrong]).size, 0);
+  assert.equal(parseTranslations(answer("Um agente de pesos abertos"), [wrong]).size, 1);
+
   console.log("news-translation.test.ts: all assertions passed");
 }
 
