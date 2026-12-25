@@ -57,6 +57,16 @@ function run() {
   assert.equal(parseTranslations(answer("Um agente de código aberto"), [wrong]).size, 0);
   assert.equal(parseTranslations(answer("Um agente de pesos abertos"), [wrong]).size, 1);
 
+  // A video shot is not a screen capture. The mix-up can be in the summary alone.
+  const shot = news("s", "Um agente que edita vídeos", "An agent that edits videos");
+  shot.locales.en.summary = "Plain files as memory and a shot review page.";
+  shot.locales.pt.summary = "Arquivos simples como memória e uma página de revisão de captura.";
+  assert.ok(needsTranslation(shot));
+  shot.locales.pt.summary = "Arquivos simples como memória e uma página de revisão de cenas.";
+  assert.ok(!needsTranslation(shot));
+  assert.ok(!needsTranslation(news("a", "Captura de tela com IA", "Screenshot tools with AI")));
+  assert.ok(!needsTranslation(news("a", "Captura de dados em um exemplo", "One-shot data capture")));
+
   console.log("news-translation.test.ts: all assertions passed");
 }
 
