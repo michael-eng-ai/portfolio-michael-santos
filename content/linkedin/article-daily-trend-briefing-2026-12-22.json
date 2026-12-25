@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-22",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-22",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.963Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-22.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-22?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-22&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-22?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-22&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "Managed connectors, lakehouse interoperability and AI gateways are making it cheaper to add paths into enterprise data.",
+      "body": "The engineering challenge is preserving correctness, authorization and traceability as more systems gain independent ways to read and act on that data.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Conectores gerenciados, interoperabilidade entre lakehouses e gateways de IA estão reduzindo o custo de abrir novos caminhos de acesso aos dados corporativos.",
+      "body": "O desafio de engenharia é preservar a consistência dos dados, as regras de autorização e a rastreabilidade à medida que mais sistemas passam a consultar esses dados e executar ações por conta própria.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

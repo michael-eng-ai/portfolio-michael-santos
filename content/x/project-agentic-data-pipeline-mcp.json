@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "agentic-data-pipeline-mcp",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:52.748Z",
+  "generatedAt": "2026-12-25T11:07:14.229Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -21,7 +21,7 @@
     },
     "pt": {
       "posts": [
-        "Um pipeline de dados de proxima geracao onde agentes Claude conectados via Model Context Protocol detectam autonomamente mudanca…\n\nhttps://michael.business/pt/projects/agentic-data-pipeline-mcp?utm_source=x&utm_medium=social&utm_campaign=agentic-data-pipeline-mcp&utm_content=pt",
+        "Um pipeline de dados de próxima geração onde agentes Claude conectados via Model Context Protocol detectam autonomamente mudança…\n\nhttps://michael.business/pt/projects/agentic-data-pipeline-mcp?utm_source=x&utm_medium=social&utm_campaign=agentic-data-pipeline-mcp&utm_content=pt",
         "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/agentic-data-pipeline-mcp"
       ]
     }

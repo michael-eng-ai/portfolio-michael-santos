@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "kafka-debezium-dbt",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:52.744Z",
+  "generatedAt": "2026-12-25T11:07:14.187Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -21,7 +21,7 @@
     },
     "pt": {
       "posts": [
-        "Um stack de CDC executavel que captura mudancas do WAL do PostgreSQL com Debezium, normaliza eventos em Python e publica camadas bronze, silve…\n\nhttps://michael.business/pt/projects/kafka-debezium-dbt?utm_source=x&utm_medium=social&utm_campaign=kafka-debezium-dbt&utm_content=pt",
+        "Um stack de CDC executável que captura mudanças do WAL do PostgreSQL com Debezium, normaliza eventos em Python e publica camadas bronze, silve…\n\nhttps://michael.business/pt/projects/kafka-debezium-dbt?utm_source=x&utm_medium=social&utm_campaign=kafka-debezium-dbt&utm_content=pt",
         "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/kafka-debezium-dbt"
       ]
     }

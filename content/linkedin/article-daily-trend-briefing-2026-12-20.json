@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-20",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-20",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.964Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-20.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-20?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-20&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-20?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-20&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "AI agents are moving from diagnosing pipeline failures to proposing and executing repairs.",
+      "body": "As enterprise connectivity expands, the critical engineering decision is where to enforce data contracts and limit the scope of automated changes.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Os agentes de IA estão passando do diagnóstico de falhas à proposta e à execução de correções em pipelines.",
+      "body": "Com a expansão da conectividade entre sistemas corporativos, a decisão central de engenharia é onde validar os contratos de dados e impor limites às mudanças automatizadas.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

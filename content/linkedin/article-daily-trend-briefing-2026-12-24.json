@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-24",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-24",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.962Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-24.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-24?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-24&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-24?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-24&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "As AI agents move from finding datasets to repairing pipelines, catalog quality and write permissions become production reliability concerns.",
+      "body": "The platform needs to distinguish data an agent can discover from data it can safely change.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "À medida que agentes de IA passam da busca por dados ao reparo de pipelines, a qualidade do catálogo e as permissões de escrita ganham peso na confiabilidade da produção.",
+      "body": "A plataforma precisa distinguir os dados que um agente pode encontrar daqueles que ele pode alterar com segurança.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

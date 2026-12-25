@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-21",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-21",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.963Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-21.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-21?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-21&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-21?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-21&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "AI agents are taking on pipeline repairs just as lakehouse architectures give more engines access to shared tables.",
+      "body": "The critical design decision is which repairs an agent can publish and what evidence the platform must verify first.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Agentes de IA começam a corrigir pipelines enquanto a arquitetura lakehouse amplia o acesso de diferentes motores às mesmas tabelas.",
+      "body": "A decisão central é definir quais correções um agente pode publicar e o que a plataforma precisa verificar antes de autorizá-las.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

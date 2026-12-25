@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-17",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-17",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.968Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-17.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-17?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-17&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-17?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-17&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "As lakehouses feed applications and AI alongside analytics, more data moves into serving systems that enforce permissions independently.",
+      "body": "Teams need to treat access revocation, freshness and downstream lineage as properties of the serving contract.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "À medida que os lakehouses passam a atender aplicações e IA além das cargas analíticas, mais dados chegam a sistemas com controles de acesso próprios.",
+      "body": "As equipes precisam incorporar ao contrato de consumo os prazos de revogação de acesso e de atualização, além da rastreabilidade dos dados derivados.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

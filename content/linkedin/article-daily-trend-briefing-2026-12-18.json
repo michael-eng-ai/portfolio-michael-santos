@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-18",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-18",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.966Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-18.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-18?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-18&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-18?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-18&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "Multimodal lakehouses and AI agents are bringing sensitive source data closer to automated production decisions.",
+      "body": "Data platforms need enforceable controls over which artifacts agents can read and which changes they can deploy.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Lakehouses multimodais e agentes de IA estão aproximando dados sensíveis de origem das decisões automatizadas em produção.",
+      "body": "As plataformas de dados precisam controlar de forma efetiva quais artefatos os agentes podem consultar e quais alterações podem colocar em produção.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}
