@@ -154,6 +154,7 @@ async function main(): Promise<void> {
     },
   );
 
+  console.log(`Curated via ${result.provider} (${result.model})`);
   const keptSlugs = parseCurationResponse(result.text);
   const validKeptSlugs = keptSlugs.filter((slug) =>
     todayNews.some((item) => item.slug === slug),

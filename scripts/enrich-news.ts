@@ -170,7 +170,7 @@ async function main(): Promise<void> {
         },
       );
 
-      console.log(`ENRICHED: ${news.slug} (en: ${analysis.en.length} chars, pt: ${analysis.pt.length} chars)`);
+      console.log(`ENRICHED via ${result.provider} (${result.model}): ${news.slug} (en: ${analysis.en.length} chars, pt: ${analysis.pt.length} chars)`);
       enriched += 1;
     } catch (enrichError: unknown) {
       const message = toErrorMessage(enrichError);

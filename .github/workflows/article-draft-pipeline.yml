@@ -23,9 +23,9 @@ jobs:
       - name: Check configuration
         id: config
         run: |
-          if [ -z "${{ secrets.KIMI_API_KEY }}" ] && [ -z "${{ secrets.GEMINI_API_KEY }}" ] && [ -z "${{ secrets.GROQ_API_KEY }}" ]; then
+          if [ -z "${{ secrets.OPENAI_API_KEY }}" ] && [ -z "${{ secrets.GEMINI_API_KEY }}" ] && [ -z "${{ secrets.GROQ_API_KEY }}" ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "No LLM API key configured (KIMI_API_KEY, GEMINI_API_KEY, GROQ_API_KEY). Skipping article draft pipeline."
+            echo "No LLM API key configured (OPENAI_API_KEY, GEMINI_API_KEY, GROQ_API_KEY). Skipping article draft pipeline."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
@@ -53,16 +53,15 @@ jobs:
         if: steps.config.outputs.ready == 'true'
         run: pnpm content:generate:article
         env:
-          KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
-          KIMI_BASE_URL: ${{ vars.KIMI_BASE_URL }}
-          KIMI_MODEL: ${{ vars.KIMI_MODEL }}
+          # OpenAI, then Gemini, then Groq.
+          LLM_PROVIDER: openai
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-6.1-terra
+          OPENAI_FALLBACK_MODEL: gpt-6-luna
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_BASE_URL: ${{ vars.GEMINI_BASE_URL }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_FALLBACK_MODEL: gemini-3.1-flash-lite
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_BASE_URL: ${{ vars.GROQ_BASE_URL }}
-          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
-          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DATABASE_SSL: ${{ secrets.DATABASE_SSL }}
 
@@ -127,4 +126,4 @@ jobs:
 
       - name: No automation run
         if: steps.config.outputs.ready != 'true'
-        run: echo "Article draft pipeline skipped because no KIMI_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY is configured."
+        run: echo "Article draft pipeline skipped because no OPENAI_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY is configured."

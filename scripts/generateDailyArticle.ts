@@ -1,31 +1,17 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-import { GoogleGenAI, Type } from "@google/genai";
+import { Type, type Schema } from "@google/genai";
 import { jsonrepair } from "jsonrepair";
-import OpenAI from "openai";
 
 import { unescapeLiteralMarkdownNewlines } from "@/lib/article-body";
 import { getNewsReferences, getProjects, getArticles } from "@/lib/content";
 import { generateCoverImage } from "@/lib/image-gen";
 import { generateLocalCoverImage } from "@/lib/local-cover";
-import {
-  groqCompletionOptions,
-  groqFinalContent,
-  groqModelsToTry,
-  isLlmUnavailableError,
-  isModelNotFoundError,
-} from "@/lib/llm-text";
+import { generateText, isLlmUnavailableError } from "@/lib/llm-text";
 import { toErrorMessage, withRetry } from "@/lib/runtime";
 
-const DEFAULT_KIMI_BASE_URL = "https://api.moonshot.ai/v1";
-const DEFAULT_KIMI_MODEL = "kimi-k2-turbo-preview";
-const KIMI_REQUEST_TIMEOUT_MS = 10 * 60 * 1000;
-const DEFAULT_GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai";
-const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
-const GEMINI_REQUEST_TIMEOUT_MS = 10 * 60 * 1000;
-const KIMI_MAX_TOKENS = 16384;
-const GEMINI_MAX_TOKENS = 16384;
+const ARTICLE_MAX_TOKENS = 16384;
 
 // How many times to regenerate when the produced title duplicates or closely
 // paraphrases an already-published article. Above this, fail loudly instead of
@@ -55,55 +41,31 @@ type ArticlePayload = {
   bodyPt: string;
 };
 
-type Provider = "kimi" | "gemini" | "groq";
-
-const DEFAULT_GROQ_BASE_URL = "https://api.groq.com/openai/v1";
-
 const SYSTEM_PROMPT =
   "You write precise bilingual content for a data engineering portfolio site. Avoid hype. Keep it useful for recruiters and engineering managers. Respond with valid JSON only.";
 
-function resolveProvider(): Provider {
-  const explicit = process.env.LLM_PROVIDER?.toLowerCase();
-  if (
-    explicit === "kimi" ||
-    explicit === "gemini" ||
-    explicit === "groq"
-  ) {
-    return explicit;
-  }
-  if (explicit === "anthropic") {
-    throw new Error("Unsupported LLM_PROVIDER. Set LLM_PROVIDER=kimi, gemini, or groq.");
-  }
-  if (process.env.KIMI_API_KEY) {
-    return "kimi";
-  }
-  if (process.env.GEMINI_API_KEY) {
-    return "gemini";
-  }
-  if (process.env.GROQ_API_KEY) {
-    return "groq";
-  }
-  throw new Error(
-    "No LLM provider configured. Set KIMI_API_KEY, GEMINI_API_KEY, or GROQ_API_KEY.",
-  );
-}
-
-function hasProviderKey(provider: Provider): boolean {
-  switch (provider) {
-    case "kimi":
-      return Boolean(process.env.KIMI_API_KEY);
-    case "gemini":
-      return Boolean(process.env.GEMINI_API_KEY);
-    case "groq":
-      return Boolean(process.env.GROQ_API_KEY);
-  }
-}
-
-function getProviderPlan(primary: Provider): Provider[] {
-  const fallbackOrder: Provider[] = ["groq", "gemini", "kimi"];
-  return [primary, ...fallbackOrder.filter((provider) => provider !== primary)]
-    .filter((provider) => hasProviderKey(provider));
-}
+const stringField: Schema = { type: Type.STRING };
+const stringArrayField: Schema = { type: Type.ARRAY, items: { type: Type.STRING } };
+const ARTICLE_FIELDS: Record<keyof ArticlePayload, Schema> = {
+  titleEn: stringField,
+  titlePt: stringField,
+  excerptEn: stringField,
+  excerptPt: stringField,
+  categoryEn: stringField,
+  categoryPt: stringField,
+  tags: stringArrayField,
+  readingMinutes: { type: Type.INTEGER },
+  relatedProjectSlugs: stringArrayField,
+  relatedNewsSlugs: stringArrayField,
+  bodyEn: stringField,
+  bodyPt: stringField,
+};
+const ARTICLE_SCHEMA: Schema = {
+  type: Type.OBJECT,
+  properties: ARTICLE_FIELDS,
+  required: Object.keys(ARTICLE_FIELDS),
+  propertyOrdering: Object.keys(ARTICLE_FIELDS),
+};
 
 function slugify(value: string) {
   return value
@@ -160,18 +122,27 @@ function getJsonCandidates(raw: string): string[] {
   return [...new Set(candidates.map((candidate) => candidate.trim()))];
 }
 
+function completePayload(value: unknown): ArticlePayload {
+  const payload = (value ?? {}) as Record<string, unknown>;
+  const missing = Object.keys(ARTICLE_FIELDS).filter((field) => !payload[field]);
+  if (missing.length > 0) {
+    throw new Error(`missing ${missing.join(", ")}`);
+  }
+  return payload as ArticlePayload;
+}
+
 function parseArticlePayload(rawText: string): ArticlePayload {
   const errors: string[] = [];
 
   for (const candidate of getJsonCandidates(rawText)) {
     try {
-      return JSON.parse(candidate) as ArticlePayload;
+      return completePayload(JSON.parse(candidate));
     } catch (parseError) {
       errors.push(`JSON.parse: ${(parseError as Error).message}`);
     }
 
     try {
-      return JSON.parse(jsonrepair(candidate)) as ArticlePayload;
+      return completePayload(JSON.parse(jsonrepair(candidate)));
     } catch (repairError) {
       errors.push(`jsonrepair: ${(repairError as Error).message}`);
     }
@@ -357,205 +328,52 @@ The article should connect a real market theme to one or more GitHub projects. R
 `;
 }
 
-async function generateWithKimi(prompt: string): Promise<string> {
-  const client = new OpenAI({
-    apiKey: process.env.KIMI_API_KEY,
-    baseURL: process.env.KIMI_BASE_URL || DEFAULT_KIMI_BASE_URL,
-    timeout: KIMI_REQUEST_TIMEOUT_MS,
-  });
-
-  const completion = await client.chat.completions.create({
-    model: process.env.KIMI_MODEL || DEFAULT_KIMI_MODEL,
-    max_tokens: KIMI_MAX_TOKENS,
-    temperature: 1,
-    response_format: { type: "json_object" },
-    messages: [
-      { role: "system", content: SYSTEM_PROMPT },
-      { role: "user", content: prompt },
-    ],
-  });
-
-  const content = completion.choices[0]?.message?.content;
-  if (!content) {
-    throw new Error("Kimi response did not contain text content.");
-  }
-  return content;
-}
-
-async function generateWithGemini(prompt: string): Promise<string> {
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  const stringField = { type: Type.STRING };
-  const stringArrayField = { type: Type.ARRAY, items: { type: Type.STRING } };
-
-  const response = await ai.models.generateContent({
-    model: process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
-    contents: prompt,
-    config: {
-      systemInstruction: SYSTEM_PROMPT,
-      temperature: 1,
-      maxOutputTokens: GEMINI_MAX_TOKENS,
-      responseMimeType: "application/json",
-      responseSchema: {
-        type: Type.OBJECT,
-        properties: {
-          titleEn: stringField,
-          titlePt: stringField,
-          excerptEn: stringField,
-          excerptPt: stringField,
-          categoryEn: stringField,
-          categoryPt: stringField,
-          tags: stringArrayField,
-          readingMinutes: { type: Type.INTEGER },
-          relatedProjectSlugs: stringArrayField,
-          relatedNewsSlugs: stringArrayField,
-          bodyEn: stringField,
-          bodyPt: stringField,
-        },
-        required: [
-          "titleEn",
-          "titlePt",
-          "excerptEn",
-          "excerptPt",
-          "categoryEn",
-          "categoryPt",
-          "tags",
-          "readingMinutes",
-          "relatedProjectSlugs",
-          "relatedNewsSlugs",
-          "bodyEn",
-          "bodyPt",
-        ],
-        propertyOrdering: [
-          "titleEn",
-          "titlePt",
-          "excerptEn",
-          "excerptPt",
-          "categoryEn",
-          "categoryPt",
-          "tags",
-          "readingMinutes",
-          "relatedProjectSlugs",
-          "relatedNewsSlugs",
-          "bodyEn",
-          "bodyPt",
-        ],
+/** OpenAI, then Gemini, then Groq, as generateText orders them. */
+async function generatePayload(prompt: string): Promise<ArticlePayload> {
+  return withRetry(
+    async () => {
+      const { text, provider, model } = await generateText({
+        prompt,
+        systemInstruction: SYSTEM_PROMPT,
+        maxTokens: ARTICLE_MAX_TOKENS,
+        temperature: 1,
+        responseSchema: ARTICLE_SCHEMA,
+      });
+      const payload = parseArticlePayload(text);
+      console.log(`Generated article via ${provider} (${model})`);
+      return payload;
+    },
+    {
+      attempts: 3,
+      delayMs: 8_000,
+      shouldRetry: (error) => {
+        const msg = toErrorMessage(error).toLowerCase();
+        return (
+          msg.includes("503") ||
+          msg.includes("unavailable") ||
+          msg.includes("overloaded") ||
+          msg.includes("rate") ||
+          msg.includes("timeout") ||
+          msg.includes("high demand") ||
+          msg.includes("529") ||
+          msg.includes("unable to parse article json payload")
+        );
+      },
+      onRetry: (error, attempt, nextDelayMs) => {
+        console.warn(
+          `Article generation attempt ${attempt} failed (${toErrorMessage(error)}); retrying in ${nextDelayMs}ms`,
+        );
       },
     },
-  });
-
-  const text = response.text;
-  if (!text) {
-    throw new Error("Gemini response did not contain text content.");
-  }
-  return text;
-}
-
-async function generateWithGroq(prompt: string): Promise<string> {
-  const client = new OpenAI({
-    apiKey: process.env.GROQ_API_KEY,
-    baseURL: process.env.GROQ_BASE_URL || DEFAULT_GROQ_BASE_URL,
-  });
-
-  const models = groqModelsToTry();
-  let lastError: unknown;
-
-  for (let index = 0; index < models.length; index += 1) {
-    const model = models[index];
-    try {
-      const completion = await client.chat.completions.create({
-        model,
-        ...groqCompletionOptions(model, KIMI_MAX_TOKENS),
-        temperature: 1,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: prompt },
-        ],
-      });
-
-      const content = groqFinalContent(completion.choices[0]?.message);
-      if (!content) {
-        throw new Error("Groq response did not contain text content.");
-      }
-      return content;
-    } catch (error) {
-      lastError = error;
-      const nextModel = models[index + 1];
-      if (nextModel && isModelNotFoundError(error)) {
-        console.warn(`Groq model ${model} returned 404; trying ${nextModel}.`);
-        continue;
-      }
-      throw error;
-    }
-  }
-
-  throw lastError instanceof Error ? lastError : new Error("Groq request failed.");
-}
-
-async function generatePayload(prompt: string, providerPlan: Provider[]): Promise<ArticlePayload> {
-  const generate = (targetProvider: Provider): Promise<string> => {
-    switch (targetProvider) {
-      case "kimi":
-        return generateWithKimi(prompt);
-      case "gemini":
-        return generateWithGemini(prompt);
-      case "groq":
-        return generateWithGroq(prompt);
-    }
-  };
-
-  const providerErrors: string[] = [];
-
-  for (const targetProvider of providerPlan) {
-    console.log(`Generating article via provider=${targetProvider}`);
-
-    try {
-      return await withRetry(
-        async () => parseArticlePayload(await generate(targetProvider)),
-        {
-          attempts: 3,
-          delayMs: 8_000,
-          shouldRetry: (error) => {
-            const msg = toErrorMessage(error).toLowerCase();
-            return (
-              msg.includes("503") ||
-              msg.includes("unavailable") ||
-              msg.includes("overloaded") ||
-              msg.includes("rate") ||
-              msg.includes("timeout") ||
-              msg.includes("high demand") ||
-              msg.includes("529") ||
-              msg.includes("unable to parse article json payload")
-            );
-          },
-          onRetry: (error, attempt, nextDelayMs) => {
-            console.warn(
-              `Article generation attempt ${attempt} failed for provider=${targetProvider} (${toErrorMessage(error)}); retrying in ${nextDelayMs}ms`,
-            );
-          },
-        },
-      );
-    } catch (error) {
-      providerErrors.push(`${targetProvider}: ${toErrorMessage(error)}`);
-      console.warn(`Provider ${targetProvider} failed; trying next configured provider if available.`);
-    }
-  }
-
-  throw new Error(`Article generation failed for all configured providers. ${providerErrors.join(" | ")}`);
+  );
 }
 
 async function main() {
-  const provider = resolveProvider();
   const [projects, news, recentArticles] = await Promise.all([
     getProjects(),
     getNewsReferences(),
     getArticles(),
   ]);
-
-  const providerPlan = getProviderPlan(provider);
-  if (providerPlan.length === 0) {
-    throw new Error(`Provider ${provider} was selected but its API key is not configured.`);
-  }
 
   const existingTitles = recentArticles.map((article) => article.locales.en.title);
   const existingSlugs = new Set(recentArticles.map((article) => article.slug));
@@ -569,7 +387,7 @@ async function main() {
 
   for (let attempt = 1; attempt <= MAX_NOVELTY_ATTEMPTS; attempt += 1) {
     const prompt = buildPrompt(projects, news, recentArticles, avoidTitles);
-    const candidate = await generatePayload(prompt, providerPlan);
+    const candidate = await generatePayload(prompt);
     const candidateSlug = slugify(candidate.titleEn);
     const similarTo = findSimilarTitle(candidate.titleEn, existingTitles);
 

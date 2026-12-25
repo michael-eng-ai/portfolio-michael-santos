@@ -64,7 +64,12 @@ allowed_keys = {
     "SUPABASE_SERVICE_ROLE_KEY",
     "INDEXNOW_KEY",
     "LLM_PROVIDER",
+    "OPENAI_API_KEY",
+    "OPENAI_MODEL",
+    "OPENAI_FALLBACK_MODEL",
     "GEMINI_API_KEY",
+    "GEMINI_MODEL",
+    "GEMINI_FALLBACK_MODEL",
     "GROQ_API_KEY",
     "GROQ_BASE_URL",
     "X_API_KEY",
@@ -97,11 +102,20 @@ for path in inputs:
         elif key not in merged:
             merged[key] = value
 
+# OpenAI, then Gemini, then Groq, with the low-cost models: the worker writes short replies.
 if not merged.get("LLM_PROVIDER"):
-    if merged.get("GROQ_API_KEY"):
-        merged["LLM_PROVIDER"] = "groq"
-    elif merged.get("GEMINI_API_KEY"):
-        merged["LLM_PROVIDER"] = "gemini"
+    for provider in ("openai", "gemini", "groq"):
+        if merged.get(f"{provider.upper()}_API_KEY"):
+            merged["LLM_PROVIDER"] = provider
+            break
+
+for key, model in {
+    "OPENAI_MODEL": "gpt-6-luna",
+    "OPENAI_FALLBACK_MODEL": "gpt-6.1-terra",
+    "GEMINI_MODEL": "gemini-3.1-flash-lite",
+    "GEMINI_FALLBACK_MODEL": "gemini-3.5-flash-lite",
+}.items():
+    merged[key] = merged.get(key) or model
 
 output.write_text("\n".join(f"{key}={value}" for key, value in merged.items()) + "\n")
 non_empty = sorted(key for key, value in merged.items() if value)
