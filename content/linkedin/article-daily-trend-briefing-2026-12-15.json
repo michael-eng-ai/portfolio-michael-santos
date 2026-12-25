@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-15",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-15",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.969Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-15.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-15?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-15&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-15?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-15&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "Real-time lakehouses are shortening the interval between a source event and an autonomous decision.",
+      "body": "Data teams need to enforce freshness, authorization and business semantics at the interface agents consume, before faster execution amplifies mistakes.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Os lakehouses em tempo real estão encurtando o intervalo entre um evento na origem e uma decisão autônoma.",
+      "body": "As equipes de dados precisam garantir atualização, autorização e consistência das regras de negócio na interface que os agentes consomem, antes que a velocidade de execução amplifique os erros.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

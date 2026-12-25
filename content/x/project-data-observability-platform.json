@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "data-observability-platform",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:52.749Z",
+  "generatedAt": "2026-12-25T11:07:14.234Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -21,7 +21,7 @@
     },
     "pt": {
       "posts": [
-        "Uma plataforma open-source de observabilidade que monitora freshness, anomalias de volume, mudancas de schema e saude de pip…\n\nhttps://michael.business/pt/projects/data-observability-platform?utm_source=x&utm_medium=social&utm_campaign=data-observability-platform&utm_content=pt",
+        "Uma plataforma open-source de observabilidade que monitora freshness, anomalias de volume, mudanças de schema e saúde de pip…\n\nhttps://michael.business/pt/projects/data-observability-platform?utm_source=x&utm_medium=social&utm_campaign=data-observability-platform&utm_content=pt",
         "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/data-observability-platform"
       ]
     }

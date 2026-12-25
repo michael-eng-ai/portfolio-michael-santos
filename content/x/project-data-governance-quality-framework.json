@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "data-governance-quality-framework",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:52.747Z",
+  "generatedAt": "2026-12-25T11:07:14.212Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -21,7 +21,7 @@
     },
     "pt": {
       "posts": [
-        "Um framework production-grade que embute validacao de qualidade, contratos de dados e checks de governanca em ca…\n\nhttps://michael.business/pt/projects/data-governance-quality-framework?utm_source=x&utm_medium=social&utm_campaign=data-governance-quality-framework&utm_content=pt",
+        "Um framework production-grade que embute validação de qualidade, contratos de dados e checks de governança em ca…\n\nhttps://michael.business/pt/projects/data-governance-quality-framework?utm_source=x&utm_medium=social&utm_campaign=data-governance-quality-framework&utm_content=pt",
         "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/data-governance-quality-framework"
       ]
     }

@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-19",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-19",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.965Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-19.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-19?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-19&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-19?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-19&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "Data platforms are expanding connectivity and model-serving capabilities faster than they can establish reliable contracts between systems.",
+      "body": "The engineering priority is shifting toward catalog semantics, reproducible datasets and measurable freshness across analytics and AI workloads.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "As plataformas de dados ampliam a conectividade e a capacidade de servir modelos mais rápido do que conseguem estabelecer contratos confiáveis entre sistemas.",
+      "body": "A prioridade de engenharia passa a ser a semântica dos catálogos, a reprodutibilidade dos conjuntos de dados e o controle do frescor dos dados para analytics e IA.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

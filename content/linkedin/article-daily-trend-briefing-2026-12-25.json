@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-25",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-25",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.960Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-25.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-25?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-25&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-25?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-25&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "AI agents are making data discovery cheaper while exposing how little a catalog can guarantee about correctness or authorized use.",
+      "body": "Data platforms need an enforceable query interface that connects semantic definitions, execution policies and evaluations.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Os agentes de IA estão reduzindo o custo de encontrar dados e expondo os limites do catálogo como garantia de qualidade e de uso autorizado.",
+      "body": "As plataformas precisam de uma interface de consulta que aplique regras de execução, respeite definições semânticas e permita avaliar os resultados.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

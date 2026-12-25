@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-23",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-23",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.962Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-23.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-23?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-23&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-23?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-23&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "Spark is making temporal joins and archive ingestion easier just as AI agents are expanding the number of paths into enterprise data.",
+      "body": "Platform teams need to preserve two distinct guarantees across those paths: what was known at a given time and what a caller is authorized to see now.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "O Spark simplifica as junções temporais e a ingestão de arquivos compactados enquanto agentes de IA multiplicam as formas de acesso aos dados corporativos.",
+      "body": "A plataforma precisa preservar duas garantias distintas em cada uma delas: o que se sabia em determinado momento e o que o usuário pode consultar agora.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

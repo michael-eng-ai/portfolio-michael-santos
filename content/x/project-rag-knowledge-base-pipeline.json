@@ -3,7 +3,7 @@
   "sourceType": "project",
   "sourceSlug": "rag-knowledge-base-pipeline",
   "status": "draft",
-  "generatedAt": "2026-11-26T11:35:52.748Z",
+  "generatedAt": "2026-12-25T11:07:14.224Z",
   "publishedUrl": null,
   "mediaPath": null,
   "mediaSource": "none",
@@ -21,7 +21,7 @@
     },
     "pt": {
       "posts": [
-        "Um pipeline de geracao aumentada por recuperacao que ingere documentos corporativos, fragmenta e embede no pgvector, e serve…\n\nhttps://michael.business/pt/projects/rag-knowledge-base-pipeline?utm_source=x&utm_medium=social&utm_campaign=rag-knowledge-base-pipeline&utm_content=pt",
+        "Um pipeline de geração aumentada por recuperação que ingere documentos corporativos, fragmenta e embede no pgvector, e serve…\n\nhttps://michael.business/pt/projects/rag-knowledge-base-pipeline?utm_source=x&utm_medium=social&utm_campaign=rag-knowledge-base-pipeline&utm_content=pt",
         "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/rag-knowledge-base-pipeline"
       ]
     }

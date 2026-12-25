@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-14",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-14",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:07:12.970Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-14.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-14?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-14&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-14?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-14&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "Moving AI agents into production turns analytical data quality failures into operational risks.",
+      "body": "Data platforms need enforceable freshness requirements, identity-aware access controls and enough execution history to reconstruct automated decisions.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "A entrada de agentes de IA em produção transforma problemas de qualidade dos dados analíticos em riscos operacionais.",
+      "body": "As plataformas precisam impor limites de defasagem, controlar o acesso conforme a identidade do usuário e preservar o histórico necessário para reconstituir decisões automatizadas.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}
