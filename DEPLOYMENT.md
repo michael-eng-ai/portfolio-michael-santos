@@ -114,7 +114,7 @@ The full active `news` table is read by the home page and every news/article/pro
 
 ### AI article draft generation
 - `.github/workflows/article-draft-pipeline.yml` runs on weekdays and manual dispatch
-- It requires `OPENAI_API_KEY`
+- It uses OpenAI, then Gemini, then Groq, and needs at least one of those keys
 - It creates a bilingual article draft in `content/articles`
 - It refreshes LinkedIn and X draft assets so distribution stays aligned with the site
 - It opens a pull request instead of publishing directly, which keeps editorial review available

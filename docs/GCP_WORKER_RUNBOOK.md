@@ -67,7 +67,7 @@ O deploy tenta montar `/etc/michael-business/worker.env` a partir de:
 3. `.env.worker.local`
 4. `EXTRA_ENV_FILE`, se informado
 
-Na VM OCI do bot, o worker deve rodar como `DATABASE_PROVIDER=postgres` e usar apenas Gemini ou Groq para tarefas com LLM. Os passos opcionais de enrichment e social ficam em modo skip quando `GEMINI_API_KEY`/`GROQ_API_KEY`, `X_*` ou `LINKEDIN_*` nao estiverem presentes.
+Na VM OCI do bot, o worker deve rodar como `DATABASE_PROVIDER=postgres` e usar OpenAI, depois Gemini e, por último, Groq nas tarefas com LLM. Os passos opcionais de enrichment e social ficam em modo skip quando `OPENAI_API_KEY`/`GEMINI_API_KEY`/`GROQ_API_KEY`, `X_*` ou `LINKEDIN_*` nao estiverem presentes.
 
 As variaveis replicadas para a VM sao intencionalmente restritas a:
 
@@ -83,7 +83,12 @@ As variaveis replicadas para a VM sao intencionalmente restritas a:
 - `POSTGRES_PORT`
 - `INDEXNOW_KEY`
 - `LLM_PROVIDER`
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL`
+- `OPENAI_FALLBACK_MODEL`
 - `GEMINI_API_KEY`
+- `GEMINI_MODEL`
+- `GEMINI_FALLBACK_MODEL`
 - `GROQ_API_KEY`
 - `GROQ_BASE_URL`
 - `X_API_KEY`
@@ -132,7 +137,7 @@ Quando a VM assumir de vez os jobs horarios e diarios, pause os schedules equiva
 
 ## Transicao atual recomendada
 
-Enquanto `GEMINI_API_KEY`/`GROQ_API_KEY`, `X_*` e `LINKEDIN_*` ainda nao estiverem configurados na VM:
+Enquanto `OPENAI_API_KEY`/`GEMINI_API_KEY`/`GROQ_API_KEY`, `X_*` e `LINKEDIN_*` ainda nao estiverem configurados na VM:
 
 - a VM fica responsavel pelo `sync-news` horario
 - o GitHub Actions continua com enrichment e postagem social em [news-sync.yml](/Users/michaelsantos/Documents/GitHub/portfolio-michael-santos/.github/workflows/news-sync.yml)

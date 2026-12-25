@@ -134,7 +134,7 @@ sync-news.ts -----> PostgreSQL (upsert by source_url)
     |              IndexNow notification
     |
     v
-enrich-news.ts ---> Gemini / Groq generate editorial analysis
+enrich-news.ts ---> OpenAI / Gemini / Groq generate editorial analysis
     |                (150-200 words, EN + PT, max 5/run)
     |
     v
@@ -143,7 +143,7 @@ post-news-to-x.ts -> X API (max 3 tweets/run, uses editorial as body)
 
 **RSS Sources**: AWS Blog, Confluent, Snowflake, Google Cloud, Databricks, dbt, Anthropic, Hugging Face, InfoQ, The New Stack, Martin Fowler, Changelog, GitHub Blog, TechCrunch AI
 
-**Cost**: Gemini/Groq editorial is low cents per run; X API ~$0.01/tweet
+**Cost**: OpenAI/Gemini/Groq editorial is low cents per run; X API ~$0.01/tweet
 
 ### Daily Trend Briefing (daily)
 
@@ -157,7 +157,7 @@ Google News API (trend-keywords.json)
 Filter headlines (last 48h)
     |
     v
-Gemini / Groq synthesizes 2-3 key themes
+OpenAI / Gemini / Groq synthesizes 2-3 key themes
     (300-400 words, bilingual, data/business lens)
     |
     v
@@ -188,7 +188,7 @@ Opens PR for review (branch: chore/content-pipeline-updates)
 **Schedule**: Weekdays 11:30 UTC
 
 ```
-Kimi / Gemini / Groq -> bilingual article JSON
+OpenAI / Gemini / Groq -> bilingual article JSON
        -> Gemini cover image (JPG/PNG under public/images/articles/)
        -> regenerate LinkedIn/X drafts (hooks ≠ SEO title)
        -> soft cover gate (warn + skip auto-merge if cover missing while GEMINI_API_KEY is set)
@@ -222,7 +222,7 @@ Draft JSON -> /api/linkedin/publish or /api/x/publish
 X Mentions API -> filter (skip own, skip RTs)
     |
     v
-Gemini / Groq generates contextual reply (<280 chars)
+OpenAI / Gemini / Groq generates contextual reply (<280 chars)
     |
     v
 X API v2 reply (max 5/run, 30-90s delay between)
@@ -230,7 +230,7 @@ X API v2 reply (max 5/run, 30-90s delay between)
 LinkedIn Social Actions API -> fetch comments on recent posts (7d)
     |
     v
-Gemini / Groq generates professional reply (<500 chars)
+OpenAI / Gemini / Groq generates professional reply (<500 chars)
     |
     v
 LinkedIn API reply (max 3/run, 15-45s delay between)

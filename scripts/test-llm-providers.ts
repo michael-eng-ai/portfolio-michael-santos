@@ -3,8 +3,8 @@ import { toErrorMessage } from "@/lib/runtime";
 
 const PROVIDERS: LlmProvider[] = [
   ...(process.env.OPENAI_API_KEY?.trim() ? ["openai" as const] : []),
-  "groq",
   "gemini",
+  "groq",
 ];
 
 async function testProvider(provider: LlmProvider) {

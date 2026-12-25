@@ -76,6 +76,8 @@ jobs:
           if [ -z "${LLM_PROVIDER:-}" ]; then
             if [ -n "${OPENAI_API_KEY:-}" ]; then
               export LLM_PROVIDER=openai
+            elif [ -n "${GEMINI_API_KEY:-}" ]; then
+              export LLM_PROVIDER=gemini
             else
               export LLM_PROVIDER=groq
             fi
@@ -95,8 +97,7 @@ jobs:
           GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           # llama-3.3-70b-versatile and llama-3.1-8b-instant are enterprise-only and 404.
-          # OpenAI is used when OPENAI_API_KEY is set, then Gemini, then Groq.
-          # Otherwise Groq, then Gemini. Empty GEMINI_MODEL uses gemini-4-neon.
+          # OpenAI, then Gemini, then Groq. Empty GEMINI_MODEL uses gemini-4-neon.
           GROQ_MODEL: openai/gpt-oss-120b
           GROQ_FALLBACK_MODEL: openai/gpt-oss-20b
 

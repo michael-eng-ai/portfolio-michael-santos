@@ -1,6 +1,6 @@
 name: LLM Health Check
 
-# Manual-only: verifies each configured LLM provider (Gemini, Groq) is reachable
+# Manual-only: verifies each configured LLM provider (OpenAI, Gemini, Groq) is reachable
 # and returns a correct response. Reports model + latency per provider in the
 # job summary. No schedule, so it never sends recurring failure emails.
 on:

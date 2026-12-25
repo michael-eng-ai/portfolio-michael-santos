@@ -397,6 +397,9 @@ export function groqFinalContent(message: { content?: string | null } | null | u
 function isFallbackEligibleError(error: unknown): boolean {
   if (isModelNotFoundError(error)) return true;
 
+  const status = (error as { status?: unknown } | null | undefined)?.status;
+  if (typeof status === "number" && status >= 500) return true;
+
   const message = error instanceof Error
     ? `${error.name} ${error.message}`.toLowerCase()
     : String(error).toLowerCase();
@@ -409,6 +412,7 @@ function isFallbackEligibleError(error: unknown): boolean {
     message.includes("503") ||
     message.includes("rate limit") ||
     message.includes("quota") ||
+    message.includes("billing") ||
     message.includes("tokens per day") ||
     message.includes("overloaded") ||
     message.includes("timeout") ||

@@ -99,7 +99,7 @@ Do not omit any field. Do not wrap the JSON in markdown.`;
 /**
  * Model chain for one briefing run.
  * When OpenAI is selected: Astra, Sol, then Gemini, then Groq.
- * Groq stays first when it is the selected provider.
+ * Groq is last unless it is the selected provider.
  */
 export function resolveBriefingTargets(preferred: LlmProvider = resolveLlmProvider()): BriefingModelTarget[] {
   const openaiTargets: BriefingModelTarget[] = process.env.OPENAI_API_KEY?.trim()
@@ -116,9 +116,9 @@ export function resolveBriefingTargets(preferred: LlmProvider = resolveLlmProvid
     return [...openaiTargets, ...geminiTargets, ...groqTargets];
   }
   if (preferred === "gemini") {
-    return [...geminiTargets, ...groqTargets, ...openaiTargets];
+    return [...geminiTargets, ...openaiTargets, ...groqTargets];
   }
-  return [...groqTargets, ...geminiTargets, ...openaiTargets];
+  return [...groqTargets, ...openaiTargets, ...geminiTargets];
 }
 
 function transportFailureShouldRetry(error: unknown): boolean {
