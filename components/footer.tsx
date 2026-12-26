@@ -31,6 +31,7 @@ export function Footer({ locale }: FooterProps) {
   const companyItems: NavItem[] = [
     { href: localePath(locale, "/#services"), label: copy(locale, "What we do", "O que fazemos"), target: "services" },
     { href: localePath(locale, "/#work"), label: copy(locale, "AI projects", "Projetos de IA"), target: "work" },
+    { href: localePath(locale, "/products"), label: copy(locale, "Products", "Produtos"), target: "products" },
     { href: localePath(locale, "/#company"), label: copy(locale, "Company", "A empresa"), target: "company" },
     { href: localePath(locale, "/contact"), label: copy(locale, "Contact", "Contato"), target: "contact" },
   ];

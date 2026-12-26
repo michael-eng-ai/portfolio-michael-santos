@@ -44,7 +44,7 @@ export function MobileNav({ locale }: MobileNavProps) {
       ];
 
   const panel = open ? (
-    <div className="fixed inset-x-0 bottom-0 top-[80px] z-50 overflow-y-auto bg-white lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 top-[80px] z-50 overflow-y-auto bg-white xl:hidden">
       <nav id="mobile-navigation" className="container-shell flex flex-col gap-1 py-6">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
@@ -76,7 +76,7 @@ export function MobileNav({ locale }: MobileNavProps) {
   ) : null;
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         type="button"
         onClick={() => setOpen(!open)}
