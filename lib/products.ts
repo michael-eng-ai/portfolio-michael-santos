@@ -36,6 +36,8 @@ export const products: Product[] = [
     image: "/images/products/rules-that-stick-ebook.png",
     imageBackground: "#141414",
     priceUsd: 9,
+    // Sends each visitor to one of the two sales pages and counts the visit as coming from the site.
+    url: "https://rules-that-stick.vercel.app/go?src=site",
     locales: {
       en: {
         kind: "E-book or skills for Claude Code",
