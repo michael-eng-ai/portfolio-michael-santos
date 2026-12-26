@@ -36,7 +36,7 @@ export function Header({ locale }: HeaderProps) {
           )}
         </TrackedLink>
 
-        <nav className="hidden items-center gap-7 xl:gap-10 lg:flex">
+        <nav className="hidden items-center gap-8 xl:flex">
           {navItems.map((item) => (
             <TrackedLink
               key={item.href}
