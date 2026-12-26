@@ -42,11 +42,11 @@ export const products: Product[] = [
         summary:
           "Your AI agent reads the rule, agrees and breaks it anyway. Rules That Stick turns the few rules that matter into a check that runs before the agent acts.",
         includes: [
-          "E-book: eight short chapters in PDF, with every script as a separate file",
+          "E-book: 66 pages in PDF, with every script, a ready-made skill and an agent as separate files",
           "Skills: three, to sort your rules, check them and count which ones still break",
         ],
         needs:
-          "The two formats are sold separately, at the same price. The skills and three chapters of the e-book need Claude Code and Python 3.8 or later.",
+          "The two formats are sold separately, at the same price. The skills and the checks in the e-book need Claude Code and Python 3.8 or later; the checks also need Git. Eight of the 14 chapters work with any AI assistant.",
         notice: "Unofficial. Not made or endorsed by Anthropic, OpenAI, Google or GitHub.",
       },
       pt: {
@@ -54,11 +54,11 @@ export const products: Product[] = [
         summary:
           "O agente de IA lê a regra, concorda e quebra mesmo assim. O Rules That Stick transforma as poucas regras que importam em uma checagem que roda antes de o agente agir.",
         includes: [
-          "E-book: oito capítulos curtos em PDF, com cada programa em um arquivo separado",
+          "E-book: 66 páginas em PDF, com os programas, uma skill pronta e um agente em arquivos separados",
           "Skills: três, para organizar as regras, conferir e contar quais ainda são quebradas",
         ],
         needs:
-          "Os dois formatos são vendidos separadamente, pelo mesmo preço. As skills e três capítulos do e-book pedem o Claude Code e o Python 3.8 ou mais novo.",
+          "Os dois formatos são vendidos separadamente, pelo mesmo preço. As skills e as checagens do e-book pedem o Claude Code e o Python 3.8 ou mais novo; as checagens pedem também o Git. Oito dos 14 capítulos servem para qualquer assistente de IA.",
         notice: "Produto independente. Não é feito nem endossado por Anthropic, OpenAI, Google ou GitHub.",
       },
     },
