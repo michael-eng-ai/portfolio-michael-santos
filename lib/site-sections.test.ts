@@ -50,7 +50,7 @@ function run() {
     for (const personal of ["/michael", "/projects", "/projects/demo"]) {
       assert.equal(isProfilePath(localePath(locale, personal)), true, personal);
     }
-    for (const company of ["", "/articles", "/articles/demo", "/news", "/radar", "/contact", "/newsletter"]) {
+    for (const company of ["", "/articles", "/articles/demo", "/news", "/radar", "/products", "/contact", "/newsletter"]) {
       assert.equal(isProfilePath(localePath(locale, company)), false, company);
     }
   }
