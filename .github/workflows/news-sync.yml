@@ -72,16 +72,6 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Enrich news with editorial analysis
-        if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_NEWS_ENRICHMENT != 'true'
-        run: pnpm content:enrich:news
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          DATABASE_SSL: ${{ secrets.DATABASE_SSL }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-
       - name: Curate top news for today
         if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_NEWS_ENRICHMENT != 'true'
         run: pnpm content:curate:news
@@ -98,6 +88,17 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DATABASE_SSL: ${{ secrets.DATABASE_SSL }}
+
+      # After the curation and the clean-up, so only news that stay on the site are analysed.
+      - name: Enrich news with editorial analysis
+        if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_NEWS_ENRICHMENT != 'true'
+        run: pnpm content:enrich:news
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_SSL: ${{ secrets.DATABASE_SSL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
       - name: Post new news to X
         if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_X_POSTING != 'true'

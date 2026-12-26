@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-export const DAILY_TREND_BRIEFING_SLUG_RE = /^daily-trend-briefing-\d{4}-\d{2}-\d{2}$/;
+import { DAILY_TREND_BRIEFING_SLUG_RE } from "@/lib/news-delivery";
 
 export const LINKEDIN_NEWS_DELIVERY_PATH = path.join(
   process.cwd(),
