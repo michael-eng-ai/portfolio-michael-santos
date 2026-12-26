@@ -1,0 +1,27 @@
+{
+  "slug": "article-snowflake-materialized-view-refresh-cost-analysis-and-mitigation",
+  "sourceType": "article",
+  "sourceSlug": "snowflake-materialized-view-refresh-cost-analysis-and-mitigation",
+  "status": "draft",
+  "generatedAt": "2026-12-25T11:33:50.709Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/snowflake-materialized-view-refresh-cost-analysis-and-mitigation.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/snowflake-materialized-view-refresh-cost-analysis-and-mitigation?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-analysis-and-mitigation&utm_content=en",
+    "pt": "https://michael.business/pt/articles/snowflake-materialized-view-refresh-cost-analysis-and-mitigation?utm_source=linkedin&utm_medium=social&utm_campaign=snowflake-materialized-view-refresh-cost-analysis-and-mitigation&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/azure-snowflake-pipeline"
+  },
+  "locales": {
+    "en": {
+      "hook": "Discover how a runaway Snowflake materialized view refresh caused SLO breaches and $12k monthly overspend, then apply proven cost‑control steps.",
+      "body": "",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Descubra como a atualização descontrolada de materialized view no Snowflake gerou violação de SLO e gasto extra de US$12 mil mensais, e aprenda a controlar custos.",
+      "body": "",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
