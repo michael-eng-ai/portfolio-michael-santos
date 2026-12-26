@@ -13,6 +13,8 @@ export type Product = {
   name: string;
   /** 640 x 720 image in public/images/products. */
   image: string;
+  /** Background color of the image, so the whole image fits in any card size. */
+  imageBackground: string;
   locales: Record<Locale, ProductCopy>;
   /** Leave it out until the price is decided. */
   priceUsd?: number;
@@ -32,6 +34,7 @@ export const products: Product[] = [
     slug: "rules-that-stick",
     name: "Rules That Stick",
     image: "/images/products/rules-that-stick-ebook.png",
+    imageBackground: "#141414",
     priceUsd: 9,
     locales: {
       en: {
@@ -43,7 +46,7 @@ export const products: Product[] = [
           "Skills: three, to sort your rules, check them and count which ones still break",
         ],
         needs:
-          "The two formats are sold separately. The skills and three chapters of the e-book need Claude Code and Python 3.8 or later.",
+          "The two formats are sold separately, at the same price. The skills and three chapters of the e-book need Claude Code and Python 3.8 or later.",
         notice: "Unofficial. Not made or endorsed by Anthropic, OpenAI, Google or GitHub.",
       },
       pt: {
@@ -55,7 +58,7 @@ export const products: Product[] = [
           "Skills: três, para organizar as regras, conferir e contar quais ainda são quebradas",
         ],
         needs:
-          "Os dois formatos são vendidos separados. As skills e três capítulos do e-book pedem o Claude Code e o Python 3.8 ou mais novo.",
+          "Os dois formatos são vendidos separadamente, pelo mesmo preço. As skills e três capítulos do e-book pedem o Claude Code e o Python 3.8 ou mais novo.",
         notice: "Produto independente. Não é feito nem endossado por Anthropic, OpenAI, Google ou GitHub.",
       },
     },
@@ -64,6 +67,7 @@ export const products: Product[] = [
     slug: "does-this-sale-pay",
     name: "Does This Sale Pay?",
     image: "/images/products/does-this-sale-pay.png",
+    imageBackground: "#8FDCC4",
     locales: {
       en: {
         kind: "Spreadsheet for Etsy sellers",

@@ -81,13 +81,16 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
                 id={product.slug}
                 className="grid scroll-mt-28 overflow-hidden rounded-3xl border border-gray-200 bg-white md:grid-cols-[2fr_3fr]"
               >
-                <div className="relative aspect-[8/7] md:aspect-auto md:min-h-[420px]">
+                <div
+                  className="relative aspect-[8/7] md:aspect-auto md:min-h-[420px]"
+                  style={{ backgroundColor: product.imageBackground }}
+                >
                   <Image
                     src={product.image}
                     alt=""
                     fill
                     sizes="(min-width: 768px) 410px, 100vw"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 </div>
                 <div className="flex flex-col p-8 md:p-10">
