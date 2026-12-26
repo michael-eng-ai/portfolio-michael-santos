@@ -160,3 +160,37 @@ export function buildDeliverySuccessPatch(
     [fields.status]: "posted",
   };
 }
+
+export const DAILY_TREND_BRIEFING_SLUG_RE = /^daily-trend-briefing-\d{4}-\d{2}-\d{2}$/;
+
+export type PendingDeliveryOptions = {
+  requireEditorial?: boolean;
+  /** Leave out every news item that is not a daily trend briefing. */
+  dailyBriefingsOnly?: boolean;
+};
+
+/** Oldest active news not yet posted on the channel. */
+export function buildPendingDeliveryQuery(
+  channel: DeliveryChannel,
+  fetchLimit: number,
+  options: PendingDeliveryOptions = {},
+): { text: string; values: unknown[] } {
+  const conditions = [
+    "is_active = true",
+    channel === "x" ? "posted_to_x_at is null" : "posted_to_linkedin_at is null",
+  ];
+  const values: unknown[] = [fetchLimit];
+
+  if (options.requireEditorial) {
+    conditions.push("editorial_analysis is not null");
+  }
+  if (options.dailyBriefingsOnly) {
+    values.push(DAILY_TREND_BRIEFING_SLUG_RE.source);
+    conditions.push("slug ~ $2");
+  }
+
+  return {
+    text: `select * from public.news where ${conditions.join(" and ")} order by published_at asc limit $1`,
+    values,
+  };
+}

@@ -20,12 +20,6 @@ const tasks: Record<WorkerTask, Step[]> = {
       requiredEnv: ["__WRITE_DATABASE__"],
     },
     {
-      label: "Enrich news with LLM",
-      script: "content:enrich:news",
-      requiredEnv: ["__WRITE_DATABASE__", "__LLM__"],
-      optional: true,
-    },
-    {
       label: "Curate top news for today",
       script: "content:curate:news",
       requiredEnv: ["__WRITE_DATABASE__", "__LLM__"],
@@ -35,6 +29,12 @@ const tasks: Record<WorkerTask, Step[]> = {
       label: "Cleanup old news items",
       script: "content:cleanup:news",
       requiredEnv: ["__WRITE_DATABASE__"],
+      optional: true,
+    },
+    {
+      label: "Enrich news with LLM",
+      script: "content:enrich:news",
+      requiredEnv: ["__WRITE_DATABASE__", "__LLM__"],
       optional: true,
     },
     {

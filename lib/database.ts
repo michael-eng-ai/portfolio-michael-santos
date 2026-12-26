@@ -1,4 +1,10 @@
-import { getDeliveryFieldMap, STALE_PUBLISHING_MS, type DeliveryChannel } from "@/lib/news-delivery";
+import {
+  buildPendingDeliveryQuery,
+  getDeliveryFieldMap,
+  STALE_PUBLISHING_MS,
+  type DeliveryChannel,
+  type PendingDeliveryOptions,
+} from "@/lib/news-delivery";
 import { queryPostgres } from "@/lib/postgres";
 
 export type NewsRowRecord = Record<string, unknown> & {
@@ -315,9 +321,10 @@ export async function upsertNewsRows(rows: Array<Record<string, unknown>>) {
   return result.map((row) => normalizeNewsRow(row));
 }
 
+/** Newest first: the clean-up drops the oldest news, so analysing those would waste the analysis. */
 export async function listUnenrichedNewsRows(limit: number) {
   const { rows } = await queryPostgres<NewsRowRecord>(
-    "select * from public.news where editorial_analysis is null and is_active = true order by published_at asc limit $1",
+    "select * from public.news where editorial_analysis is null and is_active = true order by published_at desc limit $1",
     [limit],
   );
   return rows.map((row) => normalizeNewsRow(row));
@@ -326,25 +333,10 @@ export async function listUnenrichedNewsRows(limit: number) {
 export async function listPendingNewsRowsForDelivery(
   channel: DeliveryChannel,
   fetchLimit: number,
-  options?: { requireEditorial?: boolean },
+  options?: PendingDeliveryOptions,
 ) {
-  const postedField = channel === "x" ? "posted_to_x_at" : "posted_to_linkedin_at";
-  const requireEditorial = options?.requireEditorial ?? false;
-
-  const values: unknown[] = [fetchLimit];
-  const editorialClause = requireEditorial ? "and editorial_analysis is not null" : "";
-  const { rows } = await queryPostgres<NewsRowRecord>(
-    `
-      select *
-      from public.news
-      where is_active = true
-        and ${postedField} is null
-        ${editorialClause}
-      order by published_at asc
-      limit $1
-    `,
-    values,
-  );
+  const { text, values } = buildPendingDeliveryQuery(channel, fetchLimit, options);
+  const { rows } = await queryPostgres<NewsRowRecord>(text, values);
   return rows.map((row) => normalizeNewsRow(row));
 }
 

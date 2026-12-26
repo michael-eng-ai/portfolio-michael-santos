@@ -365,8 +365,11 @@ async function main(): Promise<void> {
     sampleRow as Record<string, unknown> | undefined,
     "linkedin",
   );
+  // Only the daily briefing goes to LinkedIn. Other news also stay on the site
+  // with an analysis, and without this filter they would enter the queue.
   const unposted = await listPendingNewsRowsForDelivery("linkedin", 25, {
     requireEditorial: true,
+    dailyBriefingsOnly: true,
   });
 
   if (!unposted || unposted.length === 0) {
