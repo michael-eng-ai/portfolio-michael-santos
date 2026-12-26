@@ -26,6 +26,8 @@ import {
 } from "@/lib/x-billing-guard";
 
 const MAX_POSTS_PER_RUN = 1;
+// Older briefings stay out, so turning X posting on does not publish a month of backlog.
+const MAX_BRIEFING_AGE_DAYS = 3;
 const TWEET_MAX_LENGTH = 280;
 
 type NewsRow = Record<string, unknown> & {
@@ -145,7 +147,10 @@ async function main() {
 
   const sampleRow = await getActiveNewsSampleRow();
   const queueSupported = supportsDeliveryQueue(sampleRow as Record<string, unknown> | undefined, "x");
-  const unposted = await listPendingNewsRowsForDelivery("x", queueSupported ? 50 : MAX_POSTS_PER_RUN);
+  const unposted = await listPendingNewsRowsForDelivery("x", queueSupported ? 50 : MAX_POSTS_PER_RUN, {
+    dailyBriefingsOnly: true,
+    maxAgeDays: MAX_BRIEFING_AGE_DAYS,
+  });
 
   if (!unposted || unposted.length === 0) {
     console.log("No unposted news items found. Nothing to do.");

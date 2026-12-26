@@ -47,12 +47,12 @@ jobs:
               echo "## Skipped: database not configured"
               echo ""
               echo "\`DATABASE_URL\` is not set, so the news sync step was skipped instead of failing."
-              echo "Add the \`DATABASE_URL\` secret (VM PostgreSQL connection string) to resume automatic news sync."
+              echo "Add the \`DATABASE_URL\` secret (connection string of the Supabase project site) to resume automatic news sync."
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Sync RSS news to database
-        if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_NEWS_SYNC != 'true'
+        if: steps.guard.outputs.db_ready == 'true'
         run: pnpm content:sync:news
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -60,7 +60,7 @@ jobs:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
 
       - name: Translate new headlines into Portuguese
-        if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_NEWS_SYNC != 'true'
+        if: steps.guard.outputs.db_ready == 'true'
         continue-on-error: true
         run: pnpm content:translate:news
         env:

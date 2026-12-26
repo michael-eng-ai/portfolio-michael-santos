@@ -88,13 +88,6 @@ jobs:
             echo "::warning title=LinkedIn author missing::Set LINKEDIN_PERSON_URN or LINKEDIN_ORGANIZATION_URN."
             exit 0
           fi
-          # On automatic push, skip if the VM owns LinkedIn posting to avoid double posts.
-          # Manual workflow_dispatch still runs so operators can catch up from Actions.
-          if [ "${{ vars.VM_OWNS_LINKEDIN_POSTING }}" = "true" ] && [ "${{ github.event_name }}" = "push" ]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "VM_OWNS_LINKEDIN_POSTING=true — skipping automatic LinkedIn draft publish on push."
-            exit 0
-          fi
           echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Checkout repository

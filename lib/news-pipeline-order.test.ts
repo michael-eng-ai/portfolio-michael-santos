@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 import { buildPendingDeliveryQuery } from "@/lib/news-delivery";
 
@@ -31,11 +31,20 @@ function run() {
   assert.ok(!slugFilter.test("the-new-stack-fermion-neutrino-2-local-e797f67b"));
   assert.match(readFileSync("scripts/post-to-linkedin.ts", "utf8"), /dailyBriefingsOnly: true/);
 
-  // The X queue stays as it was.
-  assert.deepEqual(buildPendingDeliveryQuery("x", 50), {
-    text: "select * from public.news where is_active = true and posted_to_x_at is null order by published_at asc limit $1",
-    values: [50],
-  });
+  // Turning X posting on must not publish the backlog or ordinary news.
+  const x = buildPendingDeliveryQuery("x", 50, { dailyBriefingsOnly: true, maxAgeDays: 3 });
+  assert.equal(
+    x.text,
+    "select * from public.news where is_active = true and posted_to_x_at is null and slug ~ $2 and published_at > now() - make_interval(days => $3::int) order by published_at asc limit $1",
+  );
+  assert.deepEqual(x.values, [50, linkedin.values[1], 3]);
+  assert.match(readFileSync("scripts/post-news-to-x.ts", "utf8"), /dailyBriefingsOnly: true,\s+maxAgeDays: MAX_BRIEFING_AGE_DAYS/);
+
+  // GitHub owns every step now: no workflow hands work to the virtual machine, and X stays off by default.
+  for (const file of readdirSync(".github/workflows")) {
+    assert.doesNotMatch(readFileSync(`.github/workflows/${file}`, "utf8"), /VM_OWNS_/, file);
+  }
+  assert.match(readFileSync(".github/workflows/news-sync.yml", "utf8"), /vars\.X_POSTING_ENABLED == 'true'/);
 
   console.log("news-pipeline-order.test.ts: all assertions passed");
 }

@@ -71,7 +71,7 @@ jobs:
           fi
 
       - name: Generate daily trend briefing
-        if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_DAILY_BRIEFING != 'true'
+        if: steps.guard.outputs.db_ready == 'true'
         run: |
           if [ -z "${LLM_PROVIDER:-}" ]; then
             if [ -n "${OPENAI_API_KEY:-}" ]; then
@@ -103,7 +103,7 @@ jobs:
 
       - name: Validate LinkedIn access token
         id: linkedin_token
-        if: steps.guard.outputs.linkedin_ready == 'true' && vars.VM_OWNS_LINKEDIN_POSTING != 'true'
+        if: steps.guard.outputs.linkedin_ready == 'true'
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
         run: |
@@ -122,7 +122,7 @@ jobs:
           exit "$code"
 
       - name: Post news to LinkedIn
-        if: steps.guard.outputs.linkedin_ready == 'true' && vars.VM_OWNS_LINKEDIN_POSTING != 'true' && steps.linkedin_token.outputs.ok == 'true'
+        if: steps.guard.outputs.linkedin_ready == 'true' && steps.linkedin_token.outputs.ok == 'true'
         run: pnpm content:post:linkedin
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -133,7 +133,7 @@ jobs:
 
       - name: Detect LinkedIn news delivery state changes
         id: delivery_state
-        if: always() && steps.guard.outputs.linkedin_ready == 'true' && vars.VM_OWNS_LINKEDIN_POSTING != 'true'
+        if: always() && steps.guard.outputs.linkedin_ready == 'true'
         run: |
           if [ ! -f content/generated/linkedin-news-delivery.json ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -189,7 +189,7 @@ jobs:
 
       - name: Detect daily briefing assets
         id: briefing_assets
-        if: always() && steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_DAILY_BRIEFING != 'true'
+        if: always() && steps.guard.outputs.db_ready == 'true'
         run: |
           if git status --porcelain -- content/articles public/images/news | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -267,7 +267,7 @@ jobs:
             echo "- Check the workflow logs for the failing step."
             echo "- Confirm OpenAI, Groq, Gemini, and LinkedIn credentials are still valid."
             echo "- Review \`content/articles\` output if the briefing step generated files."
-            echo "- If news LinkedIn is skipped, confirm \`LINKEDIN_*\` secrets and that \`VM_OWNS_LINKEDIN_POSTING\` is not true on both GHA and VM."
+            echo "- If news LinkedIn is skipped, confirm the \`LINKEDIN_*\` secrets."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create failure issue

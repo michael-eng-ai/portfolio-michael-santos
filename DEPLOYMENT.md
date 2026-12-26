@@ -75,26 +75,11 @@ Optional but recommended:
 - Export a fresh fallback snapshot with `pnpm content:export:news-snapshot`
 - Monitor `https://michael.business/api/health/news` from UptimeRobot or another uptime service
 
-### VM PostgreSQL
-PostgreSQL (configured by `DATABASE_URL`, optionally `DATABASE_SSL`) is the only database.
-- Add `DATABASE_URL` plus the `POSTGRES_*` variables to `.env.worker.local`
-- Deploy with `ENABLE_POSTGRES=1 ./ops/gcp/worker/deploy-to-vm.sh`
-- The VM bootstrap applies `news.sql`, `newsletter_subscribers.sql`, and `analytics_events.sql` automatically on first start
-- Confirm readiness with `pnpm db:cutover:check`
-- Let the VM own hourly RSS sync and the other automation tasks by setting the GitHub repository variables `VM_OWNS_NEWS_SYNC`, `VM_OWNS_NEWS_ENRICHMENT`, `VM_OWNS_X_POSTING`, `VM_OWNS_DAILY_BRIEFING`, and `VM_OWNS_LINKEDIN_POSTING` to `true`
-- Do not point Vercel to the VM PostgreSQL until the database is reachable from Vercel with a safe network path
-- The database guide lives in [ops/gcp/worker/postgres/README.md](/Users/michaelsantos/Documents/GitHub/portfolio-michael-santos/ops/gcp/worker/postgres/README.md)
+### Database
+PostgreSQL (configured by `DATABASE_URL`, optionally `DATABASE_SSL`) is the only database. Vercel and GitHub Actions both use the Supabase project `site`. The PostgreSQL inside the OCI VM is a separate copy that nothing on the site reads.
 
-### Pointing Vercel at the VM PostgreSQL
-Only proceed once the VM database is reachable from Vercel over a safe network path.
-1. Confirm the VM PostgreSQL is reachable and serving active news: run `pnpm db:cutover:check`.
-2. In the Vercel project settings (Production environment), add:
-   - `DATABASE_URL=<postgres connection string reachable from Vercel>`
-   - `DATABASE_SSL=require` (set when the VM enforces TLS)
-3. Redeploy production (Vercel Git integration redeploy, or `pnpm exec vercel --prod`).
-4. Verify `https://michael.business/api/health/news` returns `{"ok":true,"source":"postgres",...}`.
-
-The application code routes every read/write through PostgreSQL (`lib/database.ts`), so no code change is needed — it is purely an environment-variable switch.
+### X posting
+Off by default. The News Sync workflow posts one daily briefing per run, no older than 3 days, only when the repository variable `X_POSTING_ENABLED` is `true` and the `X_*` secrets are set. The X API needs paid credits.
 
 ### Reducing database egress (cache)
 The full active `news` table is read by the home page and every news/article/project detail page. To keep that from multiplying database egress, `lib/content.ts` wraps the news read in a shared `unstable_cache` (cross-request) plus React `cache` (per-render dedup). The full table is fetched at most once per cache window globally instead of once per rendered path.
@@ -252,7 +237,7 @@ Se preferir zero manutenção de DNS no futuro, uma alternativa é manter o dom�
 
 ## OCI VM Worker
 
-The OCI VM runs all background automation. The script connects to `analytics.michael.business`; set `OCI_HOST` to use another address. Deploy with:
+Retired. GitHub Actions runs every task of the site; the timers below repeat that work on a separate database that the site does not read. Turning them on again would post the same briefing to LinkedIn twice, so `ENABLE_TIMERS=1` now also needs `ALLOW_RETIRED_WORKER=1`. The script connects to `analytics.michael.business`; set `OCI_HOST` to use another address. Deploy with:
 
 ```bash
 ENABLE_TIMERS=1 ./ops/oci/deploy-to-vm.sh

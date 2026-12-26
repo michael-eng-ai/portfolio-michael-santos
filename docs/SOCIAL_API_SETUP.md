@@ -69,7 +69,7 @@ For **news → LinkedIn** in `daily-trend-briefing.yml`:
 - Prefer `DATABASE_URL` (+ `DATABASE_SSL` when needed) for the Postgres delivery queue
 - If `DATABASE_URL` is absent, the job uses file-based `content/news` + `content/generated/linkedin-news-delivery.json` instead of skipping
 
-Ownership: set repository variable `VM_OWNS_LINKEDIN_POSTING=true` only when the GCP VM owns news posting. Automatic LinkedIn **article draft** publish on push is then skipped to avoid double posts; manual `workflow_dispatch` still works.
+Ownership: GitHub Actions owns every LinkedIn post. The VM worker is retired.
 
 ## Site ↔ LinkedIn sync
 

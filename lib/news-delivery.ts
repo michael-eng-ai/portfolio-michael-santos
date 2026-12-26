@@ -167,6 +167,8 @@ export type PendingDeliveryOptions = {
   requireEditorial?: boolean;
   /** Leave out every news item that is not a daily trend briefing. */
   dailyBriefingsOnly?: boolean;
+  /** Leave out news published more than this many days ago. */
+  maxAgeDays?: number;
 };
 
 /** Oldest active news not yet posted on the channel. */
@@ -186,7 +188,11 @@ export function buildPendingDeliveryQuery(
   }
   if (options.dailyBriefingsOnly) {
     values.push(DAILY_TREND_BRIEFING_SLUG_RE.source);
-    conditions.push("slug ~ $2");
+    conditions.push(`slug ~ $${values.length}`);
+  }
+  if (options.maxAgeDays !== undefined) {
+    values.push(options.maxAgeDays);
+    conditions.push(`published_at > now() - make_interval(days => $${values.length}::int)`);
   }
 
   return {

@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Retired: GitHub Actions runs every task of the site, on the Supabase database.
+# A second worker with its own database would post the same briefing to LinkedIn twice.
+if [[ "${ENABLE_TIMERS:-0}" == "1" && "${ALLOW_RETIRED_WORKER:-0}" != "1" ]]; then
+  echo "ERROR: the VM worker is retired. GitHub Actions already runs these tasks." >&2
+  exit 1
+fi
+
 # OCI Worker Deploy Script
 # Usage: ENABLE_TIMERS=1 ./ops/oci/deploy-to-vm.sh
 
