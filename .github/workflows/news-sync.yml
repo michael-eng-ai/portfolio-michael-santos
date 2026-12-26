@@ -68,12 +68,12 @@ jobs:
               echo "## Skipped: database not configured"
               echo ""
               echo "\`DATABASE_URL\` is not set, so the news enrichment/publication steps were skipped instead of failing."
-              echo "Add the \`DATABASE_URL\` secret (VM PostgreSQL connection string) to resume automatic news processing."
+              echo "Add the \`DATABASE_URL\` secret (connection string of the Supabase project site) to resume automatic news processing."
             } >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Curate top news for today
-        if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_NEWS_ENRICHMENT != 'true'
+        if: steps.guard.outputs.db_ready == 'true'
         run: pnpm content:curate:news
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -83,7 +83,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
       - name: Cleanup old news items
-        if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_NEWS_ENRICHMENT != 'true'
+        if: steps.guard.outputs.db_ready == 'true'
         run: pnpm content:cleanup:news
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -91,7 +91,7 @@ jobs:
 
       # After the curation and the clean-up, so only news that stay on the site are analysed.
       - name: Enrich news with editorial analysis
-        if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_NEWS_ENRICHMENT != 'true'
+        if: steps.guard.outputs.db_ready == 'true'
         run: pnpm content:enrich:news
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -100,8 +100,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
 
-      - name: Post new news to X
-        if: steps.guard.outputs.db_ready == 'true' && vars.VM_OWNS_X_POSTING != 'true'
+      # Off until the repository variable X_POSTING_ENABLED is "true": posting needs paid X API credits.
+      # It posts only daily briefings of the last few days, one per run.
+      - name: Post the daily briefing to X
+        if: steps.guard.outputs.db_ready == 'true' && vars.X_POSTING_ENABLED == 'true'
         run: pnpm content:post:x
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -117,10 +119,10 @@ jobs:
           {
             echo "## News enrichment/publication failed"
             echo ""
-            echo "- RSS sync is expected to be handled by the VM worker during the cutover."
+            echo "- RSS sync runs in the Auto Sync News workflow."
             echo "- Check the workflow logs for the failing step."
             echo "- Verify \`/api/health/news\` on the site."
-            echo "- Confirm DATABASE_URL (VM PostgreSQL) is reachable and social credentials are still valid."
+            echo "- Confirm DATABASE_URL (Supabase project site) is reachable and social credentials are still valid."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create failure issue
