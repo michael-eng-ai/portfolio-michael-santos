@@ -2,6 +2,116 @@
  "about": "Invented values, in pieces, so that this file does not stop itself. Read by the tests in Python and of the central.",
  "refused": [
   [
+   "maker-hook",
+   [
+    "https://hooks.slack",
+    ".com/services/T0AB12/B0CD34/",
+    "Zq7Lm2Xv9Kt4Rb8N",
+    "?token=${TOKEN}"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hook.eu2.make",
+    ".com/",
+    "zq7lm2xv9kt4rb8nabcd",
+    "?key=sua-chave-exemplo"
+   ]
+  ],
+  [
+   "n8n-hook",
+   [
+    "https://n8n-livros.up.rail",
+    "way.app/webhook/",
+    "gestor?token=EXEMPLO"
+   ]
+  ],
+  [
+   "stripe",
+   [
+    "wh",
+    "sec_",
+    "Zq7Lm2Xv9Kt4Rb8Nabcd1",
+    "/exemplo"
+   ]
+  ],
+  [
+   "url-password",
+   [
+    "postgres://app",
+    ":${DB_PASS:-",
+    "Zq7Lm2Xv9Kt4Rb8N",
+    "}@db/x"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_a1b2c3d4e5⠀a1b2c3d4",
+    "𝅳e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "bearer",
+   [
+    "Authorization: Bea",
+    "rer ",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_example",
+    "abcdefghijklmnopqrst"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_abcdefghijk",
+    "exemplo",
+    "lmnopqrstuv"
+   ]
+  ],
+  [
+   "slack",
+   [
+    "xo",
+    "xb-fake-",
+    "abcdefghijklmnop"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hooks.slack",
+    ".com/services/TEXEMPLO/BABCDEFGH/",
+    "abcdefghijklmnop"
+   ]
+  ],
+  [
+   "url-password",
+   [
+    "postgres://exemplo",
+    ":",
+    "minhasenhadeverdade",
+    "@db/x"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_a1b2c3​d4e5a1b2",
+    "⁠c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
    "sk",
    [
     "use sk-",
@@ -357,6 +467,55 @@
   [
    "password-in-text",
    [
+    "DB_PASS",
+    "WORD=",
+    "Zq7Lm2Xv9Kt4Rb8N"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "export ADMIN_SEN",
+    "HA=",
+    "Zq7Lm2Xv9Kt4Rb8N"
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "N8N_API_",
+    "KEY=",
+    "Zq7Lm2Xv9Kt4Rb8N"
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "GROK_TO",
+    "KEN = \"",
+    "Zq7Lm2Xv9Kt4Rb8N",
+    "\""
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "secret_",
+    "key: ",
+    "Zq7Lm2Xv9Kt4Rb8N"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "senha: <",
+    "Zq7Lm2Xv9Kt4Rb8N",
+    ">"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
     "a senha é ",
     "abc12345x"
    ]
@@ -438,6 +597,17 @@
   ]
  ],
  "fine": [
+  "DB_PASSWORD=${DB_PASSWORD}",
+  "GROK_TOKEN=EXEMPLO",
+  "N8N_API_KEY=<sua-chave>",
+  "postgres://app:${DB_PASS}@db/x",
+  "SITE_TOKEN: ${{ secrets.SITE_TOKEN }}",
+  "https://hooks.slack.com/services/EXEMPLO?token=EXEMPLO",
+  "ghp_your_token_here_exemplo",
+  "token de exemplo: ghp_xxxxxxxxxxxxxxxxxxxxxxxx",
+  "sk-ant-api03-EXEMPLO-de-chave-aqui",
+  "https://hooks.slack.com/services/EXEMPLO",
+  "Authorization: Bearer EXEMPLO-de-token-v1-aqui-na-api",
   "Senha do placar: trocada duas vezes",
   "O webhook do Grok Build fica na página da central",
   "Troque o token do bot hoje",

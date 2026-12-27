@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -20,7 +21,7 @@ def see(name, right):
         print("FAILED", name)
 
 
-KIND = {name: label for name, label, _, _ in check.RULES}
+KIND = {name: label for name, label, *_ in check.RULES}
 
 
 def said(text, where):
@@ -32,6 +33,11 @@ for where in ("text", "code"):
         see(f"{where}: {rule} is refused: {pieces[0]}", any(label.startswith(KIND[rule]) for label in said("".join(pieces), where)))
     for text in CASES["fine"]:
         see(f"{where}: fine: {text}", not said(text, where))
+
+for name, slow in {"a table with a wide cell": f"| a{' ' * 4000}| b |\n" * 6, "names with many pieces": "a-" * 8000, "spaces and quotes": "' + " * 5000, "slashes": "https://x.com/" + "a/" * 8000, "letters": "a1" * 10000}.items():
+    start = time.monotonic()
+    said(slow, "both"), list(check.fixed("a.ts", check.whole(slow))), list(check.fixed("a.yml", check.whole(slow)))
+    see(f"it does not get stuck in {name}", time.monotonic() - start < 3)
 
 VALUE = "".join(next(p for r, p in CASES["refused"] if r == "ai-hook"))
 SECRET = VALUE.split("webhook/")[1].strip("`")
@@ -120,6 +126,30 @@ with tempfile.TemporaryDirectory() as home:
     git("checkout", "-qf", "main")
     see("text: refused and fine", guard("text", text=f"olha {VALUE}").returncode == 1 and guard("text", text="tudo certo").returncode == 0)
     see("a range that does not exist is not a yes", all(guard("range", *names).returncode != 0 for names in (("main", "nothing"), ("nothing", "main"), ("main", ""), ("", "main"))))
+    # What both found in the second reading, on 27/12/2026.
+    entry, inside = "o codigo de verificacao " + "e " + "482" + "913", "".join(next(p for r, p in CASES["refused"] if r == "github"))
+    git("checkout", "-qfB", "entry", "main"), git("commit", "-q", "--allow-empty", "-nm", entry)
+    seen = guard("range", "main", "entry")
+    see("the message of a commit is looked at as a text too", seen.returncode == 1 and "482" not in seen.stdout + seen.stderr)
+    see("and as code", list(check.look("", check.whole("".join(CASES["refused_in_code"][0][1])), "both", values=False)))
+    for at, (name, text) in enumerate({f"{inside}.md": "ok\n", f"notes/{inside}/x.md": "", f"{inside}-2.md": VALUE + "\n", "a\n" + inside + "\n::warning::b.md": VALUE + "\n", f"t\t{inside}.md": VALUE + "\n"}.items()):
+        git("checkout", "-qfB", f"name{at}", "main"), (there / name).parent.mkdir(parents=True, exist_ok=True), (there / name).write_text(text), git("add", "-A")
+        seen = [guard("staged")]
+        git("commit", "-qnm", "x"), seen.append(guard("range", "main", f"name{at}")), seen.append(guard("files"))
+        see(f"a key in the name of a file is seen, number {at}", all(one.returncode == 1 and "no nome do arquivo" in one.stdout for one in seen))
+        see(f"and the log never repeats it, number {at}", not any(inside in one.stdout + one.stderr or inside[4:] in one.stdout + one.stderr or "\n::" in one.stdout for one in seen))
+    git("checkout", "-qfB", "command", "main"), (there / "::warning::oi.yml").write_text("DB_PASS" + "WORD: segredinho\n"), (there / "a##[error]b.yml").write_text("DB_PASS" + "WORD: segredinho\n"), git("add", "-A")
+    see("a name of a file is not a command for the log", all(one.returncode == 1 and "::warning" not in one.stdout and "##[" not in one.stdout for one in (guard("staged"), guard("fixed"))))
+    git("checkout", "-qfB", "renamed", "main"), (there / "r.md").write_text("ok\n"), git("add", "-A"), git("commit", "-qnm", "a"), git("mv", "r.md", f"{inside}.md"), git("commit", "-qnm", "b"), git("mv", f"{inside}.md", "s.md"), git("commit", "-qnm", "c")
+    see("also when the file is only renamed, and renamed back", guard("range", "main", "renamed").returncode == 1)
+    git("checkout", "-qfB", "empty", "main"), (there / ".env").write_text(""), git("add", "-Af")
+    see("an empty file of keys is seen", guard("staged").returncode == 1)
+    git("checkout", "-qfB", "oldmain", "main"), (there / "old.md").write_text(VALUE + "\n"), git("add", "-A"), git("commit", "-qnm", "old")
+    git("checkout", "-qfB", "update", "main"), (there / "mine.md").write_text("ok\n"), git("add", "-A"), git("commit", "-qnm", "mine"), git("merge", "-q", "--no-edit", "--no-verify", "oldmain")
+    see("what main already had is not a fault of who merges it", git("log", "--merges", "--oneline", "-1").stdout and guard("range", "oldmain", "update").returncode == 0)
+    (there / "mine.md").write_text(VALUE + "\n"), git("add", "-A"), git("commit", "-q", "--amend", "--no-edit", "--no-verify")
+    see("but what the merge changes by hand is", guard("range", "oldmain", "update").returncode == 1)
+    git("checkout", "-qf", "main")
 
     # The protected check of main: the folder holds main, and the commit of the pull request is only in git.
     event = Path(home) / "event.json"
