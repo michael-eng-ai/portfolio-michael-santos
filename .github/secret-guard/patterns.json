@@ -1,0 +1,153 @@
+{
+ "about": "The one list of what may not be written: keys, and addresses that work as a key. Read by check.py and, through secrets.ts, by the function central. Only what JavaScript and Python read the same way.",
+ "version": 1,
+ "examples": "exemplo|example|placeholder|fake|falso|x{4,}|\\.\\.\\.|\\*{3}|\\$\\{|\\{\\{|seu[-_]|your[-_]|redacted",
+ "invented": [
+  "ac9dfed436551d3d7e4538838b73a6b420742ac64af2d43a25e3891a54e3ca8e"
+ ],
+ "fixed": {
+  "about": "A name that asks for a variable, with a fixed value. In settings any value counts. In code only one between quotes that looks like a key: letters and digits, or small and capital letters. In the JSON of n8n, a header or a field with a fixed value counts too.",
+  "names": "(?:[A-Za-z0-9]+[_-])*(?:secret|secret[_-]?key|token|password|passwd|senha|api[_-]?key|private[_-]?key|access[_-]?key|service[_-]?role[_-]?key|webhook[_-]?url|webhook|database[_-]?url|db[_-]?url|connection[_-]?string|dsn|clientSecret|apiKey|accessToken|authToken|botToken|webhookUrl|databaseUrl)",
+  "settings": "(?:^|/)(?:\\.env[^/]*|[^/]*\\.env(?:\\.[^/]*)?|Dockerfile[^/]*|[^/]*\\.(?:ya?ml|toml|ini|cfg|conf|properties|tfvars|sh))$",
+  "code": "\\.(?:py|[cm]?[jt]sx?|json|sql|html?|ipynb|rb|go|java|php|tf)$",
+  "variable": "^(?:$|\\$|%|<|\\{|\\[|\\(|=\\s*\\{\\{|process\\.|import\\.|Deno\\.|os\\.|env[.(]|secrets\\.|vars\\.|(?:null|none|true|false|undefined|read|write)$|sqlite:|sb_publishable_|pk_(?:live|test)_|sha\\d+-|[A-Z][A-Z0-9_]*$)|change[-_]?me",
+  "never": "(?:^|/)(?:\\.env(?!.*(?:example|exemplo|sample|template))(?:\\.[^/]*)?|id_(?:rsa|dsa|ecdsa|ed25519)|[^/]*\\.(?:pem|p12|pfx|p8|keystore|jks|ppk)|(?:service[-_]?account|credentials|client_secret)[^/]*\\.json)$",
+  "skipped": "(?:^|/)(?:[^/]*[-.]lock(?:\\.[^/]*)?|package-lock\\.json|bun\\.lockb?)$"
+ },
+ "patterns": [
+  {
+   "id": "private-key",
+   "kind": "key",
+   "name": "chave privada",
+   "regex": "-----BEGIN [A-Z ]*PRIVATE KEY"
+  },
+  {
+   "id": "sk",
+   "kind": "key",
+   "name": "chave de IA ou de API",
+   "regex": "\\bsk-(?=[A-Za-z0-9_-]*\\d)[A-Za-z0-9_-]{20,}"
+  },
+  {
+   "id": "stripe",
+   "kind": "key",
+   "name": "chave da Stripe",
+   "regex": "\\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{10,}|\\bwhsec_[A-Za-z0-9+/]{16,}"
+  },
+  {
+   "id": "sk-hex",
+   "kind": "key",
+   "name": "chave da ElevenLabs",
+   "regex": "\\bsk_[a-f0-9]{40,}"
+  },
+  {
+   "id": "github",
+   "kind": "key",
+   "name": "chave do GitHub",
+   "regex": "\\bgh[pousr]_[A-Za-z0-9]{20,}|\\bgithub_pat_[A-Za-z0-9_]{20,}"
+  },
+  {
+   "id": "supabase",
+   "kind": "key",
+   "name": "chave do Supabase",
+   "regex": "\\bsb_secret_[A-Za-z0-9_-]+|\\bsbp_[a-f0-9]{30,}"
+  },
+  {
+   "id": "aws",
+   "kind": "key",
+   "name": "chave da AWS",
+   "regex": "\\bA[KS]IA[0-9A-Z]{16}\\b"
+  },
+  {
+   "id": "slack",
+   "kind": "key",
+   "name": "chave do Slack",
+   "regex": "\\bxox[abeprs]-[A-Za-z0-9-]{10,}"
+  },
+  {
+   "id": "google",
+   "kind": "key",
+   "name": "chave do Google",
+   "regex": "\\bAIza[A-Za-z0-9_-]{30,}|\\bGOCSPX-[A-Za-z0-9_-]{20,}|\\bya29\\.[A-Za-z0-9_-]{30,}"
+  },
+  {
+   "id": "jwt",
+   "kind": "key",
+   "name": "token de acesso",
+   "regex": "\\beyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}"
+  },
+  {
+   "id": "telegram-bot",
+   "kind": "key",
+   "name": "token de bot do Telegram",
+   "regex": "(?:\\b|bot)\\d{8,10}:[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])"
+  },
+  {
+   "id": "other-makers",
+   "kind": "key",
+   "name": "chave de um servico",
+   "regex": "\\bgsk_[A-Za-z0-9]{30,}|\\bxai-[A-Za-z0-9]{30,}|\\blin_(?:api|wh|oauth)_[A-Za-z0-9]{20,}|\\bnpm_[A-Za-z0-9]{30,}|\\bhf_[A-Za-z0-9]{30,}|\\bSG\\.[A-Za-z0-9_-]{16,}\\.[A-Za-z0-9_-]{16,}|\\bEAA[A-Za-z0-9]{60,}|\\b(?:crsr|key)_[a-f0-9]{40,}"
+  },
+  {
+   "id": "bearer",
+   "kind": "key",
+   "name": "chave num cabecalho",
+   "regex": "\\b[Bb]earer\\s+(?=[A-Za-z0-9._~+/-]*\\d)[A-Za-z0-9._~+/-]{24,}"
+  },
+  {
+   "id": "url-password",
+   "kind": "key",
+   "name": "senha dentro de um endereco",
+   "regex": "://[^\\s/:@\\\"'<>`]+:[^\\s/@\\\"'<>`]{3,}@"
+  },
+  {
+   "id": "named-in-text",
+   "kind": "key",
+   "name": "senha ou chave escrita no texto",
+   "regex": "\\b(?:senha|password|passwd|token|api[ _-]?key|chave (?:de api|secreta|privada)|secret|client[ _-]secret|codigo de (?:acesso|verificacao))\\b[^\\S\\n]*(?:[:=]|e|is)[^\\S\\n]*[\\\"'`]?(?=[^\\s\\\"'`]*\\d)[^\\s\\\"'`]{6,}",
+   "where": "text"
+  },
+  {
+   "id": "named-in-code",
+   "kind": "key",
+   "name": "senha ou chave escrita no codigo",
+   "regex": "(?:password|passwd|secret|token|api_?key|senha|chave)[\\\"']?\\s*[:=]\\s*[\\\"'](?=[A-Za-z0-9+/_=.-]*\\d)(?=[A-Za-z0-9+/_=.-]*[A-Za-z])[A-Za-z0-9+/_=.-]{20,}[\\\"']",
+   "where": "code"
+  },
+  {
+   "id": "maker-hook",
+   "kind": "address",
+   "name": "endereco de webhook",
+   "regex": "https?://(?:hooks\\.slack\\.com/[a-z]+/|(?:[a-z]+\\.)?discord(?:app)?\\.com/api/webhooks/\\d|hooks\\.zapier\\.com/hooks/|hook(?:\\.[a-z0-9-]+)*\\.(?:make|integromat)\\.com/[a-z0-9]{10,}|maker\\.ifttt\\.com/trigger/|(?:[a-z0-9-]+\\.)?webhook\\.office\\.com/)[^\\s\\\"'<>`)\\]]*"
+  },
+  {
+   "id": "ai-hook",
+   "kind": "address",
+   "name": "endereco que acorda uma IA",
+   "regex": "https?://(?:[a-z0-9-]+\\.)*(?:cursor\\.sh|cursor\\.com|grok\\.com|x\\.ai)/[^\\s\\\"'<>`)\\]]*webhooks?/[^\\s\\\"'<>`)\\]]{6,}|https?://api\\.anthropic\\.com/v1/claude_code/routines/trig_[A-Za-z0-9_-]{8,}"
+  },
+  {
+   "id": "n8n-hook",
+   "kind": "address",
+   "name": "endereco de webhook do n8n",
+   "regex": "https?://(?:[^\\s/]*\\.up\\.railway\\.app|[^\\s/]*n8n[^\\s/]*)/webhook(?:-test)?/[^\\s\\\"'<>`)\\]]+"
+  },
+  {
+   "id": "any-hook",
+   "kind": "address",
+   "name": "endereco de webhook",
+   "regex": "https?://[^\\s\\\"'<>`)\\]]*/(?:webhook|webhook-test|webhooks|hook|hooks)/(?=[A-Za-z0-9_-]*\\d)[A-Za-z0-9_-]{10,}"
+  },
+  {
+   "id": "signed-link",
+   "kind": "address",
+   "name": "link que abre sem senha",
+   "regex": "https?://[^\\s\\\"'<>`)\\]]+[?&](?:token|access_token|api_?key|key|secret|sig|signature|X-Amz-Signature)=(?=[^\\s&]*\\d)[^\\s&\\\"'<>`)\\]]{16,}"
+  },
+  {
+   "id": "group-invite",
+   "kind": "address",
+   "name": "convite do grupo do Telegram",
+   "regex": "https?://t\\.me/(?:\\+|joinchat/)[A-Za-z0-9_-]{10,}"
+  }
+ ]
+}

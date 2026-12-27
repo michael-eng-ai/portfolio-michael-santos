@@ -1,0 +1,3 @@
+#!/bin/sh
+# Turned on in each clone, once: git config core.hooksPath .github/secret-guard/hooks
+exec python3 "$(git rev-parse --show-toplevel)/.github/secret-guard/check.py" push

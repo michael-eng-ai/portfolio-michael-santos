@@ -1,0 +1,3 @@
+#!/bin/sh
+guard="$(git rev-parse --show-toplevel)/.github/secret-guard/check.py"
+python3 "$guard" staged && exec python3 "$guard" fixed --staged
