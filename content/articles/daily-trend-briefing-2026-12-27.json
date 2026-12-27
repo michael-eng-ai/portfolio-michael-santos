@@ -1,0 +1,30 @@
+{
+  "slug": "daily-trend-briefing-2026-12-27",
+  "publishedAt": "2026-12-27",
+  "featured": false,
+  "imageUrl": "/images/news/daily-trend-briefing-2026-12-27.png",
+  "category": {
+    "en": "Daily Trend Briefing",
+    "pt": "Briefing de Tendencias"
+  },
+  "tags": [
+    "data-platform",
+    "lakehouse",
+    "ai"
+  ],
+  "readingMinutes": 3,
+  "relatedProjectSlugs": [],
+  "relatedNewsSlugs": [],
+  "locales": {
+    "en": {
+      "title": "Daily Trend Briefing: Faster Decisions Need Stricter Write Controls",
+      "excerpt": "AI workflows are turning warehouse queries into operational decisions, shortening the window for people to catch mistakes. Data teams need to enforce permissions and freshness at the point of action, then track whether those decisions hold up.",
+      "body": "The most consequential permission in a warehouse-backed AI workflow is often the one BigQuery never checks: who can change the account owner in the system of record. A user may be entitled to see every account in a region but authorized to reassign only a handful. If a Copilot Studio action runs through a broadly privileged connection, that distinction can disappear precisely when it matters."
+    },
+    "pt": {
+      "title": "Decisões mais rápidas exigem controles de escrita mais rigorosos",
+      "excerpt": "Fluxos de trabalho com IA estão transformando consultas ao data warehouse em decisões operacionais, com menos tempo para detectar erros. As equipes de dados precisam validar permissões e a atualidade dos dados no momento da ação e acompanhar quantas decisões acabam revertidas.",
+      "body": "A permissão mais importante de um fluxo de IA que consulta o BigQuery pode estar no CRM: quem tem autoridade para trocar o responsável por uma conta? Um gerente pode consultar a carteira de toda a região e só ter autorização para redistribuir as contas da própria equipe. Se a ação do Copilot Studio usar uma conexão com privilégios amplos, o CRM pode receber a solicitação sem saber quem tomou a decisão."
+    }
+  }
+}
