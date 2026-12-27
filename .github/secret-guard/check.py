@@ -3,8 +3,10 @@
   check.py staged             what is about to be committed, as it is in the index and not in the disk
   check.py push REMOTE        what is about to be pushed and REMOTE does not have (the pre-push hook gives the commits)
   check.py range BASE HEAD    every commit between the two, because one that was taken out later is still in the history
+  check.py pr BASE HEAD EVENT the same, and the title, the text and the branch of the pull request, from the file of the event.
+                              It reads only what is in git and never the folder, so the code of main can judge a commit that is not checked out.
+                              These four look for keys and secret addresses, for fixed values and for files that hold keys.
   check.py text [FILE]        a text before it is posted, such as the body of a pull request
-                              These three look for keys and secret addresses, for fixed values and for files that hold keys.
   check.py files [PATH...]    keys and secret addresses in the files as they are now
   check.py fixed [PATH...]    fixed values where a variable belongs, and files that hold keys, in the files as they are now
   check.py ts FILE            writes the list for the function central; with --same only sees if it is up to date
@@ -156,6 +158,21 @@ def whole(text):
     return [(at, one, True) for at, one in enumerate(text.split("\n"), 1)]
 
 
+def between(base, head):
+    """Every commit that head has and base does not. A name that is empty or not here is an error, and not a range with nothing in it."""
+    base, head = (git("rev-parse", "--verify", "--quiet", "--end-of-options", f"{one}^{{commit}}").strip() for one in (base, head))
+    return git("rev-list", head, f"^{base}").split()
+
+
+def words(event):
+    """The title, the text and the branch of the pull request, out of the file of the event."""
+    try:
+        held = json.loads(Path(event).read_text(encoding="utf-8"))["pull_request"]
+        return "\n".join([held["title"], held["head"]["ref"], held["body"] or ""])
+    except (OSError, ValueError, KeyError, TypeError):
+        sys.exit("check.py: this file has no pull request, so nothing was checked")
+
+
 def commits(names):
     for name in names:
         short = name[:7]
@@ -201,7 +218,9 @@ def main(args):
     elif what == "push":
         bad, advice = list(commits(pushed(rest[0] if rest else ""))), ADVICE
     elif what == "range" and len(rest) == 2:
-        bad = list(commits(git("rev-list", f"{rest[0]}..{rest[1]}").split()))
+        bad = list(commits(between(*rest)))
+    elif what == "pr" and len(rest) == 3:
+        bad = [(f"titulo, ramo e texto do PR:{at}", label) for at, label in look("", whole(words(rest[2])), "text", values=False)] + list(commits(between(*rest[:2])))
     elif what == "text":
         bad, advice = [(f"texto:{at}", label) for at, label in look("", whole(Path(rest[0]).read_text(encoding="utf-8") if rest else sys.stdin.read()), "text", values=False)], ADVICE_TEXT
     elif what in ("files", "fixed"):

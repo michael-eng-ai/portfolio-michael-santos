@@ -19,7 +19,11 @@ Diz o lugar e o tipo, e nunca o valor. Roda depois do envio: impede juntar, e na
 
     git config core.hooksPath .github/secret-guard/hooks
 
-O gancho e uma camada a mais. Ele nao liga sozinho em copia nova, e quem quer pula. Olha o que esta preparado para o commit, e nao o arquivo no disco, e no envio compara com o lugar de destino. O teste vermelho so barra a juncao depois que a `main` exigir o `secret-guard`.
+O gancho e uma camada a mais. Ele nao liga sozinho em copia nova, e quem quer pula. Olha o que esta preparado para o commit, e nao o arquivo no disco, e no envio compara com o lugar de destino.
+
+## O que conta para juntar
+
+O `secret-guard` roda com os arquivos do proprio PR. Por isso e um aviso cedo, e nao a barreira. A barreira e a `protegida/segredo`, do `protecao.yml` do padrao das IAs: roda o codigo da `main`, le o PR so de dentro do git (`check.py pr`), e o PR nao muda quem o julga. So passa a barrar depois que esta pasta e aquele fluxo estiverem na `main`, e a `main` exigir a checagem.
 
 ## Quando reprova
 

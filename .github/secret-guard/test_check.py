@@ -119,7 +119,25 @@ with tempfile.TemporaryDirectory() as home:
     see("a file that is only renamed to one of keys is seen", guard("range", "main", "moved").returncode == 1)
     git("checkout", "-qf", "main")
     see("text: refused and fine", guard("text", text=f"olha {VALUE}").returncode == 1 and guard("text", text="tudo certo").returncode == 0)
-    see("a range that does not exist is not a yes", guard("range", "main", "nothing").returncode != 0)
+    see("a range that does not exist is not a yes", all(guard("range", *names).returncode != 0 for names in (("main", "nothing"), ("nothing", "main"), ("main", ""), ("", "main"))))
+
+    # The protected check of main: the folder holds main, and the commit of the pull request is only in git.
+    event = Path(home) / "event.json"
+
+    def judge(branch, title="ok", body=None, ref="claude/x"):
+        event.write_text(json.dumps({"pull_request": {"title": title, "body": body, "head": {"ref": ref}}}))
+        return guard("pr", "main", branch, str(event))
+
+    see("pr: a clean one passes, with no text too", judge("one").returncode == 0)
+    see("pr: a key in the title, in the text or in the name of the branch", all(judge("one", **{one: f"a {VALUE}"}).returncode == 1 for one in ("title", "body", "ref")))
+    seen = judge("work")
+    see("pr: a key that came and went, with no value in the answer", seen.returncode == 1 and "spec.md:3" in seen.stdout and SECRET not in seen.stdout + seen.stderr)
+    see("pr: a fixed value that came and went", "app.py:1: valor fixo" in judge("passing").stdout)
+    git("checkout", "-qfB", "judge", "main"), (there / ".github/secret-guard/check.py").write_text("print('Nada encontrado.')\n"), (there / "app.py").write_text(held), git("add", "-A"), git("commit", "-qnm", "x"), git("checkout", "-qf", "main")
+    see("pr: whoever changes the guard is judged by the one of main", judge("judge").returncode == 1)
+    see("pr: a commit that is not here is not a yes", judge("nothing").returncode != 0 and judge("").returncode != 0)
+    event.write_text("{}")
+    see("pr: an event with no pull request is not a yes", guard("pr", "main", "one", str(event)).returncode != 0 and guard("pr", "main", "one", str(event) + "x").returncode != 0)
     see("deleting a branch far away is not stopped", git("push", "-q", "origin", ":clean").returncode == 0)
 
 target = HERE.parents[1] / "_cloud/supabase/functions/central/secrets.ts"
