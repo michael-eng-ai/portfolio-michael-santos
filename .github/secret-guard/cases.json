@@ -148,13 +148,6 @@
    ]
   ],
   [
-   "private-key",
-   [
-    "-----BEGIN RSA PRI",
-    "VATE KEY-----"
-   ]
-  ],
-  [
    "ai-hook",
    [
     "URL: `https://api2.cursor",
@@ -243,27 +236,185 @@
     "chat/",
     "a1b2c3d4e5a1b2c3d4e5"
    ]
+  ],
+  [
+   "private-key",
+   [
+    "-----BEGIN RSA PRI",
+    "VATE KEY-----\n",
+    "MIIEowIBAAKCAQEAa1b2c3d4e5a1b2c3d4e5a1b2c3d4e5",
+    "\n-----END"
+   ]
+  ],
+  [
+   "private-key",
+   [
+    "\"-----BEGIN PRI",
+    "VATE KEY-----",
+    "\\n",
+    "MIIEowIBAAKCAQEAa1b2c3d4e5a1b2c3d4e5a1b2c3d4e5\""
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "HTT",
+    "PS://API2.Cursor",
+    ".sh/automations/webhook/",
+    "9a8b7c6d-0000-4000-8000-000000000002"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "api2.cursor",
+    ".sh/automations/webhook/",
+    "9a8b7c6d-0000-4000-8000-000000000002"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "https://api2.cursor",
+    ".sh/automations%2Fwebhook%2F",
+    "9a8b7c6d-0000-4000-8000-000000000002"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "https://api.anthropic.com/v1/claude_code/routines/tr",
+    "ig_0",
+    "1abc",
+    "/fire"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_EXEMPLO",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_",
+    "a1b2c3d4e5a1b2c3d4e5",
+    "exemplo",
+    "a1b2c3d4e5"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hooks.slack",
+    ".com/services/T000/B000/exemplo",
+    "a1b2c3d4e5"
+   ]
+  ],
+  [
+   "github",
+   [
+    "const key = \"gh",
+    "p_",
+    "a1b2c3d4e5",
+    "\" +\n  \"",
+    "a1b2c3d4e5a1b2c3d4e5",
+    "\";"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_",
+    "a1b2c3d4e5a1b2c3d4e5",
+    "\n",
+    "a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "https://api2.cursor",
+    ".sh/automations/webhook/\n",
+    "9a8b7c6d-0000-4000-8000-000000000002"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hooks.slack",
+    ".com/services/T000/B000/\\\n",
+    "a1b2c3d4e5ZZ"
+   ]
   ]
  ],
  "refused_in_text": [
   [
-   "named-in-text",
+   "password-in-text",
    [
     "a senha é ",
     "abc12345x"
    ]
   ],
   [
-   "named-in-text",
+   "password-in-text",
+   [
+    "**Senha:** ",
+    "maria12"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "Senha: ",
+    "82736455"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "senha:\n",
+    "q1w2e3r4t5"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "o código de verificação é ",
+    "482913"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "the password is `",
+    "Zq7Lm2Xv9",
+    "`"
+   ]
+  ],
+  [
+   "key-in-text",
    [
     "token: ",
     "q1w2e3r4t5"
    ]
   ],
   [
-   "named-in-text",
+   "key-in-text",
    [
     "Chave de API = ",
+    "q1w2e3r4t5"
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "o token é ",
     "q1w2e3r4t5"
    ]
   ]
@@ -314,7 +465,36 @@
   "https://t.me/BotFather",
   "https://www.youtube.com/watch?v=dQw4w9WgXcQ&key=curto1",
   "sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p",
-  "https://hooks.exemplo.com.br/hooks/abc123def456"
+  "https://hooks.exemplo.com.br/hooks/EXEMPLO",
+  "https://exemplo.invalid/webhook",
+  "o token é válido por 30dias",
+  "o token é válido até 2027",
+  "password is required since v2.1",
+  "o token é 24h",
+  "o token é v2",
+  "token: v1.12.0",
+  "token: 2.1.0-beta3",
+  "o token é user_id2",
+  "the token is step2_token",
+  "password is oauth2",
+  "o secret é sha256",
+  "token: 151643",
+  "token: 30 dias",
+  "token: 30min",
+  "Token: MIC-43",
+  "a senha é de 12 caracteres",
+  "api key: campo_api_key2",
+  "token: 27/12/2026",
+  "token: 2026-12-27",
+  "a chave secreta é a do item 3",
+  "password: opcional",
+  "O arquivo começa com -----BEGIN PRIVATE KEY----- e nunca entra no repositorio",
+  "token: explica o que e um token\ne onde fica guardado",
+  "caminho https://api2.cursor.sh/automations/webhook/\nDepois cole na pagina da central",
+  "senha:\n2026-12-27",
+  "Commits:\nc88aec67de379d1eb200e2bb63c551492d0fa5bf\n737a2eba39fa44474e5568873ba043108c9f1e05",
+  "npm install @openai/codex @anthropic-ai/sdk",
+  "CNPJ 11.222.333/0001-81 no rodape do site"
  ],
  "fixed_refused": [
   [
@@ -414,6 +594,54 @@
    [
     "{}"
    ]
+  ],
+  [
+   "app.py",
+   [
+    "API_",
+    "KEY = \"",
+    "ABCD1234",
+    "EFGH5678",
+    "\""
+   ]
+  ],
+  [
+   "deploy.yml",
+   [
+    "env:\n  SITE_",
+    "PASSWORD: \"",
+    "correto cavalo bateria",
+    "\""
+   ]
+  ],
+  [
+   ".env.example",
+   [
+    "SITE_",
+    "SECRET=",
+    "EXEMPLO",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N"
+   ]
+  ],
+  [
+   ".envrc",
+   [
+    "export BOT_",
+    "TOKEN=",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N"
+   ]
+  ],
+  [
+   "start.sh",
+   [
+    "ADMIN_",
+    "PASSWORD='$2b$10$",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N",
+    "'"
+   ]
   ]
  ],
  "fixed_fine": [
@@ -472,6 +700,18 @@
   [
    "package-lock.json",
    "{\"js-tokens\": \"4.0.0\"}"
+  ],
+  [
+   "start.sh",
+   "TOKEN=\"$1\"\nSECRET=$(cat /run/secret)"
+  ],
+  [
+   "app.py",
+   "token_type = \"Bearer\"\npassword_min_length = \"12\""
+  ],
+  [
+   "deploy.yml",
+   "env:\n  API_KEY: '' # fica no cofre"
   ]
  ]
 }

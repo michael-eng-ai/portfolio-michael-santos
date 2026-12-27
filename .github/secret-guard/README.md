@@ -12,20 +12,32 @@ Endereco de webhook, link que abre sem senha e convite de grupo contam como chav
 ## O que roda no GitHub, em cada push e em cada PR (`.github/workflows/secret-guard.yml`)
 
 1. A guarda funciona: `test_check.py`, com valores inventados que tem de reprovar e textos limpos que tem de passar.
-2. Nenhuma chave e nenhum endereco secreto: todos os commits novos, o titulo e o texto do PR. O que foi tirado depois ainda conta, porque continua no historico.
-3. So variavel no codigo: valor fixo onde deveria ter uma variavel, e arquivo que guarda chaves (`.env`, `.pem`, conta de servico).
+2. Em todos os commits novos, no titulo e no texto do PR: nenhuma chave, nenhum endereco secreto, nenhum valor fixo onde deveria ter uma variavel e nenhum arquivo que guarda chaves (`.env`, `.pem`, conta de servico). O que entrou e saiu entre dois commits ainda conta, porque continua no historico.
+3. So variavel no codigo, nos arquivos como estao agora.
 
 Diz o lugar e o tipo, e nunca o valor. Roda depois do envio: impede juntar, e nao a exposicao. O que impede o envio e o gancho, ligado uma vez em cada copia:
 
     git config core.hooksPath .github/secret-guard/hooks
 
+O gancho e uma camada a mais. Ele nao liga sozinho em copia nova, e quem quer pula. Olha o que esta preparado para o commit, e nao o arquivo no disco, e no envio compara com o lugar de destino. O teste vermelho so barra a juncao depois que a `main` exigir o `secret-guard`.
+
 ## Quando reprova
 
 - Chave de verdade: tire, troque no servico de origem no mesmo dia e avise o dono, sem repetir o valor. Depois comece uma branch limpa, porque o historico guarda o valor.
-- Exemplo: escreva EXEMPLO dentro do proprio valor, ou deixe vazio.
+- Exemplo: escreva EXEMPLO no lugar do valor, ou deixe vazio. A palavra ao lado de um valor que parece de verdade nao libera nada.
+- Valor inventado que precisa existir num teste: escreva em pedacos, ou ponha a marca dele (sha256) em `invented`, num PR so para isso. A lista da `main` tambem confere, entao a marca so vale depois de juntada.
 
 ## Uma lista so
 
 `patterns.json` e a unica lista. Os cinco repositorios levam uma copia igual desta pasta: mudou em um, copiar para os outros.
 
-Nao pega: senha solta, sem formato conhecido e sem o nome do lado; imagem; o que for escrito fora do GitHub.
+## O que fica fora
+
+A guarda e uma camada, e nao a prova de que nada escapou. Nao pega:
+
+- Senha so de letras escrita num texto ou no codigo, e chave sem formato conhecido e sem o nome do lado.
+- Chave codificada (base64) ou montada com pedacos na mesma linha.
+- Imagem, audio e arquivo compactado.
+- Endereco secreto de servico que nao esta na lista e que nao tem numero.
+- O que for escrito fora do GitHub e da central.
+- CPF, cartao e conta: so a central procura. Aqui vale a regra 9.

@@ -1,16 +1,23 @@
 {
  "about": "The one list of what may not be written: keys, and addresses that work as a key. Read by check.py and, through secrets.ts, by the function central. Only what JavaScript and Python read the same way.",
- "version": 1,
- "examples": "exemplo|example|placeholder|fake|falso|x{4,}|\\.\\.\\.|\\*{3}|\\$\\{|\\{\\{|seu[-_]|your[-_]|redacted",
+ "version": 2,
+ "examples": "exemplo|example|placeholder|fake|falso|inventad[oa]|x{4,}|\\.{3}|\\*{3,}|\\$\\{[^}]{0,80}\\}?|\\{\\{[^}]{0,80}(?:\\}\\})?|<[^>]{0,80}>|seu[-_]|your[-_]|redacted|change[-_]?me",
  "invented": [
-  "ac9dfed436551d3d7e4538838b73a6b420742ac64af2d43a25e3891a54e3ca8e"
+  "ac9dfed436551d3d7e4538838b73a6b420742ac64af2d43a25e3891a54e3ca8e",
+  "a71d77a44e34bbfb8389c54c6eed00c8f7779b1f10dfc226f41db28e1290b6ee",
+  "e3c3ee8e3a182742b7c32609e15be1f9de886df5a9f80e3b9eea115c65d47f6c",
+  "cabbdbcda6df2688a1d1fcdef49eb0393af868b1e0084826cf682faa61f47065",
+  "5ce358c0b8073d1638fd5e3dc99dec766dd518ecde5b1f804d9621e3b728170d",
+  "0863165be0892875ce7d01d1b94243c643f83d01eab3ba3a44d0d538b011b0ff",
+  "8bf91d809121cf687d8936b98fca5258f082ac10edb690be9cea814afea427de",
+  "3957b5b27be80afee2252c8b42bc1b25a38b9fc0e1096769c6bbb968a5b702b7"
  ],
  "fixed": {
   "about": "A name that asks for a variable, with a fixed value. In settings any value counts. In code only one between quotes that looks like a key: letters and digits, or small and capital letters. In the JSON of n8n, a header or a field with a fixed value counts too.",
   "names": "(?:[A-Za-z0-9]+[_-])*(?:secret|secret[_-]?key|token|password|passwd|senha|api[_-]?key|private[_-]?key|access[_-]?key|service[_-]?role[_-]?key|webhook[_-]?url|webhook|database[_-]?url|db[_-]?url|connection[_-]?string|dsn|clientSecret|apiKey|accessToken|authToken|botToken|webhookUrl|databaseUrl)",
   "settings": "(?:^|/)(?:\\.env[^/]*|[^/]*\\.env(?:\\.[^/]*)?|Dockerfile[^/]*|[^/]*\\.(?:ya?ml|toml|ini|cfg|conf|properties|tfvars|sh))$",
   "code": "\\.(?:py|[cm]?[jt]sx?|json|sql|html?|ipynb|rb|go|java|php|tf)$",
-  "variable": "^(?:$|\\$|%|<|\\{|\\[|\\(|=\\s*\\{\\{|process\\.|import\\.|Deno\\.|os\\.|env[.(]|secrets\\.|vars\\.|(?:null|none|true|false|undefined|read|write)$|sqlite:|sb_publishable_|pk_(?:live|test)_|sha\\d+-|[A-Z][A-Z0-9_]*$)|change[-_]?me",
+  "variable": "^(?:$|\\$(?:[A-Za-z_{(]|\\d(?![\\w$])|[@*]|$)|%[A-Z_]+%$|<[^>]*>$|\\{|\\[|\\(|=\\s*\\{\\{|process\\.|import\\.|Deno\\.|os\\.|env[.(]|secrets\\.|vars\\.|(?:null|none|true|false|undefined|read|write)$|sqlite:|sb_publishable_|pk_(?:live|test)_|sha(?:256|384|512)-|[A-Z]+\\d{0,2}(?:_[A-Z]*\\d{0,2})*$)",
   "never": "(?:^|/)(?:\\.env(?!.*(?:example|exemplo|sample|template))(?:\\.[^/]*)?|id_(?:rsa|dsa|ecdsa|ed25519)|[^/]*\\.(?:pem|p12|pfx|p8|keystore|jks|ppk)|(?:service[-_]?account|credentials|client_secret)[^/]*\\.json)$",
   "skipped": "(?:^|/)(?:[^/]*[-.]lock(?:\\.[^/]*)?|package-lock\\.json|bun\\.lockb?)$"
  },
@@ -19,7 +26,7 @@
    "id": "private-key",
    "kind": "key",
    "name": "chave privada",
-   "regex": "-----BEGIN [A-Z ]*PRIVATE KEY"
+   "regex": "-----BEGIN [A-Z ]*PRIVATE KEY(?: BLOCK)?-----(?:\\\\[nr]|\\s|[\\\"'+,])*[A-Za-z0-9+/=]{30,}"
   },
   {
    "id": "sk",
@@ -100,10 +107,17 @@
    "regex": "://[^\\s/:@\\\"'<>`]+:[^\\s/@\\\"'<>`]{3,}@"
   },
   {
-   "id": "named-in-text",
+   "id": "password-in-text",
    "kind": "key",
-   "name": "senha ou chave escrita no texto",
-   "regex": "\\b(?:senha|password|passwd|token|api[ _-]?key|chave (?:de api|secreta|privada)|secret|client[ _-]secret|codigo de (?:acesso|verificacao))\\b[^\\S\\n]*(?:[:=]|e|is)[^\\S\\n]*[\\\"'`]?(?=[^\\s\\\"'`]*\\d)[^\\s\\\"'`]{6,}",
+   "name": "senha escrita no texto",
+   "regex": "\\b(?:senha|password|passwd|codigo de (?:acesso|verificacao|entrada))\\b[\\\"'`*]{0,3}[^\\S\\n]*(?:[:=][^\\S\\n]*[\\\"'`*]{0,3}[^\\S\\n]*[\\\"'`*]{0,3}(?!v?\\d+[.,]\\d|\\d{1,4}[-/]\\d{1,2}[-/]\\d{1,4}|\\d+ ?(?:h|s|ms|min|minutos?|horas?|dias?|days?|hours?|minutes?|seconds?|kb|mb|k)(?![a-z0-9])|[a-z]{2,5}-\\d{1,5}(?![\\w-])|sha-?\\d|base64|md5|pbkdf|oauth|https?:)(?=[^\\s\\\"'`*]*\\d)[^\\s\\\"'`*]{4,}|(?:e|is)[^\\S\\n]+[\\\"'`*]{0,3}(?!v?\\d+[.,]\\d|\\d{1,4}[-/]\\d{1,2}[-/]\\d{1,4}|\\d+ ?(?:h|s|ms|min|minutos?|horas?|dias?|days?|hours?|minutes?|seconds?|kb|mb|k)(?![a-z0-9])|[a-z]{2,5}-\\d{1,5}(?![\\w-])|sha-?\\d|base64|md5|pbkdf|oauth|https?:)(?![a-z]+(?:[._-][a-z]+)*[._-]?\\d{1,3}(?![\\w-]))(?:\\d{4,8}(?![\\w-])|(?=(?:[^\\s\\\"'`*]*\\d){3})[^\\s\\\"'`*]{8,}))",
+   "where": "text"
+  },
+  {
+   "id": "key-in-text",
+   "kind": "key",
+   "name": "chave escrita no texto",
+   "regex": "\\b(?:token|api[ _-]?key|chave (?:de api|secreta|privada)|secret|client[ _-]secret)\\b[\\\"'`*]{0,3}[^\\S\\n]*(?:[:=][^\\S\\n]*[\\\"'`*]{0,3}[^\\S\\n]*[\\\"'`*]{0,3}(?!v?\\d+[.,]\\d|\\d{1,4}[-/]\\d{1,2}[-/]\\d{1,4}|\\d+ ?(?:h|s|ms|min|minutos?|horas?|dias?|days?|hours?|minutes?|seconds?|kb|mb|k)(?![a-z0-9])|[a-z]{2,5}-\\d{1,5}(?![\\w-])|sha-?\\d|base64|md5|pbkdf|oauth|https?:)(?![a-z]+(?:[._-][a-z]+)*[._-]?\\d{1,3}(?![\\w-]))(?=[^\\s\\\"'`*]*\\d)(?=[^\\s\\\"'`*]*[a-z])[^\\s\\\"'`*]{6,}|(?:e|is)[^\\S\\n]+[\\\"'`*]{0,3}(?!v?\\d+[.,]\\d|\\d{1,4}[-/]\\d{1,2}[-/]\\d{1,4}|\\d+ ?(?:h|s|ms|min|minutos?|horas?|dias?|days?|hours?|minutes?|seconds?|kb|mb|k)(?![a-z0-9])|[a-z]{2,5}-\\d{1,5}(?![\\w-])|sha-?\\d|base64|md5|pbkdf|oauth|https?:)(?![a-z]+(?:[._-][a-z]+)*[._-]?\\d{1,3}(?![\\w-]))(?=(?:[^\\s\\\"'`*]*\\d){3})(?=[^\\s\\\"'`*]*[a-z])[^\\s\\\"'`*]{8,})",
    "where": "text"
   },
   {
@@ -117,19 +131,19 @@
    "id": "maker-hook",
    "kind": "address",
    "name": "endereco de webhook",
-   "regex": "https?://(?:hooks\\.slack\\.com/[a-z]+/|(?:[a-z]+\\.)?discord(?:app)?\\.com/api/webhooks/\\d|hooks\\.zapier\\.com/hooks/|hook(?:\\.[a-z0-9-]+)*\\.(?:make|integromat)\\.com/[a-z0-9]{10,}|maker\\.ifttt\\.com/trigger/|(?:[a-z0-9-]+\\.)?webhook\\.office\\.com/)[^\\s\\\"'<>`)\\]]*"
+   "regex": "(?<![\\w.-])(?:https?://)?(?:hooks\\.slack\\.com/[a-z]+/|(?:[a-z]+\\.)?discord(?:app)?\\.com/api/webhooks/\\d|hooks\\.zapier\\.com/hooks/|hook(?:\\.[a-z0-9-]+)*\\.(?:make|integromat)\\.com/[a-z0-9]{10,}|maker\\.ifttt\\.com/trigger/|(?:[a-z0-9-]+\\.)?webhook\\.office\\.com/)[^\\s\\\"'<>`)\\]]*"
   },
   {
    "id": "ai-hook",
    "kind": "address",
    "name": "endereco que acorda uma IA",
-   "regex": "https?://(?:[a-z0-9-]+\\.)*(?:cursor\\.sh|cursor\\.com|grok\\.com|x\\.ai)/[^\\s\\\"'<>`)\\]]*webhooks?/[^\\s\\\"'<>`)\\]]{6,}|https?://api\\.anthropic\\.com/v1/claude_code/routines/trig_[A-Za-z0-9_-]{8,}"
+   "regex": "(?<![\\w.-])(?:https?://)?(?:[a-z0-9-]+\\.)*(?:cursor\\.sh|cursor\\.com|grok\\.com|x\\.ai)/(?:[^\\s\\\"'<>`)\\]]*/)?webhooks?/[^\\s\\\"'<>`)\\]\\\\]{6,}|(?<![\\w.-])(?:https?://)?api\\.anthropic\\.com/v1/claude_code/routines/trig_[A-Za-z0-9_-]{5,}"
   },
   {
    "id": "n8n-hook",
    "kind": "address",
    "name": "endereco de webhook do n8n",
-   "regex": "https?://(?:[^\\s/]*\\.up\\.railway\\.app|[^\\s/]*n8n[^\\s/]*)/webhook(?:-test)?/[^\\s\\\"'<>`)\\]]+"
+   "regex": "(?<![\\w.-])(?:https?://)?(?:[\\w.-]{0,100}\\.up\\.railway\\.app|[\\w.-]{0,100}n8n[\\w.-]{0,100})/webhook(?:-test)?/[^\\s\\\"'<>`)\\]]+"
   },
   {
    "id": "any-hook",
@@ -147,7 +161,7 @@
    "id": "group-invite",
    "kind": "address",
    "name": "convite do grupo do Telegram",
-   "regex": "https?://t\\.me/(?:\\+|joinchat/)[A-Za-z0-9_-]{10,}"
+   "regex": "(?<![\\w.-])(?:https?://)?t\\.me/(?:\\+|joinchat/)[A-Za-z0-9_-]{10,}"
   }
  ]
 }

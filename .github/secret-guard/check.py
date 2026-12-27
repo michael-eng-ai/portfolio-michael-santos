@@ -1,12 +1,12 @@
 """Stops keys, and addresses that work as a key, before they leave. Says the place and the kind, and never the value. Python only, nothing to install.
 
-  check.py staged             what is about to be committed
-  check.py push               what is about to be pushed (the pre-push hook gives the commits)
+  check.py staged             what is about to be committed, as it is in the index and not in the disk
+  check.py push REMOTE        what is about to be pushed and REMOTE does not have (the pre-push hook gives the commits)
   check.py range BASE HEAD    every commit between the two, because one that was taken out later is still in the history
   check.py text [FILE]        a text before it is posted, such as the body of a pull request
-  check.py files [PATH...]    files as they are now
+                              These three look for keys and secret addresses, for fixed values and for files that hold keys.
+  check.py files [PATH...]    keys and secret addresses in the files as they are now
   check.py fixed [PATH...]    fixed values where a variable belongs, and files that hold keys, in the files as they are now
-  check.py fixed --staged     the same, only in what is about to be committed
   check.py ts FILE            writes the list for the function central; with --same only sees if it is up to date
 """
 import hashlib
@@ -26,17 +26,18 @@ FIXED = LIST["fixed"]
 NEVER, SETTINGS, CODE, SKIPPED = (re.compile(FIXED[one], re.I) for one in ("never", "settings", "code", "skipped"))
 VARIABLE = re.compile(FIXED["variable"])
 NAME = rf"(?<![A-Za-z0-9]){FIXED['names']}"
-IN_SETTINGS = re.compile(rf"""^\s*(?:-\s+)?(?:export\s+|ENV\s+|ARG\s+)?["']?({NAME})["']?\s*[:=]\s*(["']?)([^\s"'#]+)\2""", re.I)
+IN_SETTINGS = re.compile(rf"""^\s*(?:-\s+)?(?:export\s+|ENV\s+|ARG\s+)?["']?({NAME})["']?\s*[:=]\s*(?:(["'])(.*?)\2|([^\s"'#][^#\n]*))""", re.I)
 IN_CODE = re.compile(rf"""({NAME})["']?\]?\s*(?::\s*[A-Za-z]+\s*)?[:=]\s*(["'`])([^\s"'`]{{8,}})\2""", re.I)
 IN_JSON = re.compile(rf"""["'](?:name|key)["']\s*:\s*["']((?:x-)?{FIXED['names']}|(?:[\w]+-)*authorization)["']\s*,\s*["']value["']\s*:\s*(["'])([^"']{{8,}})\2""", re.I)
 # Invented values of old commits, by their mark. Whoever adds one proves in the review that it opens nothing.
 INVENTED = set(LIST["invented"])
 ZERO = "0" * 40
-ADVICE = """
-Nada foi enviado. Tire o valor e escreva so o nome dele e onde fica guardado, como "webhook do Grok Build, na pagina da central".
-Se ele ja saiu daqui alguma vez, tirar nao basta: avise o dono, sem repetir o valor, para trocar no mesmo dia.
-Se for um exemplo, escreva EXEMPLO dentro do proprio valor."""
-
+AFTER = """
+Tire o valor e escreva so o nome dele e onde fica guardado, como "webhook do Grok Build, na pagina da central".
+Se for um exemplo, escreva EXEMPLO no lugar do valor, e nao ao lado dele."""
+ADVICE = "\nNada foi enviado." + AFTER
+ADVICE_TEXT = "\nNao publique este texto." + AFTER
+ADVICE_LATE = "\nIsto ja esta no repositorio. Se for de verdade, tirar nao basta: avise o dono, sem repetir o valor, para trocar no mesmo dia." + AFTER
 PLACES = """
 A chave fica no cofre do lugar que usa: Secrets do GitHub, variaveis do Railway ou da Vercel, ou o cofre do Supabase.
 No codigo entra so o nome da variavel. Num arquivo de exemplo, deixe o valor vazio ou escreva EXEMPLO dentro dele."""
@@ -46,79 +47,134 @@ def plain(text):
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).lower()
 
 
+def example(value):
+    """Said to be an example, and with nothing left that looks like a key when those words are taken out."""
+    rest = EXAMPLE.sub(" ", value)
+    return rest != value and sum(len(one) for one in re.findall(r"[A-Za-z0-9]{3,}", rest) if re.search(r"\d", one) and re.search(r"[A-Za-z]", one) or re.search(r"[a-z][A-Z]", one)) < 8
+
+
+def even(text):
+    """An address reads the same in capitals and with its slashes written in code."""
+    return re.sub(r"https?://[^\s/]*", lambda m: m.group(0).lower(), re.sub("%2f", "/", re.sub("%3a", ":", text, flags=re.I), flags=re.I), flags=re.I)
+
+
+def joined(first, then):
+    """The two lines as one, when the second is only the rest of a key or of an address. None when it is not."""
+    start, rest = re.sub(r"""\s*["'`]?\s*[+\\]?\s*$""", "", first), re.sub(r"""^\s*(?:[-*>|+]\s+)*["'`]?""", "", then)
+    rest = re.sub(r"""\s*["'`]?[;)]*\s*[+\\]?\s*$""", "", rest)
+    whole = re.search(r"[\w:=/.+-]$", start, re.A) and re.fullmatch(r"[A-Za-z0-9+/=_.~:%-]{6,}", rest)
+    return start + rest if whole and (re.search(r"\d", rest) or re.search(r"[a-z]", rest) and re.search(r"[A-Z]", rest)) else None
+
+
 def found(text, where):
-    """The kinds in this text. An example is let through only when the word is inside the value itself."""
-    kinds = []
+    """The kinds in this text."""
+    kinds, text = [], even(text)
     for name, label, only, rule in RULES:
         if only and only != where:
             continue
         looked = plain(text) if only == "text" else text
-        if any(not EXAMPLE.search(m.group(0)) and hashlib.sha256(m.group(0).encode()).hexdigest() not in INVENTED for m in rule.finditer(looked)):
+        if any(not example(m.group(0)) and hashlib.sha256(m.group(0).encode()).hexdigest() not in INVENTED for m in rule.finditer(looked)):
             kinds.append((name, label))
     return kinds
 
 
-def fixed(path):
+def fixed(path, block):
     """Where this file holds a value that belongs in a variable. Only the place and the name of the variable."""
-    if NEVER.search(path):
-        yield path, "este arquivo guarda chaves e nao pode ficar no repositorio"
-        return
     settings = bool(SETTINGS.search(path))
     if SKIPPED.search(path) or not settings and not CODE.search(path):
         return
-    text = Path(path).read_bytes().decode("utf-8", "replace")
-    held = [(at, m) for at, line in enumerate(text.split("\n"), 1) for m in (IN_SETTINGS.finditer(line) if settings else IN_CODE.finditer(line))]
-    held += [(text.count("\n", 0, m.start()) + 1, m) for m in IN_JSON.finditer(text)]
+    held = [(at, m) for at, line, new in block if new for m in (IN_SETTINGS.finditer(line) if settings else IN_CODE.finditer(line))]
+    text = "\n".join(line for _, line, _ in block)
+    for m in IN_JSON.finditer(text):
+        first, last = text.count("\n", 0, m.start()), text.count("\n", 0, m.end())
+        if any(new for _, _, new in block[first:last + 1]):
+            held.append((block[first][0], m))
     for at, m in held:
-        name, value = m.group(1), m.group(3)
-        if VARIABLE.search(value) or EXAMPLE.search(value) or hashlib.sha256(value.encode()).hexdigest() in INVENTED:
+        name, value = m.group(1), next((one for one in m.groups()[2:] if one is not None), "").strip()
+        if VARIABLE.search(value) or example(value) or hashlib.sha256(value.encode()).hexdigest() in INVENTED:
             continue
         if settings or re.search(r"[A-Za-z]", value) and re.search(r"\d", value) or re.search(r"[a-z]", value) and re.search(r"[A-Z]", value):
-            yield f"{path}:{at}", f"valor fixo em {name}, onde deveria ter uma variavel"
+            yield at, f"valor fixo em {name}, onde deveria ter uma variavel"
+
+
+def look(path, block, where, leaks=True, values=True):
+    """What is wrong in lines that come one after the other. Each one is (number, text, if it is new). A key split in lines is seen as one."""
+    if values and NEVER.search(path):
+        yield block[0][0], "este arquivo guarda chaves e nao pode ficar no repositorio"
+        return
+    if leaks:
+        for i, (at, line, new) in enumerate(block):
+            seen = {label for _, label in found(line, where)}
+            if new:
+                yield from ((at, label) for label in sorted(seen))
+            whole, any_new = line, new
+            for number, then, also in block[i + 1:i + 5]:
+                whole, any_new = joined(whole, then), any_new or also
+                if not whole:
+                    break
+                more = {label for _, label in found(whole, where)} - seen - ({label for _, label in found(then, where)})
+                if any_new:
+                    yield from ((at, f"{label}, em mais de uma linha") for label in sorted(more))
+                seen |= more
+    if values:
+        yield from fixed(path, block)
 
 
 def git(*args):
-    done = subprocess.run(["git", *args], capture_output=True)
+    done = subprocess.run(["git", "-c", "core.quotePath=false", *args], capture_output=True)
     if done.returncode:
         sys.exit(f"check.py: git {args[0]} failed, so nothing was checked")
     return done.stdout.decode("utf-8", "replace")
 
 
-def added(patch, commit=""):
-    """The lines that a patch adds, with the file and the number of each one."""
-    path, number, inside = "", 0, False
+# Some lines around, so that a key completed in another commit is seen. --text, so that a file that says it is binary is not a way around.
+PATCH = ["--unified=4", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames", "--text", "--src-prefix=a/", "--dst-prefix=b/"]
+
+
+def blocks(patch):
+    """The pieces of a patch: the file, and its lines as (number, text, if it is new)."""
+    path, block, inside, number = "", [], False, 0
     for line in patch.split("\n"):
-        if line.startswith("diff --git "):
-            path, inside = "", False
+        if line.startswith("diff --git ") or line.startswith("@@"):
+            if path and any(new for _, _, new in block):
+                yield path, block
+            block, inside = [], line.startswith("@@")
+            if inside:
+                number = int(re.search(r"\+(\d+)", line).group(1)) - 1
+            else:
+                path = ""
         elif not inside and line.startswith("+++ "):
             path = line[4:].strip().strip('"').removeprefix("b/")
-        elif line.startswith("@@"):
-            inside, number = True, int(re.search(r"\+(\d+)", line).group(1)) - 1
-        elif inside and line.startswith("+"):
+        elif inside and line[:1] in ("+", " "):
             number += 1
-            yield f"{commit}{path}:{number}", line[1:]
-        elif inside and line.startswith(" "):
-            number += 1
+            block.append((number, line[1:], line[0] == "+"))
+    if path and any(new for _, _, new in block):
+        yield path, block
 
 
-def lines(text, name):
-    return ((f"{name}:{at}", one) for at, one in enumerate(text.split("\n"), 1))
+def whole(text):
+    return [(at, one, True) for at, one in enumerate(text.split("\n"), 1)]
 
 
 def commits(names):
     for name in names:
         short = name[:7]
-        yield from lines(git("log", "-1", "--format=%B", name), f"{short} mensagem do commit")
-        # -m, so that what a merge brings in by hand is seen too. --text, so that a file that says it is binary is not a way around.
-        yield from added(git("show", "-m", "--first-parent", "--format=", "--unified=0", "--no-color", "--no-ext-diff", "--no-textconv", "--text", "--src-prefix=a/", "--dst-prefix=b/", name), f"{short} ")
+        for at, label in look("", whole(git("log", "-1", "--format=%B", name)), "code", values=False):
+            yield f"{short} mensagem do commit:{at}", label
+        # -m, so that what a merge brings in by hand is seen too.
+        for path, block in blocks(git("show", "-m", "--first-parent", "--format=", *PATCH, name)):
+            for at, label in look(path, block, "code"):
+                yield f"{short} {path}:{at}", label
 
 
-def pushed():
-    names = []
+def pushed(remote):
+    """The commits that this place does not have yet. With a place that has no name here, all of them."""
+    names, known = [], remote in git("remote").split()
     for line in sys.stdin.read().splitlines():
         _, new, _, old = line.split()
         if new != ZERO:
-            names += git("rev-list", new, "--not", "--remotes", *([old] if old != ZERO and subprocess.run(["git", "cat-file", "-e", old], capture_output=True).returncode == 0 else [])).split()
+            has_old = old != ZERO and subprocess.run(["git", "cat-file", "-e", old], capture_output=True).returncode == 0
+            names += git("rev-list", new, *(["--not", f"--remotes={remote}"] if known else []), *([f"^{old}"] if has_old else [])).split()
     return list(dict.fromkeys(names))
 
 
@@ -138,40 +194,29 @@ def main(args):
             sys.exit(0 if target.read_text(encoding="utf-8") == typescript() else f"check.py: {target} is not the one of patterns.json")
         target.write_text(typescript(), encoding="utf-8")
         return
-    if what == "fixed":
-        listing = ["diff", "--cached", "--name-only", "-z"] if rest == ["--staged"] else ["ls-files", "-z"]
-        if not rest or rest == ["--staged"]:
-            os.chdir(git("rev-parse", "--show-toplevel").strip())
-            rest = git(*listing).split("\0")
-        bad = [pair for one in rest if one and Path(one).is_file() for pair in fixed(one)]
-        for place, why in bad:
-            print(f"{place}: {why}")
-        if bad:
-            sys.exit(PLACES)
-        print("Nenhum valor fixo onde deveria ter uma variavel.")
-        return
-    where = "code"
+    text = lambda one: Path(one).read_bytes().decode("utf-8", "replace")  # noqa: E731
+    advice = ADVICE_LATE
     if what == "staged":
-        source = added(git("diff", "--cached", "--unified=0", "--no-color", "--no-ext-diff", "--no-textconv", "--text", "--src-prefix=a/", "--dst-prefix=b/"))
+        bad, advice = [(f"{path}:{at}", label) for path, block in blocks(git("diff", "--cached", *PATCH)) for at, label in look(path, block, "code")], ADVICE
     elif what == "push":
-        source = commits(pushed())
+        bad, advice = list(commits(pushed(rest[0] if rest else ""))), ADVICE
     elif what == "range" and len(rest) == 2:
-        source = commits(git("rev-list", f"{rest[0]}..{rest[1]}").split())
+        bad = list(commits(git("rev-list", f"{rest[0]}..{rest[1]}").split()))
     elif what == "text":
-        where, source = "text", lines(Path(rest[0]).read_text(encoding="utf-8") if rest else sys.stdin.read(), "texto")
-    elif what == "files":
+        bad, advice = [(f"texto:{at}", label) for at, label in look("", whole(Path(rest[0]).read_text(encoding="utf-8") if rest else sys.stdin.read()), "text", values=False)], ADVICE_TEXT
+    elif what in ("files", "fixed"):
         if not rest:
             os.chdir(git("rev-parse", "--show-toplevel").strip())
         names = rest or [one for one in git("ls-files", "-z").split("\0") if one]
-        source = (pair for one in names if Path(one).is_file() for pair in lines(Path(one).read_bytes().decode("utf-8", "replace"), one))
+        bad = [(f"{one}:{at}", label) for one in names if Path(one).is_file() for at, label in look(one, whole(text(one)), "code", leaks=what == "files", values=what == "fixed")]
+        advice = PLACES if what == "fixed" else advice
     else:
         sys.exit(__doc__)
-    bad = [(place, label) for place, line in source for _, label in found(line, where)]
     for place, label in bad:
         print(f"{place}: {label}")
     if bad:
-        sys.exit(ADVICE)
-    print("Nenhuma chave e nenhum endereco secreto.")
+        sys.exit(advice + PLACES if advice is not PLACES else PLACES)
+    print("Nada encontrado.")
 
 
 if __name__ == "__main__":

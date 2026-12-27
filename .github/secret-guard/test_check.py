@@ -20,12 +20,18 @@ def see(name, right):
         print("FAILED", name)
 
 
+KIND = {name: label for name, label, _, _ in check.RULES}
+
+
+def said(text, where):
+    return [label for _, label in check.look("", check.whole(text), where, values=False)]
+
+
 for where in ("text", "code"):
     for rule, pieces in CASES["refused"] + CASES[f"refused_in_{where}"]:
-        see(f"{where}: {rule} is refused", rule in [one[0] for one in check.found("".join(pieces), where)])
-        see(f"{where}: {rule} said to be an example is fine or still refused, and never breaks", isinstance(check.found("".join(pieces) + "EXEMPLO", where), list))
+        see(f"{where}: {rule} is refused: {pieces[0]}", any(label.startswith(KIND[rule]) for label in said("".join(pieces), where)))
     for text in CASES["fine"]:
-        see(f"{where}: fine: {text}", not check.found(text, where))
+        see(f"{where}: fine: {text}", not said(text, where))
 
 VALUE = "".join(next(p for r, p in CASES["refused"] if r == "ai-hook"))
 SECRET = VALUE.split("webhook/")[1].strip("`")
@@ -54,6 +60,7 @@ with tempfile.TemporaryDirectory() as home:
     git("add", "-A")
     seen = guard("staged")
     see("staged: refused, with the place", seen.returncode == 1 and "spec.md:3: endereco que acorda uma IA" in seen.stdout)
+    see("staged: says that nothing went out", "Nada foi enviado" in seen.stderr)
     see("the value is never said", SECRET not in seen.stdout + seen.stderr)
     see("the hook stops the commit", git("commit", "-qm", "leak").returncode != 0)
 
@@ -87,6 +94,30 @@ with tempfile.TemporaryDirectory() as home:
     see("fixed: a tree with only variables passes", guard("fixed").returncode == 0)
     git("add", "-Af")
     see("fixed: the hook stops the commit", git("commit", "-qm", "fixed").returncode != 0 and guard("fixed").returncode == 1)
+    # What the reviews of GPT and Grok Build found, on 27/12/2026.
+    held = "".join(CASES["fixed_refused"][0][1]) + "\n"
+    git("checkout", "-qfB", "index", "main"), (there / "app.py").write_text(held), git("add", "app.py"), (there / "app.py").write_text("ok = 1\n")
+    see("the index is looked at, and not the disk", guard("staged").returncode == 1 and git("commit", "-qm", "x").returncode != 0)
+    git("add", "app.py"), (there / "app.py").write_text(held)
+    see("what is only in the disk does not stop the commit", guard("staged").returncode == 0)
+    git("checkout", "-qfB", "passing", "main"), (there / "app.py").write_text(held), git("add", "-A"), git("commit", "-qnm", "in"), git("rm", "-q", "-f", "app.py"), git("commit", "-qnm", "out")
+    seen = guard("range", "main", "passing")
+    see("a fixed value that came and went is seen", seen.returncode == 1 and "app.py:1: valor fixo" in seen.stdout and guard("fixed").returncode == 0)
+    see("range: says that it is already there", "ja esta no repositorio" in seen.stderr)
+    see("the hook stops it before it leaves", git("push", "-q", "origin", "passing").returncode != 0)
+    other = Path(home) / "other.git"
+    run("git", "init", "-q", "--bare", str(other)), git("remote", "add", "other", str(other)), git("push", "-q", "--no-verify", "other", "passing")
+    see("what is in another place is still new for this one", git("push", "-q", "origin", "passing").returncode != 0)
+    git("fetch", "-q", "other")
+    see("and still after it is known there", git("push", "-q", "origin", "passing").returncode != 0)
+    see("what this place already has does not stop it again", git("push", "-q", "other", "passing:copy").returncode == 0)
+    see("a place with no name here gets everything looked at", git("push", "-q", str(far), "passing").returncode != 0)
+    first, then = "".join(next(p for r, p in CASES["refused"] if r == "github"))[:20], "a1b2c3d4e5a1b2c3d4e5"
+    git("checkout", "-qfB", "halves", "main"), (there / "h.md").write_text(first + "\n"), git("add", "-A"), git("commit", "-qnm", "one half"), (there / "h.md").write_text(first + "\n" + then + "\n"), git("commit", "-qnam", "the other")
+    see("a key completed by the next commit is seen", guard("range", "main", "halves").returncode == 1)
+    git("checkout", "-qfB", "moved", "main"), (there / "a.py").write_text("ok = 1\n" * 30), git("add", "-A"), git("commit", "-qnm", "a"), git("mv", "a.py", ".env.local"), git("commit", "-qnm", "b")
+    see("a file that is only renamed to one of keys is seen", guard("range", "main", "moved").returncode == 1)
+    git("checkout", "-qf", "main")
     see("text: refused and fine", guard("text", text=f"olha {VALUE}").returncode == 1 and guard("text", text="tudo certo").returncode == 0)
     see("a range that does not exist is not a yes", guard("range", "main", "nothing").returncode != 0)
     see("deleting a branch far away is not stopped", git("push", "-q", "origin", ":clean").returncode == 0)
