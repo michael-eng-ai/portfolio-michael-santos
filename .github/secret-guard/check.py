@@ -36,6 +36,8 @@ INVENTED = set(LIST["invented"])
 ZERO = "0" * 40
 # What a person does not see and that would hide a key: the same signs that door.ts takes out.
 UNSEEN = re.compile("[\0-\x08\x0b-\x1f\x7f-\x9f\xad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0\ufff0-\ufffb\U000e0000-\U000e0fff\u2800\U0001d173-\U0001d17a]")
+# What could break a line of a log.
+CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]")
 AFTER = """
 Tire o valor e escreva so o nome dele e onde fica guardado, como "webhook do Grok Build, na pagina da central".
 Se for um exemplo, escreva EXEMPLO no lugar do valor, e nao ao lado dele."""
@@ -113,18 +115,24 @@ def fixed(path, block):
             yield at, f"valor fixo em {safe(name)}, onde deveria ter uma variavel"
 
 
+def in_name(path):
+    """The kinds in the name of a file, as it is and without the signs that are not seen in it. Who refuses it and who writes it in a log ask here."""
+    return list(dict.fromkeys(found(path, "both") + found(CONTROL.sub("", path), "both")))
+
+
 def named(path, leaks=True, values=True):
     """What is wrong in the name of the file itself, also of an empty one."""
     if leaks:
-        yield from (f"{label}, no nome do arquivo" for _, label in found(path, "both"))
+        yield from (f"{label}, no nome do arquivo" for _, label in in_name(path))
     if values and NEVER.search(path):
         yield "este arquivo guarda chaves e nao pode ficar no repositorio"
 
 
 def safe(path):
     """The name as it may be written in a log: a piece that holds a key is taken out, and nothing in it can start a line."""
-    said = "/".join("[nome retirado]" if found(one, "both") else one for one in re.sub(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]", "?", path.replace("::", "?").replace("##", "?")).split("/"))
-    return "[nome retirado]" if found(said, "both") else said
+    kept = "/".join("[nome retirado]" if in_name(one) else one for one in path.split("/"))
+    said = CONTROL.sub("?", kept.replace("::", "?").replace("##", "?"))
+    return "[nome retirado]" if in_name(kept) or in_name(said) else said
 
 
 def look(path, block, where, leaks=True, values=True):

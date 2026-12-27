@@ -138,6 +138,16 @@ with tempfile.TemporaryDirectory() as home:
         git("commit", "-qnm", "x"), seen.append(guard("range", "main", f"name{at}")), seen.append(guard("files"))
         see(f"a key in the name of a file is seen, number {at}", all(one.returncode == 1 and "no nome do arquivo" in one.stdout for one in seen))
         see(f"and the log never repeats it, number {at}", not any(inside in one.stdout + one.stderr or inside[4:] in one.stdout + one.stderr or "\n::" in one.stdout for one in seen))
+    # What both found in the third reading: a sign that is not seen, in the middle of the key, hid it from who writes the log.
+    start, end = inside[:len(inside) // 2], inside[len(inside) // 2:]
+    names = [f"{start}{sign}{end}.md" for sign in ("\x01", "\x1b", "\x7f", "\x85", "\t", "\n", "\u2028", "\u200b", "\x01\u200b")] + [f"a/{start}\x01{end}/b.md", f"::{start}\x02{end}##.md", f"{start}\x01{end}/.env", "x\x01y/" + f"{start}\x01{end}.py"]
+    for at, name in enumerate(names):
+        git("checkout", "-qfB", f"unseen{at}", "main"), (there / name).parent.mkdir(parents=True, exist_ok=True), (there / name).write_text(held), git("add", "-Af")
+        seen = [guard("staged"), guard("fixed")]
+        git("commit", "-qnm", "x"), seen.append(guard("range", "main", f"unseen{at}")), seen.append(guard("files"))
+        see(f"a key with a sign that is not seen in the name of a file is refused, number {at}", all(one.returncode == 1 for one in (seen[0], *seen[2:])) and all("no nome do arquivo" in one.stdout for one in (seen[0], *seen[2:])))
+        see(f"and no piece of it is in the log, number {at}", not any(piece in one.stdout + one.stderr for one in seen for piece in (start[4:], end)))
+    see("a name with such a sign and no key is still said", check.safe("notes/a\x01b.md") == "notes/a?b.md" and check.safe("a/b.md") == "a/b.md")
     git("checkout", "-qfB", "command", "main"), (there / "::warning::oi.yml").write_text("DB_PASS" + "WORD: segredinho\n"), (there / "a##[error]b.yml").write_text("DB_PASS" + "WORD: segredinho\n"), git("add", "-A")
     see("a name of a file is not a command for the log", all(one.returncode == 1 and "::warning" not in one.stdout and "##[" not in one.stdout for one in (guard("staged"), guard("fixed"))))
     git("checkout", "-qfB", "renamed", "main"), (there / "r.md").write_text("ok\n"), git("add", "-A"), git("commit", "-qnm", "a"), git("mv", "r.md", f"{inside}.md"), git("commit", "-qnm", "b"), git("mv", f"{inside}.md", "s.md"), git("commit", "-qnm", "c")
