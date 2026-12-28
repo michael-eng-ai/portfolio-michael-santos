@@ -1,0 +1,27 @@
+{
+  "slug": "article-dbt-incremental-models-handling-late-arriving-facts",
+  "sourceType": "article",
+  "sourceSlug": "dbt-incremental-models-handling-late-arriving-facts",
+  "status": "draft",
+  "generatedAt": "2026-12-28T11:35:08.596Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/dbt-incremental-models-handling-late-arriving-facts.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/dbt-incremental-models-handling-late-arriving-facts?utm_source=linkedin&utm_medium=social&utm_campaign=dbt-incremental-models-handling-late-arriving-facts&utm_content=en",
+    "pt": "https://michael.business/pt/articles/dbt-incremental-models-handling-late-arriving-facts?utm_source=linkedin&utm_medium=social&utm_campaign=dbt-incremental-models-handling-late-arriving-facts&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/gcp-dbt-modern-data-stack"
+  },
+  "locales": {
+    "en": {
+      "hook": "dbt incremental models can miss late-arriving facts and understate revenue.",
+      "body": "Set a replay window, test corrections, and reconcile financial totals.",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Modelos incrementais dbt podem ignorar fatos atrasados e reduzir a receita apurada.",
+      "body": "Defina uma janela de reprocessamento e reconcilie os totais.",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}

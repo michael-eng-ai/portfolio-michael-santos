@@ -1,0 +1,29 @@
+{
+  "slug": "article-dbt-incremental-models-handling-late-arriving-facts",
+  "sourceType": "article",
+  "sourceSlug": "dbt-incremental-models-handling-late-arriving-facts",
+  "status": "draft",
+  "generatedAt": "2026-12-28T11:35:09.469Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/dbt-incremental-models-handling-late-arriving-facts.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/dbt-incremental-models-handling-late-arriving-facts?utm_source=x&utm_medium=social&utm_campaign=dbt-incremental-models-handling-late-arriving-facts&utm_content=en",
+    "pt": "https://michael.business/pt/articles/dbt-incremental-models-handling-late-arriving-facts?utm_source=x&utm_medium=social&utm_campaign=dbt-incremental-models-handling-late-arriving-facts&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/gcp-dbt-modern-data-stack"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "dbt incremental models can miss late-arriving facts and understate revenue.…\n\nhttps://michael.business/en/articles/dbt-incremental-models-handling-late-arriving-facts?utm_source=x&utm_medium=social&utm_campaign=dbt-incremental-models-handling-late-arriving-facts&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/gcp-dbt-modern-data-stack"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Modelos incrementais dbt podem ignorar fatos atrasados e reduzir a receita a…\n\nhttps://michael.business/pt/articles/dbt-incremental-models-handling-late-arriving-facts?utm_source=x&utm_medium=social&utm_campaign=dbt-incremental-models-handling-late-arriving-facts&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/gcp-dbt-modern-data-stack"
+      ]
+    }
+  }
+}
