@@ -1,0 +1,887 @@
+{
+ "about": "Invented values, in pieces, so that this file does not stop itself. Read by the tests in Python and of the central.",
+ "refused": [
+  [
+   "maker-hook",
+   [
+    "https://hooks.slack",
+    ".com/services/T0AB12/B0CD34/",
+    "Zq7Lm2Xv9Kt4Rb8N",
+    "?token=${TOKEN}"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hook.eu2.make",
+    ".com/",
+    "zq7lm2xv9kt4rb8nabcd",
+    "?key=sua-chave-exemplo"
+   ]
+  ],
+  [
+   "n8n-hook",
+   [
+    "https://n8n-livros.up.rail",
+    "way.app/webhook/",
+    "gestor?token=EXEMPLO"
+   ]
+  ],
+  [
+   "stripe",
+   [
+    "wh",
+    "sec_",
+    "Zq7Lm2Xv9Kt4Rb8Nabcd1",
+    "/exemplo"
+   ]
+  ],
+  [
+   "url-password",
+   [
+    "postgres://app",
+    ":${DB_PASS:-",
+    "Zq7Lm2Xv9Kt4Rb8N",
+    "}@db/x"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_a1b2c3d4e5⠀a1b2c3d4",
+    "𝅳e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "bearer",
+   [
+    "Authorization: Bea",
+    "rer ",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_example",
+    "abcdefghijklmnopqrst"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_abcdefghijk",
+    "exemplo",
+    "lmnopqrstuv"
+   ]
+  ],
+  [
+   "slack",
+   [
+    "xo",
+    "xb-fake-",
+    "abcdefghijklmnop"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hooks.slack",
+    ".com/services/TEXEMPLO/BABCDEFGH/",
+    "abcdefghijklmnop"
+   ]
+  ],
+  [
+   "url-password",
+   [
+    "postgres://exemplo",
+    ":",
+    "minhasenhadeverdade",
+    "@db/x"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_a1b2c3​d4e5a1b2",
+    "⁠c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "sk",
+   [
+    "use sk-",
+    "ant-oat01-",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "sk",
+   [
+    "sk-",
+    "proj-",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "stripe",
+   [
+    "sk_",
+    "live_",
+    "a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "stripe",
+   [
+    "whsec",
+    "_",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "sk-hex",
+   [
+    "sk",
+    "_",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "github",
+   [
+    "ghp",
+    "_",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "github",
+   [
+    "github",
+    "_pat_",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "supabase",
+   [
+    "sb",
+    "_secret_",
+    "a1b2c3d4e5"
+   ]
+  ],
+  [
+   "aws",
+   [
+    "AK",
+    "IA",
+    "ABCDEFGH12345678"
+   ]
+  ],
+  [
+   "slack",
+   [
+    "xo",
+    "xb-",
+    "a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "google",
+   [
+    "AI",
+    "za",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "jwt",
+   [
+    "ey",
+    "J",
+    "a1b2c3d4e5a1b2c3d4e5",
+    ".ey",
+    "J",
+    "a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "telegram-bot",
+   [
+    "12345678",
+    "9:",
+    "AA",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5",
+    "abc"
+   ]
+  ],
+  [
+   "telegram-bot",
+   [
+    "https://api.telegram.org/bot",
+    "123456789",
+    ":",
+    "AA",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5",
+    "abc/getMe"
+   ]
+  ],
+  [
+   "other-makers",
+   [
+    "lin",
+    "_api_",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "bearer",
+   [
+    "Authorization: Bea",
+    "rer ",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "url-password",
+   [
+    "postgres://user",
+    ":",
+    "s3nha",
+    "@",
+    "db.interno:5432/x"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "URL: `https://api2.cursor",
+    ".sh/automations/webhook/",
+    "9a8b7c6d-0000-4000-8000-000000000002`"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "https://www.cursor",
+    ".com/api/webhook/",
+    "a1b2c3d4e5"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "https://api.anthropic.com/v1/claude_code/routines/tr",
+    "ig_01",
+    "a1b2c3d4e5",
+    "/fire"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hooks.slack",
+    ".com/services/T000/B000/",
+    "a1b2c3d4e5"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://discord",
+    ".com/api/webhooks/",
+    "1234567890/",
+    "a1b2c3d4e5"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hook.eu2.make",
+    ".com/",
+    "a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "n8n-hook",
+   [
+    "https://n8n-livros.up.rail",
+    "way.app/webhook/",
+    "gestor"
+   ]
+  ],
+  [
+   "any-hook",
+   [
+    "https://servico.com.br/v1/hooks/",
+    "9f8e7d6c5b4a"
+   ]
+  ],
+  [
+   "signed-link",
+   [
+    "https://x.supabase.co/storage/v1/object/sign/a.pdf?tok",
+    "en=",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "group-invite",
+   [
+    "https://t",
+    ".me/+",
+    "a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "group-invite",
+   [
+    "https://t",
+    ".me/join",
+    "chat/",
+    "a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "private-key",
+   [
+    "-----BEGIN RSA PRI",
+    "VATE KEY-----\n",
+    "MIIEowIBAAKCAQEAa1b2c3d4e5a1b2c3d4e5a1b2c3d4e5",
+    "\n-----END"
+   ]
+  ],
+  [
+   "private-key",
+   [
+    "\"-----BEGIN PRI",
+    "VATE KEY-----",
+    "\\n",
+    "MIIEowIBAAKCAQEAa1b2c3d4e5a1b2c3d4e5a1b2c3d4e5\""
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "HTT",
+    "PS://API2.Cursor",
+    ".sh/automations/webhook/",
+    "9a8b7c6d-0000-4000-8000-000000000002"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "api2.cursor",
+    ".sh/automations/webhook/",
+    "9a8b7c6d-0000-4000-8000-000000000002"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "https://api2.cursor",
+    ".sh/automations%2Fwebhook%2F",
+    "9a8b7c6d-0000-4000-8000-000000000002"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "https://api.anthropic.com/v1/claude_code/routines/tr",
+    "ig_0",
+    "1abc",
+    "/fire"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_EXEMPLO",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_",
+    "a1b2c3d4e5a1b2c3d4e5",
+    "exemplo",
+    "a1b2c3d4e5"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hooks.slack",
+    ".com/services/T000/B000/exemplo",
+    "a1b2c3d4e5"
+   ]
+  ],
+  [
+   "github",
+   [
+    "const key = \"gh",
+    "p_",
+    "a1b2c3d4e5",
+    "\" +\n  \"",
+    "a1b2c3d4e5a1b2c3d4e5",
+    "\";"
+   ]
+  ],
+  [
+   "github",
+   [
+    "gh",
+    "p_",
+    "a1b2c3d4e5a1b2c3d4e5",
+    "\n",
+    "a1b2c3d4e5a1b2c3d4e5"
+   ]
+  ],
+  [
+   "ai-hook",
+   [
+    "https://api2.cursor",
+    ".sh/automations/webhook/\n",
+    "9a8b7c6d-0000-4000-8000-000000000002"
+   ]
+  ],
+  [
+   "maker-hook",
+   [
+    "https://hooks.slack",
+    ".com/services/T000/B000/\\\n",
+    "a1b2c3d4e5ZZ"
+   ]
+  ]
+ ],
+ "refused_in_text": [
+  [
+   "password-in-text",
+   [
+    "DB_PASS",
+    "WORD=",
+    "Zq7Lm2Xv9Kt4Rb8N"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "export ADMIN_SEN",
+    "HA=",
+    "Zq7Lm2Xv9Kt4Rb8N"
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "N8N_API_",
+    "KEY=",
+    "Zq7Lm2Xv9Kt4Rb8N"
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "GROK_TO",
+    "KEN = \"",
+    "Zq7Lm2Xv9Kt4Rb8N",
+    "\""
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "secret_",
+    "key: ",
+    "Zq7Lm2Xv9Kt4Rb8N"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "senha: <",
+    "Zq7Lm2Xv9Kt4Rb8N",
+    ">"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "a senha é ",
+    "abc12345x"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "**Senha:** ",
+    "maria12"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "Senha: ",
+    "82736455"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "senha:\n",
+    "q1w2e3r4t5"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "o código de verificação é ",
+    "482913"
+   ]
+  ],
+  [
+   "password-in-text",
+   [
+    "the password is `",
+    "Zq7Lm2Xv9",
+    "`"
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "token: ",
+    "q1w2e3r4t5"
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "Chave de API = ",
+    "q1w2e3r4t5"
+   ]
+  ],
+  [
+   "key-in-text",
+   [
+    "o token é ",
+    "q1w2e3r4t5"
+   ]
+  ]
+ ],
+ "refused_in_code": [
+  [
+   "named-in-code",
+   [
+    "API_KEY = '",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5",
+    "'"
+   ]
+  ],
+  [
+   "named-in-code",
+   [
+    "\"client_secret\": \"",
+    "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5",
+    "\""
+   ]
+  ]
+ ],
+ "fine": [
+  "DB_PASSWORD=${DB_PASSWORD}",
+  "GROK_TOKEN=EXEMPLO",
+  "N8N_API_KEY=<sua-chave>",
+  "postgres://app:${DB_PASS}@db/x",
+  "SITE_TOKEN: ${{ secrets.SITE_TOKEN }}",
+  "https://hooks.slack.com/services/EXEMPLO?token=EXEMPLO",
+  "ghp_your_token_here_exemplo",
+  "token de exemplo: ghp_xxxxxxxxxxxxxxxxxxxxxxxx",
+  "sk-ant-api03-EXEMPLO-de-chave-aqui",
+  "https://hooks.slack.com/services/EXEMPLO",
+  "Authorization: Bearer EXEMPLO-de-token-v1-aqui-na-api",
+  "Senha do placar: trocada duas vezes",
+  "O webhook do Grok Build fica na página da central",
+  "Troque o token do bot hoje",
+  "a chave é guardada no Vault do Supabase",
+  "docs: https://linear.app/developers/webhooks",
+  "https://docs.github.com/en/webhooks/webhook-events-and-payloads#pull_request",
+  "https://code.claude.com/docs/en/routines#add-an-api-trigger",
+  "https://docs.grok.com/grok-bot/routine-triggers",
+  "host api2.cursor.sh, caminho /automations/webhook/ e o resto fica no cofre",
+  "POST https://api2.cursor.sh/automations/webhook/<endereco>",
+  "https://api.anthropic.com/v1/claude_code/routines/{id}/fire",
+  "Authorization: Bearer <segredo>",
+  "Authorization: Bearer ${token}",
+  "postgres://usuario:EXEMPLO-senha@localhost/banco",
+  "https://github.com/dono/projeto/blob/ef32e72294719ba5ffc8e7b5b12efe4411c07b4a/_cloud/supabase/functions/central/telegram.ts",
+  "https://linear.app/equipe/issue/ABC-40/spec-da-ponte#comment-3c24a6b6",
+  "https://abcdefghijklmnopqrst.supabase.co/functions/v1/central",
+  "https://pagina-do-dono.vercel.app/central",
+  "https://github.com/dono/projeto/pull/15",
+  "commit c88aec67de379d1eb200e2bb63c551492d0fa5bf",
+  "sk_cliente_dimensao_2024 e fk_pedido_cliente_2024",
+  "pip install sk-learn-contrib",
+  "MIC-27, 27/12/2026 18:08, R$ 9,00, versão 1.2.3",
+  "https://loja.gumroad.com/l/rules?variant=skills&ref=x",
+  "https://t.me/BotFather",
+  "https://www.youtube.com/watch?v=dQw4w9WgXcQ&key=curto1",
+  "sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p",
+  "https://hooks.exemplo.com.br/hooks/EXEMPLO",
+  "https://exemplo.invalid/webhook",
+  "o token é válido por 30dias",
+  "o token é válido até 2027",
+  "password is required since v2.1",
+  "o token é 24h",
+  "o token é v2",
+  "token: v1.12.0",
+  "token: 2.1.0-beta3",
+  "o token é user_id2",
+  "the token is step2_token",
+  "password is oauth2",
+  "o secret é sha256",
+  "token: 151643",
+  "token: 30 dias",
+  "token: 30min",
+  "Token: MIC-43",
+  "a senha é de 12 caracteres",
+  "api key: campo_api_key2",
+  "token: 27/12/2026",
+  "token: 2026-12-27",
+  "a chave secreta é a do item 3",
+  "password: opcional",
+  "O arquivo começa com -----BEGIN PRIVATE KEY----- e nunca entra no repositorio",
+  "token: explica o que e um token\ne onde fica guardado",
+  "caminho https://api2.cursor.sh/automations/webhook/\nDepois cole na pagina da central",
+  "senha:\n2026-12-27",
+  "Commits:\nc88aec67de379d1eb200e2bb63c551492d0fa5bf\n737a2eba39fa44474e5568873ba043108c9f1e05",
+  "npm install @openai/codex @anthropic-ai/sdk",
+  "CNPJ 11.222.333/0001-81 no rodape do site"
+ ],
+ "fixed_refused": [
+  [
+   "app.py",
+   [
+    "API_",
+    "KEY = \"",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N",
+    "\""
+   ]
+  ],
+  [
+   "lib/site.ts",
+   [
+    "const config = { api",
+    "Key: '",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N",
+    "' };"
+   ]
+  ],
+  [
+   "lib/site.ts",
+   [
+    "process.env.BOT_",
+    "TOKEN = \"",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N",
+    "\""
+   ]
+  ],
+  [
+   "deploy.yml",
+   [
+    "        env:\n          SITE_",
+    "PASSWORD: ",
+    "segredinho"
+   ]
+  ],
+  [
+   ".env.example",
+   [
+    "BOT_",
+    "TOKEN=",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N"
+   ]
+  ],
+  [
+   "Dockerfile",
+   [
+    "ENV WEBHOOK_",
+    "URL=https://hooks.site.com/",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N"
+   ]
+  ],
+  [
+   "start.sh",
+   [
+    "export DATABASE_",
+    "URL=postgres://site:",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N",
+    "@banco:5432/site"
+   ]
+  ],
+  [
+   "flow.json",
+   [
+    "{\n  \"name\": \"X-Api-",
+    "Key\",\n  \"value\": \"",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N",
+    "\"\n}"
+   ]
+  ],
+  [
+   "flow.json",
+   [
+    "{\"name\": \"Author",
+    "ization\", \"value\": \"Bearer ",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N",
+    "\"}"
+   ]
+  ],
+  [
+   ".env",
+   [
+    "COR=azul"
+   ]
+  ],
+  [
+   "keys/service-account.json",
+   [
+    "{}"
+   ]
+  ],
+  [
+   "app.py",
+   [
+    "API_",
+    "KEY = \"",
+    "ABCD1234",
+    "EFGH5678",
+    "\""
+   ]
+  ],
+  [
+   "deploy.yml",
+   [
+    "env:\n  SITE_",
+    "PASSWORD: \"",
+    "correto cavalo bateria",
+    "\""
+   ]
+  ],
+  [
+   ".env.example",
+   [
+    "SITE_",
+    "SECRET=",
+    "EXEMPLO",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N"
+   ]
+  ],
+  [
+   ".envrc",
+   [
+    "export BOT_",
+    "TOKEN=",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N"
+   ]
+  ],
+  [
+   "start.sh",
+   [
+    "ADMIN_",
+    "PASSWORD='$2b$10$",
+    "Zq7Lm2Xv",
+    "9Kt4Rb8N",
+    "'"
+   ]
+  ]
+ ],
+ "fixed_fine": [
+  [
+   "app.py",
+   "API_KEY = os.environ[\"API_KEY\"]"
+  ],
+  [
+   "app.py",
+   "token = os.getenv(\"BOT_TOKEN\", \"\")"
+  ],
+  [
+   "app.py",
+   "SECRET_NAME = \"mineradora-oauth-client\""
+  ],
+  [
+   "lib/site.ts",
+   "const apiKey = process.env.OPENAI_API_KEY;"
+  ],
+  [
+   "lib/site.ts",
+   "const token = Deno.env.get(\"BOT_TOKEN\")!;"
+  ],
+  [
+   "lib/site.ts",
+   "const headers = { name: \"X-Telegram-Bot-Api-Secret-Token\".toLowerCase() };"
+  ],
+  [
+   "deploy.yml",
+   "env:\n  API_KEY: ${{ secrets.API_KEY }}\n  WEBHOOK_URL: ${{ vars.WEBHOOK_URL }}"
+  ],
+  [
+   "deploy.yml",
+   "permissions:\n  id-token: write"
+  ],
+  [
+   ".env.example",
+   "BOT_TOKEN=\nDATABASE_URL=sqlite:///./site.db\nAPI_KEY=EXEMPLO"
+  ],
+  [
+   "start.sh",
+   "export API_KEY=\"$OTHER_KEY\""
+  ],
+  [
+   "Dockerfile",
+   "ARG BOT_TOKEN"
+  ],
+  [
+   "flow.json",
+   "{\"name\": \"Authorization\", \"value\": \"={{ 'Bearer ' + $env.BOT_TOKEN }}\"}"
+  ],
+  [
+   "texto.md",
+   "token: explica o que e um token e onde fica guardado"
+  ],
+  [
+   "package-lock.json",
+   "{\"js-tokens\": \"4.0.0\"}"
+  ],
+  [
+   "start.sh",
+   "TOKEN=\"$1\"\nSECRET=$(cat /run/secret)"
+  ],
+  [
+   "app.py",
+   "token_type = \"Bearer\"\npassword_min_length = \"12\""
+  ],
+  [
+   "deploy.yml",
+   "env:\n  API_KEY: '' # fica no cofre"
+  ]
+ ]
+}
