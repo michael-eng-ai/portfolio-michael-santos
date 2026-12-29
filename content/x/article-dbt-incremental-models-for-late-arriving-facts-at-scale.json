@@ -1,0 +1,29 @@
+{
+  "slug": "article-dbt-incremental-models-for-late-arriving-facts-at-scale",
+  "sourceType": "article",
+  "sourceSlug": "dbt-incremental-models-for-late-arriving-facts-at-scale",
+  "status": "draft",
+  "generatedAt": "2026-12-29T11:35:00.065Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/dbt-incremental-models-for-late-arriving-facts-at-scale.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/dbt-incremental-models-for-late-arriving-facts-at-scale?utm_source=x&utm_medium=social&utm_campaign=dbt-incremental-models-for-late-arriving-facts-at-scale&utm_content=en",
+    "pt": "https://michael.business/pt/articles/dbt-incremental-models-for-late-arriving-facts-at-scale?utm_source=x&utm_medium=social&utm_campaign=dbt-incremental-models-for-late-arriving-facts-at-scale&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/gcp-dbt-modern-data-stack"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "dbt incremental models for late-arriving facts can miss revenue afte…\n\nhttps://michael.business/en/articles/dbt-incremental-models-for-late-arriving-facts-at-scale?utm_source=x&utm_medium=social&utm_campaign=dbt-incremental-models-for-late-arriving-facts-at-scale&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/gcp-dbt-modern-data-stack"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Modelos incrementais dbt para fatos de chegada tardia podem omitir r…\n\nhttps://michael.business/pt/articles/dbt-incremental-models-for-late-arriving-facts-at-scale?utm_source=x&utm_medium=social&utm_campaign=dbt-incremental-models-for-late-arriving-facts-at-scale&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/gcp-dbt-modern-data-stack"
+      ]
+    }
+  }
+}
