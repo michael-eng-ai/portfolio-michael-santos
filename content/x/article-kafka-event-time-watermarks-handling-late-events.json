@@ -1,0 +1,29 @@
+{
+  "slug": "article-kafka-event-time-watermarks-handling-late-events",
+  "sourceType": "article",
+  "sourceSlug": "kafka-event-time-watermarks-handling-late-events",
+  "status": "draft",
+  "generatedAt": "2026-12-30T11:35:00.924Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/kafka-event-time-watermarks-handling-late-events.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/kafka-event-time-watermarks-handling-late-events?utm_source=x&utm_medium=social&utm_campaign=kafka-event-time-watermarks-handling-late-events&utm_content=en",
+    "pt": "https://michael.business/pt/articles/kafka-event-time-watermarks-handling-late-events?utm_source=x&utm_medium=social&utm_campaign=kafka-event-time-watermarks-handling-late-events&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/streaming-kafka-fastapi"
+  },
+  "locales": {
+    "en": {
+      "posts": [
+        "Kafka event time watermarks can prevent late events from distorting live dashboard…\n\nhttps://michael.business/en/articles/kafka-event-time-watermarks-handling-late-events?utm_source=x&utm_medium=social&utm_campaign=kafka-event-time-watermarks-handling-late-events&utm_content=en",
+        "Operational proof lives on GitHub.\n\nhttps://github.com/michael-eng-ai/streaming-kafka-fastapi"
+      ]
+    },
+    "pt": {
+      "posts": [
+        "Kafka e watermarks ajudam a evitar que eventos atrasados distorçam painéis.\n\nO bre…\n\nhttps://michael.business/pt/articles/kafka-event-time-watermarks-handling-late-events?utm_source=x&utm_medium=social&utm_campaign=kafka-event-time-watermarks-handling-late-events&utm_content=pt",
+        "A prova operacional esta no GitHub.\n\nhttps://github.com/michael-eng-ai/streaming-kafka-fastapi"
+      ]
+    }
+  }
+}
