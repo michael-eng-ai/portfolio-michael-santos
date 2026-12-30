@@ -1,0 +1,27 @@
+{
+  "slug": "article-kafka-event-time-watermarks-handling-late-events",
+  "sourceType": "article",
+  "sourceSlug": "kafka-event-time-watermarks-handling-late-events",
+  "status": "draft",
+  "generatedAt": "2026-12-30T11:35:00.387Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/kafka-event-time-watermarks-handling-late-events.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/kafka-event-time-watermarks-handling-late-events?utm_source=linkedin&utm_medium=social&utm_campaign=kafka-event-time-watermarks-handling-late-events&utm_content=en",
+    "pt": "https://michael.business/pt/articles/kafka-event-time-watermarks-handling-late-events?utm_source=linkedin&utm_medium=social&utm_campaign=kafka-event-time-watermarks-handling-late-events&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/streaming-kafka-fastapi"
+  },
+  "locales": {
+    "en": {
+      "hook": "Kafka event time watermarks can prevent late events from distorting live dashboards.",
+      "body": "Set a lateness policy and make corrections visible to consumers.",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Kafka e watermarks ajudam a evitar que eventos atrasados distorçam painéis.",
+      "body": "Defina uma política de atraso e torne as correções visíveis aos consumidores.",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
