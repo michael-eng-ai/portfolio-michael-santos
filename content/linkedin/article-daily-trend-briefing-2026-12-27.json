@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-27",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-27",
+  "status": "draft",
+  "generatedAt": "2027-01-01T11:06:52.238Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-27.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-27?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-27&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-27?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-27&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "AI workflows are turning warehouse queries into operational decisions, shortening the window for people to catch mistakes.",
+      "body": "Data teams need to enforce permissions and freshness at the point of action, then track whether those decisions hold up.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Fluxos de trabalho com IA estão transformando consultas ao data warehouse em decisões operacionais, com menos tempo para detectar erros.",
+      "body": "As equipes de dados precisam validar permissões e a atualidade dos dados no momento da ação e acompanhar quantas decisões acabam revertidas.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

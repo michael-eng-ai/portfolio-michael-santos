@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2027-01-01",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2027-01-01",
+  "status": "draft",
+  "generatedAt": "2027-01-01T11:06:52.234Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2027-01-01.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2027-01-01?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2027-01-01&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2027-01-01?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2027-01-01&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "AI deployment is spreading across clouds and hardware configurations faster than teams can extend access controls and lineage to every serving environment.",
+      "body": "The architectural priority is to make data permissions, freshness guarantees and evaluation results travel with each deployment.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "A expansão da IA por diferentes nuvens e configurações de hardware supera a capacidade das equipes de manter controles de acesso e rastreabilidade em todos os ambientes de inferência.",
+      "body": "A prioridade de arquitetura é fazer com que cada implantação preserve as permissões de acesso, as garantias de atualização dos dados e os resultados de avaliação.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

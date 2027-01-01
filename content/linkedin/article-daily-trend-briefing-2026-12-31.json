@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-31",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-31",
+  "status": "draft",
+  "generatedAt": "2027-01-01T11:06:52.235Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-31.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-31?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-31&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-31?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-31&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "As open-weight models become easier to deploy, the gap between available compute and engineering capacity is becoming a platform constraint.",
+      "body": "Data teams need to make model inputs reproducible and access revocable before expanding inference infrastructure.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Com a implantação cada vez mais simples de modelos de pesos abertos, a diferença entre a capacidade computacional disponível e a capacidade das equipes de engenharia começa a limitar as plataformas.",
+      "body": "Antes de ampliar a infraestrutura de inferência, os times de dados precisam garantir a reprodutibilidade das entradas dos modelos e a revogação efetiva dos acessos.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}

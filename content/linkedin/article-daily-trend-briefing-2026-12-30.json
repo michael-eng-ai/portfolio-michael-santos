@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-30",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-30",
+  "status": "draft",
+  "generatedAt": "2027-01-01T11:06:52.236Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-30.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-30?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-30&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-30?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-30&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "Lakehouse migration tools and deployable AI models are lowering the cost of starting new workloads.",
+      "body": "The harder constraint is how many production interfaces a team can validate, monitor, and recover when data changes underneath them.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "Ferramentas de migração para o lakehouse e modelos de IA prontos para implantação reduzem o custo de iniciar novas cargas de trabalho.",
+      "body": "O limite mais difícil de superar é a quantidade de interfaces em produção que a equipe consegue validar, monitorar e recuperar quando os dados de origem mudam.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}
