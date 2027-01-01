@@ -1,0 +1,27 @@
+{
+  "slug": "article-dbt-incremental-models-handling-late-arriving-facts",
+  "sourceType": "article",
+  "sourceSlug": "dbt-incremental-models-handling-late-arriving-facts",
+  "status": "draft",
+  "generatedAt": "2027-01-01T11:34:53.777Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/articles/dbt-incremental-models-handling-late-arriving-facts.jpg",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/dbt-incremental-models-handling-late-arriving-facts?utm_source=linkedin&utm_medium=social&utm_campaign=dbt-incremental-models-handling-late-arriving-facts&utm_content=en",
+    "pt": "https://michael.business/pt/articles/dbt-incremental-models-handling-late-arriving-facts?utm_source=linkedin&utm_medium=social&utm_campaign=dbt-incremental-models-handling-late-arriving-facts&utm_content=pt",
+    "proof": "https://github.com/michael-eng-ai/kafka-debezium-dbt"
+  },
+  "locales": {
+    "en": {
+      "hook": "Handle late-arriving facts in dbt incremental models before a missed update distorts revenue reporting.",
+      "body": "Set a lookback and verify corrections.",
+      "cta": "Read the full article on the site, then open GitHub for operational proof."
+    },
+    "pt": {
+      "hook": "Trate fatos tardios em modelos incrementais dbt antes que uma atualização distorça a receita.",
+      "body": "Defina uma janela e valide as correções.",
+      "cta": "Leia o artigo completo no site e abra o GitHub como prova operacional."
+    }
+  }
+}
