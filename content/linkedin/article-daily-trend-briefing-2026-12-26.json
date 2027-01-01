@@ -1,0 +1,27 @@
+{
+  "slug": "article-daily-trend-briefing-2026-12-26",
+  "sourceType": "article",
+  "sourceSlug": "daily-trend-briefing-2026-12-26",
+  "status": "draft",
+  "generatedAt": "2027-01-01T11:06:52.238Z",
+  "publishedUrl": null,
+  "mediaPath": "/images/news/daily-trend-briefing-2026-12-26.png",
+  "mediaSource": "ai",
+  "urls": {
+    "en": "https://michael.business/en/articles/daily-trend-briefing-2026-12-26?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-26&utm_content=en",
+    "pt": "https://michael.business/pt/articles/daily-trend-briefing-2026-12-26?utm_source=linkedin&utm_medium=social&utm_campaign=daily-trend-briefing-2026-12-26&utm_content=pt",
+    "proof": null
+  },
+  "locales": {
+    "en": {
+      "hook": "Investment in AI development is outpacing the work of making production changes safe and affordable.",
+      "body": "Data teams need to connect deployment permissions, reproducible evaluations and warehouse spending to individual releases.",
+      "cta": "Read the full article on the site for the complete breakdown."
+    },
+    "pt": {
+      "hook": "O investimento no desenvolvimento de IA avança mais rápido que o trabalho de garantir mudanças seguras e economicamente viáveis em produção.",
+      "body": "As equipes de dados precisam vincular permissões de implantação, avaliações reproduzíveis e gastos de processamento a cada versão.",
+      "cta": "Leia o artigo completo no site para o breakdown completo."
+    }
+  }
+}
